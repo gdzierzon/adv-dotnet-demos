@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyTitle>Module 14.1 - Working with Attributes Demo</AssemblyTitle>
+    <Company>Hands On Technology Transfer, Inc.</Company>
+    <Copyright>Copyright (c) HOTT Advanced .NET Demos</Copyright>
+    <Version>1.0.0</Version>
+    <!-- Define DIAGNOSTIC_TRACE to enable [Conditional("DIAGNOSTIC_TRACE")] calls -->
+    <DefineConstants>$(DefineConstants);DIAGNOSTIC_TRACE</DefineConstants>
+  </PropertyGroup>
+
+</Project>

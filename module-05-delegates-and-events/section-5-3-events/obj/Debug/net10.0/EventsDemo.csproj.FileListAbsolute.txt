@@ -1,0 +1,14 @@
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-05-delegates-and-events/section-5-3-events/bin/Debug/net10.0/EventsDemo
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-05-delegates-and-events/section-5-3-events/bin/Debug/net10.0/EventsDemo.deps.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-05-delegates-and-events/section-5-3-events/bin/Debug/net10.0/EventsDemo.runtimeconfig.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-05-delegates-and-events/section-5-3-events/bin/Debug/net10.0/EventsDemo.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-05-delegates-and-events/section-5-3-events/bin/Debug/net10.0/EventsDemo.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-05-delegates-and-events/section-5-3-events/obj/Debug/net10.0/EventsDemo.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-05-delegates-and-events/section-5-3-events/obj/Debug/net10.0/EventsDemo.AssemblyInfoInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-05-delegates-and-events/section-5-3-events/obj/Debug/net10.0/EventsDemo.AssemblyInfo.cs
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-05-delegates-and-events/section-5-3-events/obj/Debug/net10.0/EventsDemo.csproj.CoreCompileInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-05-delegates-and-events/section-5-3-events/obj/Debug/net10.0/EventsDemo.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-05-delegates-and-events/section-5-3-events/obj/Debug/net10.0/refint/EventsDemo.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-05-delegates-and-events/section-5-3-events/obj/Debug/net10.0/EventsDemo.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-05-delegates-and-events/section-5-3-events/obj/Debug/net10.0/EventsDemo.genruntimeconfig.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-05-delegates-and-events/section-5-3-events/obj/Debug/net10.0/ref/EventsDemo.dll

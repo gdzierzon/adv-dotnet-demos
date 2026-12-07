@@ -1,0 +1,14 @@
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-a-serialization/bin/Debug/net10.0/AppendixASerialization
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-a-serialization/bin/Debug/net10.0/AppendixASerialization.deps.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-a-serialization/bin/Debug/net10.0/AppendixASerialization.runtimeconfig.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-a-serialization/bin/Debug/net10.0/AppendixASerialization.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-a-serialization/bin/Debug/net10.0/AppendixASerialization.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-a-serialization/obj/Debug/net10.0/AppendixASerialization.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-a-serialization/obj/Debug/net10.0/AppendixASerialization.AssemblyInfoInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-a-serialization/obj/Debug/net10.0/AppendixASerialization.AssemblyInfo.cs
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-a-serialization/obj/Debug/net10.0/AppendixASerialization.csproj.CoreCompileInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-a-serialization/obj/Debug/net10.0/AppendixASerialization.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-a-serialization/obj/Debug/net10.0/refint/AppendixASerialization.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-a-serialization/obj/Debug/net10.0/AppendixASerialization.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-a-serialization/obj/Debug/net10.0/AppendixASerialization.genruntimeconfig.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-a-serialization/obj/Debug/net10.0/ref/AppendixASerialization.dll

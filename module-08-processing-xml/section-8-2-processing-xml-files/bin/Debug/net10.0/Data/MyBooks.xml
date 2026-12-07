@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mybooks>
+  <book type="fiction" subtype="fantasy">
+    <title>The Return of the King</title>
+    <author>J.R.R. Tolkien</author>
+  </book>
+  <book type="fiction" subtype="mystery">
+    <title>1st To Die</title>
+    <author>James Patterson</author>
+  </book>
+  <book type="nonfiction" subtype="programming">
+    <title>C# in Depth</title>
+    <author>Jon Skeet</author>
+  </book>
+</mybooks>

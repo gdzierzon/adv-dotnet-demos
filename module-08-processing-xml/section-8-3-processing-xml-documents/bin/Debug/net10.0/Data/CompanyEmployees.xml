@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<employees>
+  <employee department="IT">
+    <ID>111-11-1111</ID>
+    <name>
+      <first-name>Jennifer</first-name>
+      <last-name>Lynne</last-name>
+    </name>
+    <pay>62000.00</pay>
+  </employee>
+  <employee department="Marketing">
+    <ID>222-22-2222</ID>
+    <name>
+      <first-name>Jason</first-name>
+      <last-name>Daniel</last-name>
+    </name>
+    <pay>49950.00</pay>
+  </employee>
+  <employee department="Customer Service">
+    <ID>333-33-3333</ID>
+    <name>
+      <first-name>Jack</first-name>
+      <last-name>Daniel</last-name>
+    </name>
+    <pay>25500.00</pay>
+  </employee>
+</employees>

@@ -1,0 +1,14 @@
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-e-calling-com-objects/bin/Debug/net10.0/AppendixECallingComObjects
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-e-calling-com-objects/bin/Debug/net10.0/AppendixECallingComObjects.deps.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-e-calling-com-objects/bin/Debug/net10.0/AppendixECallingComObjects.runtimeconfig.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-e-calling-com-objects/bin/Debug/net10.0/AppendixECallingComObjects.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-e-calling-com-objects/bin/Debug/net10.0/AppendixECallingComObjects.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-e-calling-com-objects/obj/Debug/net10.0/AppendixECallingComObjects.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-e-calling-com-objects/obj/Debug/net10.0/AppendixECallingComObjects.AssemblyInfoInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-e-calling-com-objects/obj/Debug/net10.0/AppendixECallingComObjects.AssemblyInfo.cs
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-e-calling-com-objects/obj/Debug/net10.0/AppendixECallingComObjects.csproj.CoreCompileInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-e-calling-com-objects/obj/Debug/net10.0/AppendixECallingComObjects.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-e-calling-com-objects/obj/Debug/net10.0/refint/AppendixECallingComObjects.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-e-calling-com-objects/obj/Debug/net10.0/AppendixECallingComObjects.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-e-calling-com-objects/obj/Debug/net10.0/AppendixECallingComObjects.genruntimeconfig.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/appendices/appendix-e-calling-com-objects/obj/Debug/net10.0/ref/AppendixECallingComObjects.dll

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>AppendixFCallingDotNetFromUnmanaged</RootNamespace>
+    <AssemblyName>AppendixFCallingDotNetFromUnmanaged</AssemblyName>
+    <!-- [NET 10 NOTE]: EnableComHosting generates a native Windows COM host DLL
+         (AppendixFCallingDotNetFromUnmanaged.comhost.dll) that replaces regasm.exe in .NET 10.
+         The .NET SDK COM host is Windows-only (building with EnableComHosting=true on macOS/Linux
+         raises NETSDK1091), so we condition it to activate automatically when built on Windows.
+         Register the generated comhost on Windows with:
+           regsvr32 AppendixFCallingDotNetFromUnmanaged.comhost.dll -->
+    <EnableComHosting Condition="$([MSBuild]::IsOSPlatform('Windows'))">true</EnableComHosting>
+  </PropertyGroup>
+
+</Project>

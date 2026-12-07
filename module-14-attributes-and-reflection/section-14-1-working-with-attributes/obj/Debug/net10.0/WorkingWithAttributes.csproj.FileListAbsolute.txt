@@ -1,0 +1,14 @@
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-1-working-with-attributes/bin/Debug/net10.0/WorkingWithAttributes
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-1-working-with-attributes/bin/Debug/net10.0/WorkingWithAttributes.deps.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-1-working-with-attributes/bin/Debug/net10.0/WorkingWithAttributes.runtimeconfig.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-1-working-with-attributes/bin/Debug/net10.0/WorkingWithAttributes.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-1-working-with-attributes/bin/Debug/net10.0/WorkingWithAttributes.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-1-working-with-attributes/obj/Debug/net10.0/WorkingWithAttributes.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-1-working-with-attributes/obj/Debug/net10.0/WorkingWithAttributes.AssemblyInfoInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-1-working-with-attributes/obj/Debug/net10.0/WorkingWithAttributes.AssemblyInfo.cs
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-1-working-with-attributes/obj/Debug/net10.0/WorkingWithAttributes.csproj.CoreCompileInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-1-working-with-attributes/obj/Debug/net10.0/WorkingWithAttributes.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-1-working-with-attributes/obj/Debug/net10.0/refint/WorkingWithAttributes.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-1-working-with-attributes/obj/Debug/net10.0/WorkingWithAttributes.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-1-working-with-attributes/obj/Debug/net10.0/WorkingWithAttributes.genruntimeconfig.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-1-working-with-attributes/obj/Debug/net10.0/ref/WorkingWithAttributes.dll

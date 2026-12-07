@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>AppendixDCallingWin32Dlls</RootNamespace>
+    <AssemblyName>AppendixDCallingWin32Dlls</AssemblyName>
+    <!-- [NET 10 NOTE]: Required by the .NET 7+/10 [LibraryImport] source generator,
+         which emits compile-time unsafe marshalling stubs instead of runtime IL generation. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+</Project>

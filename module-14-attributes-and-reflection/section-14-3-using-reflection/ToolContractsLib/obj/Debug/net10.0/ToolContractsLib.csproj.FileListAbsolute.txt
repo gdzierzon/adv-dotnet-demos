@@ -1,0 +1,11 @@
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-3-using-reflection/ToolContractsLib/bin/Debug/net10.0/ToolContractsLib.deps.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-3-using-reflection/ToolContractsLib/bin/Debug/net10.0/ToolContractsLib.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-3-using-reflection/ToolContractsLib/bin/Debug/net10.0/ToolContractsLib.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-3-using-reflection/ToolContractsLib/obj/Debug/net10.0/ToolContractsLib.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-3-using-reflection/ToolContractsLib/obj/Debug/net10.0/ToolContractsLib.AssemblyInfoInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-3-using-reflection/ToolContractsLib/obj/Debug/net10.0/ToolContractsLib.AssemblyInfo.cs
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-3-using-reflection/ToolContractsLib/obj/Debug/net10.0/ToolContractsLib.csproj.CoreCompileInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-3-using-reflection/ToolContractsLib/obj/Debug/net10.0/ToolContractsLib.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-3-using-reflection/ToolContractsLib/obj/Debug/net10.0/refint/ToolContractsLib.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-3-using-reflection/ToolContractsLib/obj/Debug/net10.0/ToolContractsLib.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-14-attributes-and-reflection/section-14-3-using-reflection/ToolContractsLib/obj/Debug/net10.0/ref/ToolContractsLib.dll

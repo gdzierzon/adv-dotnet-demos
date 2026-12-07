@@ -1,0 +1,16 @@
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/bin/Debug/net10.0/Data/Departments.xml
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/bin/Debug/net10.0/Data/Staff.xml
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/bin/Debug/net10.0/LinqToXml
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/bin/Debug/net10.0/LinqToXml.deps.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/bin/Debug/net10.0/LinqToXml.runtimeconfig.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/bin/Debug/net10.0/LinqToXml.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/bin/Debug/net10.0/LinqToXml.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/obj/Debug/net10.0/LinqToXml.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/obj/Debug/net10.0/LinqToXml.AssemblyInfoInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/obj/Debug/net10.0/LinqToXml.AssemblyInfo.cs
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/obj/Debug/net10.0/LinqToXml.csproj.CoreCompileInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/obj/Debug/net10.0/LinqToXml.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/obj/Debug/net10.0/refint/LinqToXml.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/obj/Debug/net10.0/LinqToXml.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/obj/Debug/net10.0/LinqToXml.genruntimeconfig.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-5-linq-to-xml/obj/Debug/net10.0/ref/LinqToXml.dll

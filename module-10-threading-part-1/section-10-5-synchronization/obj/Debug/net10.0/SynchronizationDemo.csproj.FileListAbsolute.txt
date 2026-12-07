@@ -1,0 +1,14 @@
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-5-synchronization/bin/Debug/net10.0/SynchronizationDemo
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-5-synchronization/bin/Debug/net10.0/SynchronizationDemo.deps.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-5-synchronization/bin/Debug/net10.0/SynchronizationDemo.runtimeconfig.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-5-synchronization/bin/Debug/net10.0/SynchronizationDemo.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-5-synchronization/bin/Debug/net10.0/SynchronizationDemo.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-5-synchronization/obj/Debug/net10.0/SynchronizationDemo.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-5-synchronization/obj/Debug/net10.0/SynchronizationDemo.AssemblyInfoInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-5-synchronization/obj/Debug/net10.0/SynchronizationDemo.AssemblyInfo.cs
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-5-synchronization/obj/Debug/net10.0/SynchronizationDemo.csproj.CoreCompileInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-5-synchronization/obj/Debug/net10.0/SynchronizationDemo.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-5-synchronization/obj/Debug/net10.0/refint/SynchronizationDemo.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-5-synchronization/obj/Debug/net10.0/SynchronizationDemo.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-5-synchronization/obj/Debug/net10.0/SynchronizationDemo.genruntimeconfig.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-5-synchronization/obj/Debug/net10.0/ref/SynchronizationDemo.dll

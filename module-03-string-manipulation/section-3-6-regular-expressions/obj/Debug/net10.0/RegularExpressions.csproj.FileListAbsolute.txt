@@ -1,0 +1,14 @@
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-6-regular-expressions/bin/Debug/net10.0/RegularExpressions
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-6-regular-expressions/bin/Debug/net10.0/RegularExpressions.deps.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-6-regular-expressions/bin/Debug/net10.0/RegularExpressions.runtimeconfig.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-6-regular-expressions/bin/Debug/net10.0/RegularExpressions.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-6-regular-expressions/bin/Debug/net10.0/RegularExpressions.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-6-regular-expressions/obj/Debug/net10.0/RegularExpressions.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-6-regular-expressions/obj/Debug/net10.0/RegularExpressions.AssemblyInfoInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-6-regular-expressions/obj/Debug/net10.0/RegularExpressions.AssemblyInfo.cs
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-6-regular-expressions/obj/Debug/net10.0/RegularExpressions.csproj.CoreCompileInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-6-regular-expressions/obj/Debug/net10.0/RegularExpressions.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-6-regular-expressions/obj/Debug/net10.0/refint/RegularExpressions.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-6-regular-expressions/obj/Debug/net10.0/RegularExpressions.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-6-regular-expressions/obj/Debug/net10.0/RegularExpressions.genruntimeconfig.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-6-regular-expressions/obj/Debug/net10.0/ref/RegularExpressions.dll

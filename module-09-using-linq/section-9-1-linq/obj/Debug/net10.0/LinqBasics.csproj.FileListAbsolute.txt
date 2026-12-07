@@ -1,0 +1,14 @@
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-1-linq/bin/Debug/net10.0/LinqBasics
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-1-linq/bin/Debug/net10.0/LinqBasics.deps.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-1-linq/bin/Debug/net10.0/LinqBasics.runtimeconfig.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-1-linq/bin/Debug/net10.0/LinqBasics.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-1-linq/bin/Debug/net10.0/LinqBasics.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-1-linq/obj/Debug/net10.0/LinqBasics.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-1-linq/obj/Debug/net10.0/LinqBasics.AssemblyInfoInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-1-linq/obj/Debug/net10.0/LinqBasics.AssemblyInfo.cs
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-1-linq/obj/Debug/net10.0/LinqBasics.csproj.CoreCompileInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-1-linq/obj/Debug/net10.0/LinqBasics.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-1-linq/obj/Debug/net10.0/refint/LinqBasics.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-1-linq/obj/Debug/net10.0/LinqBasics.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-1-linq/obj/Debug/net10.0/LinqBasics.genruntimeconfig.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-1-linq/obj/Debug/net10.0/ref/LinqBasics.dll

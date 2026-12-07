@@ -1,0 +1,14 @@
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-11-threading-part-2-thread-pool/section-11-1-thread-pool/bin/Debug/net10.0/ThreadPoolDemo
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-11-threading-part-2-thread-pool/section-11-1-thread-pool/bin/Debug/net10.0/ThreadPoolDemo.deps.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-11-threading-part-2-thread-pool/section-11-1-thread-pool/bin/Debug/net10.0/ThreadPoolDemo.runtimeconfig.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-11-threading-part-2-thread-pool/section-11-1-thread-pool/bin/Debug/net10.0/ThreadPoolDemo.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-11-threading-part-2-thread-pool/section-11-1-thread-pool/bin/Debug/net10.0/ThreadPoolDemo.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-11-threading-part-2-thread-pool/section-11-1-thread-pool/obj/Debug/net10.0/ThreadPoolDemo.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-11-threading-part-2-thread-pool/section-11-1-thread-pool/obj/Debug/net10.0/ThreadPoolDemo.AssemblyInfoInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-11-threading-part-2-thread-pool/section-11-1-thread-pool/obj/Debug/net10.0/ThreadPoolDemo.AssemblyInfo.cs
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-11-threading-part-2-thread-pool/section-11-1-thread-pool/obj/Debug/net10.0/ThreadPoolDemo.csproj.CoreCompileInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-11-threading-part-2-thread-pool/section-11-1-thread-pool/obj/Debug/net10.0/ThreadPoolDemo.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-11-threading-part-2-thread-pool/section-11-1-thread-pool/obj/Debug/net10.0/refint/ThreadPoolDemo.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-11-threading-part-2-thread-pool/section-11-1-thread-pool/obj/Debug/net10.0/ThreadPoolDemo.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-11-threading-part-2-thread-pool/section-11-1-thread-pool/obj/Debug/net10.0/ThreadPoolDemo.genruntimeconfig.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-11-threading-part-2-thread-pool/section-11-1-thread-pool/obj/Debug/net10.0/ref/ThreadPoolDemo.dll

@@ -1,0 +1,41 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "UnitConverterClient/1.0.0": {
+        "dependencies": {
+          "UnitConverterLib": "1.2.0"
+        },
+        "runtime": {
+          "UnitConverterClient.dll": {}
+        }
+      },
+      "UnitConverterLib/1.2.0": {
+        "runtime": {
+          "lib/net10.0/UnitConverterLib.dll": {
+            "assemblyVersion": "1.2.0.0",
+            "fileVersion": "1.2.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "UnitConverterClient/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "UnitConverterLib/1.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-pfZNyNqBLi65mLVRBCd8u1gB/8RWGFOOb4A9t1qB6fcVug1V2udPJbkkkVEUn4dHILYjS0+SX4z3NY1QSyr2Uw==",
+      "path": "unitconverterlib/1.2.0",
+      "hashPath": "unitconverterlib.1.2.0.nupkg.sha512"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-5-working-with-cultures/bin/Debug/net10.0/WorkingWithCultures
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-5-working-with-cultures/bin/Debug/net10.0/WorkingWithCultures.deps.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-5-working-with-cultures/bin/Debug/net10.0/WorkingWithCultures.runtimeconfig.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-5-working-with-cultures/bin/Debug/net10.0/WorkingWithCultures.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-5-working-with-cultures/bin/Debug/net10.0/WorkingWithCultures.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-5-working-with-cultures/obj/Debug/net10.0/WorkingWithCultures.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-5-working-with-cultures/obj/Debug/net10.0/WorkingWithCultures.AssemblyInfoInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-5-working-with-cultures/obj/Debug/net10.0/WorkingWithCultures.AssemblyInfo.cs
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-5-working-with-cultures/obj/Debug/net10.0/WorkingWithCultures.csproj.CoreCompileInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-5-working-with-cultures/obj/Debug/net10.0/WorkingWithCultures.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-5-working-with-cultures/obj/Debug/net10.0/refint/WorkingWithCultures.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-5-working-with-cultures/obj/Debug/net10.0/WorkingWithCultures.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-5-working-with-cultures/obj/Debug/net10.0/WorkingWithCultures.genruntimeconfig.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-03-string-manipulation/section-3-5-working-with-cultures/obj/Debug/net10.0/ref/WorkingWithCultures.dll

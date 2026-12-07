@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackageId>UnitConverterLib</PackageId>
+    <Version>1.2.0</Version>
+    <Authors>HOTT Advanced .NET Instructor Demos</Authors>
+    <Company>Hands On Technology Transfer, Inc.</Company>
+    <Description>Shared unit conversion library packaged as a .NET 10 NuGet package (replaces legacy GAC shared assemblies).</Description>
+    <PackageTags>units;conversion;assemblies;nuget;dotnet10</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Packs UnitConverterLib.1.2.0.nupkg directly into module-13-building-assemblies/LocalFeed -->
+    <PackageOutputPath>../../LocalFeed</PackageOutputPath>
+  </PropertyGroup>
+
+</Project>

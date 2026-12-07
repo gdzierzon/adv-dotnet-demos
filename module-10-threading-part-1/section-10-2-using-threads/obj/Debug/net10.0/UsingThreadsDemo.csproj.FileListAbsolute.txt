@@ -1,0 +1,14 @@
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-2-using-threads/bin/Debug/net10.0/UsingThreadsDemo
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-2-using-threads/bin/Debug/net10.0/UsingThreadsDemo.deps.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-2-using-threads/bin/Debug/net10.0/UsingThreadsDemo.runtimeconfig.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-2-using-threads/bin/Debug/net10.0/UsingThreadsDemo.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-2-using-threads/bin/Debug/net10.0/UsingThreadsDemo.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-2-using-threads/obj/Debug/net10.0/UsingThreadsDemo.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-2-using-threads/obj/Debug/net10.0/UsingThreadsDemo.AssemblyInfoInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-2-using-threads/obj/Debug/net10.0/UsingThreadsDemo.AssemblyInfo.cs
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-2-using-threads/obj/Debug/net10.0/UsingThreadsDemo.csproj.CoreCompileInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-2-using-threads/obj/Debug/net10.0/UsingThreadsDemo.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-2-using-threads/obj/Debug/net10.0/refint/UsingThreadsDemo.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-2-using-threads/obj/Debug/net10.0/UsingThreadsDemo.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-2-using-threads/obj/Debug/net10.0/UsingThreadsDemo.genruntimeconfig.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-10-threading-part-1/section-10-2-using-threads/obj/Debug/net10.0/ref/UsingThreadsDemo.dll

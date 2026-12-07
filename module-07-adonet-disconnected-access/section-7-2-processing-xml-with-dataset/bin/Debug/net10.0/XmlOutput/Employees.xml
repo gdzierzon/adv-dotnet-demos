@@ -1,0 +1,27 @@
+<?xml version="1.0" standalone="yes"?>
+<NorthwindExport>
+  <Employees>
+    <EmployeeID>1</EmployeeID>
+    <FirstName>Nancy</FirstName>
+    <LastName>Davolio</LastName>
+    <Title>Sales Representative</Title>
+    <City>Seattle</City>
+    <Country>USA</Country>
+  </Employees>
+  <Employees>
+    <EmployeeID>2</EmployeeID>
+    <FirstName>Andrew</FirstName>
+    <LastName>Fuller</LastName>
+    <Title>Vice President, Sales</Title>
+    <City>Tacoma</City>
+    <Country>USA</Country>
+  </Employees>
+  <Employees>
+    <EmployeeID>3</EmployeeID>
+    <FirstName>Janet</FirstName>
+    <LastName>Leverling</LastName>
+    <Title>Sales Representative</Title>
+    <City>Kirkland</City>
+    <Country>USA</Country>
+  </Employees>
+</NorthwindExport>

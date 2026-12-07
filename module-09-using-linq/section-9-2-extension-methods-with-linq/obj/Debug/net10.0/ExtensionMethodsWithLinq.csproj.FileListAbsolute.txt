@@ -1,0 +1,14 @@
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-2-extension-methods-with-linq/bin/Debug/net10.0/ExtensionMethodsWithLinq
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-2-extension-methods-with-linq/bin/Debug/net10.0/ExtensionMethodsWithLinq.deps.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-2-extension-methods-with-linq/bin/Debug/net10.0/ExtensionMethodsWithLinq.runtimeconfig.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-2-extension-methods-with-linq/bin/Debug/net10.0/ExtensionMethodsWithLinq.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-2-extension-methods-with-linq/bin/Debug/net10.0/ExtensionMethodsWithLinq.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-2-extension-methods-with-linq/obj/Debug/net10.0/ExtensionMethodsWithLinq.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-2-extension-methods-with-linq/obj/Debug/net10.0/ExtensionMethodsWithLinq.AssemblyInfoInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-2-extension-methods-with-linq/obj/Debug/net10.0/ExtensionMethodsWithLinq.AssemblyInfo.cs
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-2-extension-methods-with-linq/obj/Debug/net10.0/ExtensionMethodsWithLinq.csproj.CoreCompileInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-2-extension-methods-with-linq/obj/Debug/net10.0/ExtensionMethodsWithLinq.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-2-extension-methods-with-linq/obj/Debug/net10.0/refint/ExtensionMethodsWithLinq.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-2-extension-methods-with-linq/obj/Debug/net10.0/ExtensionMethodsWithLinq.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-2-extension-methods-with-linq/obj/Debug/net10.0/ExtensionMethodsWithLinq.genruntimeconfig.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-09-using-linq/section-9-2-extension-methods-with-linq/obj/Debug/net10.0/ref/ExtensionMethodsWithLinq.dll

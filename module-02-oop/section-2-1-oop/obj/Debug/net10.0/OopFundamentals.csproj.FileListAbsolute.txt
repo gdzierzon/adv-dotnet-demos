@@ -1,0 +1,15 @@
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-1-oop/bin/Debug/net10.0/license.txt
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-1-oop/bin/Debug/net10.0/OopFundamentals
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-1-oop/bin/Debug/net10.0/OopFundamentals.deps.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-1-oop/bin/Debug/net10.0/OopFundamentals.runtimeconfig.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-1-oop/bin/Debug/net10.0/OopFundamentals.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-1-oop/bin/Debug/net10.0/OopFundamentals.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-1-oop/obj/Debug/net10.0/OopFundamentals.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-1-oop/obj/Debug/net10.0/OopFundamentals.AssemblyInfoInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-1-oop/obj/Debug/net10.0/OopFundamentals.AssemblyInfo.cs
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-1-oop/obj/Debug/net10.0/OopFundamentals.csproj.CoreCompileInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-1-oop/obj/Debug/net10.0/OopFundamentals.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-1-oop/obj/Debug/net10.0/refint/OopFundamentals.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-1-oop/obj/Debug/net10.0/OopFundamentals.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-1-oop/obj/Debug/net10.0/OopFundamentals.genruntimeconfig.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-1-oop/obj/Debug/net10.0/ref/OopFundamentals.dll

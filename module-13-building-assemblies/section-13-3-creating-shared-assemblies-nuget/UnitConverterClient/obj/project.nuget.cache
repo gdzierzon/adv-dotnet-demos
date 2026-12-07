@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "J5dud9nBcmQ=",
+  "success": true,
+  "projectFilePath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-13-building-assemblies/section-13-3-creating-shared-assemblies-nuget/UnitConverterClient/UnitConverterClient.csproj",
+  "expectedPackageFiles": [
+    "/Users/gregordzierzon/.nuget/packages/unitconverterlib/1.2.0/unitconverterlib.1.2.0.nupkg.sha512"
+  ],
+  "logs": []
+}

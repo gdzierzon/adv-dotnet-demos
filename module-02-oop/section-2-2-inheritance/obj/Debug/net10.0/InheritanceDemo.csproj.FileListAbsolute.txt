@@ -1,0 +1,14 @@
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/bin/Debug/net10.0/InheritanceDemo
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/bin/Debug/net10.0/InheritanceDemo.deps.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/bin/Debug/net10.0/InheritanceDemo.runtimeconfig.json
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/bin/Debug/net10.0/InheritanceDemo.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/bin/Debug/net10.0/InheritanceDemo.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/obj/Debug/net10.0/InheritanceDemo.GeneratedMSBuildEditorConfig.editorconfig
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/obj/Debug/net10.0/InheritanceDemo.AssemblyInfoInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/obj/Debug/net10.0/InheritanceDemo.AssemblyInfo.cs
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/obj/Debug/net10.0/InheritanceDemo.csproj.CoreCompileInputs.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/obj/Debug/net10.0/InheritanceDemo.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/obj/Debug/net10.0/refint/InheritanceDemo.dll
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/obj/Debug/net10.0/InheritanceDemo.pdb
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/obj/Debug/net10.0/InheritanceDemo.genruntimeconfig.cache
+/Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/obj/Debug/net10.0/ref/InheritanceDemo.dll

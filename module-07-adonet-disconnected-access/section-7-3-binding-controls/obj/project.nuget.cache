@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "dgSpecHash": "VU0t9Hbmqd4=",
+  "success": false,
+  "projectFilePath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-07-adonet-disconnected-access/section-7-3-binding-controls/BindingControls.csproj",
+  "expectedPackageFiles": [],
+  "logs": [
+    {
+      "code": "NU1301",
+      "level": "Error",
+      "message": "The local source '/Users/gregordzierzon/repos/hott/update_dotnet_10/Lab_Files/AdvNET_CS/Packages' doesn't exist.",
+      "projectPath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-07-adonet-disconnected-access/section-7-3-binding-controls/BindingControls.csproj",
+      "filePath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-07-adonet-disconnected-access/section-7-3-binding-controls/BindingControls.csproj",
+      "targetGraphs": []
+    }
+  ]
+}

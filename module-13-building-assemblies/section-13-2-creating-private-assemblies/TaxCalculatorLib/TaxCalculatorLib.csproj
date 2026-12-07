@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>TaxCalculatorLib</AssemblyName>
+    <RootNamespace>TaxCalculatorLib</RootNamespace>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Company>HOTT Advanced .NET Demos</Company>
+    <Description>Private class library demonstrating assembly scope and XCOPY deployment.</Description>
+  </PropertyGroup>
+
+</Project>

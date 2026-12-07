@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BookCatalog>
+  <Book>
+    <BookId>101</BookId>
+    <Title>Clean Architecture</Title>
+    <Price>39.99</Price>
+  </Book>
+  <Book>
+    <BookId>102</BookId>
+    <Title>CLR via C#</Title>
+    <Price>forty nine dollars</Price>
+  </Book>
+  <Book>
+    <BookId>103</BookId>
+    <Title>Pro .NET Memory Management</Title>
+    <Rating>5</Rating>
+  </Book>
+</BookCatalog>
