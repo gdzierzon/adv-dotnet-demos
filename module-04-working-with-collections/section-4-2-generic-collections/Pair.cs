@@ -1,27 +1,25 @@
 namespace GenericCollections
 {
     // Custom generic class adapted from SG p. 4-25
-    public class Pair<T>
+    public class Pair<T> 
     {
-        private T _left;
-        private T _right;
+        public T Left { get; set; }
+        public T Right { get; set; }
 
         public Pair(T left, T right)
         {
-            _left = left;
-            _right = right;
+            Left = left;
+            Right = right;
         }
 
         public void Swap()
         {
-            T temp = _left;
-            _left = _right;
-            _right = temp;
+            (Left, Right) = (Right, Left);
         }
 
         public override string ToString()
         {
-            return $"Left: {_left} || Right: {_right}";
+            return $"Left: {Left} || Right: {Right}";
         }
     }
 }

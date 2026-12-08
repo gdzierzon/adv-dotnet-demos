@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Playground/00-Playground.csproj" Id="86da9c73-6593-44c9-b2ad-39da0a555b23" />
   <Project Path="section-4-1-overview-of-collections/01-OverviewOfCollections.csproj" />
   <Project Path="section-4-2-generic-collections/02-GenericCollections.csproj" />
   <Project Path="section-4-3-extension-methods/03-ExtensionMethods.csproj" />

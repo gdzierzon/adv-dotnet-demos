@@ -1,0 +1,17 @@
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\bin\Debug\net10.0\02-AsyncDelegatesDemo.exe
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\bin\Debug\net10.0\02-AsyncDelegatesDemo.deps.json
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\bin\Debug\net10.0\02-AsyncDelegatesDemo.runtimeconfig.json
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\bin\Debug\net10.0\02-AsyncDelegatesDemo.runtimeconfig.dev.json
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\bin\Debug\net10.0\02-AsyncDelegatesDemo.dll
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\bin\Debug\net10.0\02-AsyncDelegatesDemo.pdb
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\obj\Debug\net10.0\02-AsyncDelegatesDemo.GeneratedMSBuildEditorConfig.editorconfig
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\obj\Debug\net10.0\02-AsyncDelegatesDemo.AssemblyInfoInputs.cache
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\obj\Debug\net10.0\02-AsyncDelegatesDemo.AssemblyInfo.cs
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\obj\Debug\net10.0\02-AsyncDelegatesDemo.csproj.CoreCompileInputs.cache
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\obj\Debug\net10.0\02-AsyncDelegatesDemo.sourcelink.json
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\obj\Debug\net10.0\02-AsyncDelegatesDemo.dll
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\obj\Debug\net10.0\refint\02-AsyncDelegatesDemo.dll
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\obj\Debug\net10.0\02-AsyncDelegatesDemo.pdb
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\obj\Debug\net10.0\02-AsyncDelegatesDemo.genruntimeconfig.cache
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\obj\Debug\net10.0\ref\02-AsyncDelegatesDemo.dll
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-2-asynchronous-delegates\obj\Debug\net10.0\02-Async.6E4F18B5.Up2Date

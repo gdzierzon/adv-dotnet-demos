@@ -1,12 +1,38 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "D:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A3A7FF9D-3EEC-1698-23EA-AA95B5BD0307}|section-5-2-asynchronous-delegates\\02-AsyncDelegatesDemo.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-2-asynchronous-delegates\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A3A7FF9D-3EEC-1698-23EA-AA95B5BD0307}|section-5-2-asynchronous-delegates\\02-AsyncDelegatesDemo.csproj|solutionrelative:section-5-2-asynchronous-delegates\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-2-asynchronous-delegates\\Program.cs",
+              "RelativeDocumentMoniker": "section-5-2-asynchronous-delegates\\Program.cs",
+              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-2-asynchronous-delegates\\Program.cs",
+              "RelativeToolTip": "section-5-2-asynchronous-delegates\\Program.cs",
+              "ViewState": "AgIAAFIAAAAAAAAAAAAewGAAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T18:51:22.84Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

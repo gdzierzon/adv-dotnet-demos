@@ -8,15 +8,21 @@ namespace GenericCollections
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("============================================================");
-            Console.WriteLine("Module 4, Section 4-2: Generic Collections (.NET 10)");
-            Console.WriteLine("============================================================");
 
-            DemoList();
-            DemoDictionaryAndNestedList();
-            DemoDictionaryGotchaVsHashtable();
-            DemoQueueAndStack();
-            DemoCustomGenericsAndConstraints();
+            Pair<Person> numbers = new Pair<Person>(new Athlete("Alice", "Tennis"), new Athlete("Bob", "Golf"));
+            Console.WriteLine($"{numbers.Left} :: {numbers.Right}");
+            numbers.Swap();
+            Console.WriteLine($"{numbers.Left} :: {numbers.Right}");
+
+            //Console.WriteLine("============================================================");
+            //Console.WriteLine("Module 4, Section 4-2: Generic Collections (.NET 10)");
+            //Console.WriteLine("============================================================");
+
+            //DemoList();
+            //DemoDictionaryAndNestedList();
+            //DemoDictionaryGotchaVsHashtable();
+            //DemoQueueAndStack();
+            //DemoCustomGenericsAndConstraints();
         }
 
         // --------------------------------------------------------------------
@@ -152,12 +158,12 @@ namespace GenericCollections
         {
             Console.WriteLine("\n--- 5. Custom Generics: Pair<T>, MachineManager<T>, Swap<T> ---");
 
-            Pair<Book> bookPair = new Pair<Book>(
-                new Book("Clean Code", "Robert C. Martin", 42.00m),
-                new Book("Refactoring", "Martin Fowler", 47.50m));
-            Console.WriteLine("  Before Swap: {0}", bookPair);
-            bookPair.Swap();
-            Console.WriteLine("  After Swap:  {0}", bookPair);
+            //Pair<Book> bookPair = new Pair<Book>(
+            //    new Book("Clean Code", "Robert C. Martin", 42.00m),
+            //    new Book("Refactoring", "Martin Fowler", 47.50m));
+            //Console.WriteLine("  Before Swap: {0}", bookPair);
+            //bookPair.Swap();
+            //Console.WriteLine("  After Swap:  {0}", bookPair);
 
             MachineManager<ConveyorBelt> manager = new MachineManager<ConveyorBelt>(new ConveyorBelt("LINE-A"));
             manager.Start();

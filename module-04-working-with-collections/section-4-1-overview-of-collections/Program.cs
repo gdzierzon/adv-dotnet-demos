@@ -17,6 +17,7 @@ namespace OverviewOfCollections
             string[] fixedList = new string[3] { "Alpha", "Beta", "Gamma" };
             Console.WriteLine("  Array Length = {0}: [{1}]", fixedList.Length, string.Join(", ", fixedList));
 
+
             // 2. System.Collections.Generic.List<T> — type-safe, dynamic size (SG p. 4-5)
             Console.WriteLine("\n--- 2. Generic List<string> (Recommended) ---");
             List<string> myList = new List<string>();
@@ -24,12 +25,14 @@ namespace OverviewOfCollections
             myList.Add("Goodbye");
             Console.WriteLine("  List<string> Count = {0}: [{1}]", myList.Count, string.Join(", ", myList));
 
+
             // [NET 10 NOTE]: C# 12+ / .NET 10 introduces concise collection expressions [...]
             // that work uniformly for arrays, List<T>, Span<T>, and more.
             List<string> modernList = ["Widget", "Gadget", "Sprocket", "Gear"];
             modernList.RemoveAt(3);
             Console.WriteLine("  C# 12+ collection expression Count = {0}: [{1}]",
                 modernList.Count, string.Join(", ", modernList));
+
 
             // 3. Legacy System.Collections.ArrayList — NOT type-safe, boxes value types (SG p. 4-6)
             Console.WriteLine("\n--- 3. Legacy ArrayList (Avoid in New Code) ---");
