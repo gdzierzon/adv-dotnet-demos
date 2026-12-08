@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="section-6-3-connections-and-commands/03-ConnectionsAndCommands.csproj" />
+  <Project Path="section-6-5-working-with-stored-procedures/05-WorkingWithStoredProcedures.csproj" />
+  <Project Path="section-6-6-transactions/06-Transactions.csproj" />
+  <Project Path="section-6-7-optimizing-adonet/07-OptimizingAdoNet.csproj" />
+</Solution>

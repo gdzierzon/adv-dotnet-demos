@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "Dk8UiMa9y5U=",
+  "dgSpecHash": "xLqTCsbYE6Q=",
   "success": true,
-  "projectFilePath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-10-threading-part-1/section-10-5-synchronization/SynchronizationDemo.csproj",
+  "projectFilePath": "D:\\repos\\hott\\adv-dotnet-demos\\module-10-threading-part-1\\section-10-5-synchronization\\SynchronizationDemo.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

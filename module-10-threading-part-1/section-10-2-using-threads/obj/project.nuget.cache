@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "XvBxA2kj8fI=",
+  "dgSpecHash": "0kauNoXg4/A=",
   "success": true,
-  "projectFilePath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-10-threading-part-1/section-10-2-using-threads/UsingThreadsDemo.csproj",
+  "projectFilePath": "D:\\repos\\hott\\adv-dotnet-demos\\module-10-threading-part-1\\section-10-2-using-threads\\UsingThreadsDemo.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

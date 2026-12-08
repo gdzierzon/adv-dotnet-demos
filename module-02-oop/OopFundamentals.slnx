@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="section-2-1-oop/01-OopFundamentals.csproj" />
+  <Project Path="section-2-2-inheritance/02-InheritanceDemo.csproj" />
+  <Project Path="section-2-3-object-methods/03-ObjectMethodsDemo.csproj" />
+  <Project Path="section-2-4-interfaces/04-InterfacesDemo.csproj" />
+  <Project Path="section-2-5-common-dotnet-interfaces/05-CommonDotNetInterfaces.csproj" />
+</Solution>

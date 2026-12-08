@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "W5uqgIHfvTo=",
+  "dgSpecHash": "8+jS3td0YXk=",
   "success": true,
-  "projectFilePath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-14-attributes-and-reflection/section-14-2-custom-attributes/CustomAttributeReader/CustomAttributeReader.csproj",
+  "projectFilePath": "D:\\repos\\hott\\adv-dotnet-demos\\module-14-attributes-and-reflection\\section-14-2-custom-attributes\\CustomAttributeReader\\CustomAttributeReader.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

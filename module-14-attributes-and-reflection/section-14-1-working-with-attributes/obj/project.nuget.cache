@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "kGmopfXVQhM=",
+  "dgSpecHash": "PiXQvD/Q7Sk=",
   "success": true,
-  "projectFilePath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-14-attributes-and-reflection/section-14-1-working-with-attributes/WorkingWithAttributes.csproj",
+  "projectFilePath": "D:\\repos\\hott\\adv-dotnet-demos\\module-14-attributes-and-reflection\\section-14-1-working-with-attributes\\WorkingWithAttributes.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

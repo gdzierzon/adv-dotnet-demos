@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "DZweW+L/ZWs=",
+  "dgSpecHash": "d2tWGmCsyLs=",
   "success": true,
-  "projectFilePath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/appendices/appendix-f-calling-dotnet-from-unmanaged/AppendixFCallingDotNetFromUnmanaged.csproj",
+  "projectFilePath": "D:\\repos\\hott\\adv-dotnet-demos\\appendices\\appendix-f-calling-dotnet-from-unmanaged\\AppendixFCallingDotNetFromUnmanaged.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

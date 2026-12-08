@@ -1,43 +1,68 @@
 {
   "version": 4,
   "targets": {
-    "net10.0-windows": {}
+    "net10.0-windows": {
+      "ToolContractsLib/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/ToolContractsLib.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/ToolContractsLib.dll": {}
+        }
+      }
+    }
   },
-  "libraries": {},
+  "libraries": {
+    "ToolContractsLib/1.0.0": {
+      "type": "project",
+      "path": "../ToolContractsLib/ToolContractsLib.csproj",
+      "msbuildProject": "../ToolContractsLib/ToolContractsLib.csproj"
+    }
+  },
   "projectFileDependencyGroups": {
-    "net10.0-windows": []
+    "net10.0-windows": [
+      "ToolContractsLib >= 1.0.0"
+    ]
   },
   "packageFolders": {
-    "/Users/gregordzierzon/.nuget/packages/": {}
+    "C:\\Users\\grego\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-14-attributes-and-reflection/section-14-3-using-reflection/SampleToolsLib/SampleToolsLib.csproj",
+      "projectUniqueName": "D:\\repos\\hott\\adv-dotnet-demos\\module-14-attributes-and-reflection\\section-14-3-using-reflection\\SampleToolsLib\\SampleToolsLib.csproj",
       "projectName": "SampleToolsLib",
-      "projectPath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-14-attributes-and-reflection/section-14-3-using-reflection/SampleToolsLib/SampleToolsLib.csproj",
-      "packagesPath": "/Users/gregordzierzon/.nuget/packages/",
-      "outputPath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-14-attributes-and-reflection/section-14-3-using-reflection/SampleToolsLib/obj/",
+      "projectPath": "D:\\repos\\hott\\adv-dotnet-demos\\module-14-attributes-and-reflection\\section-14-3-using-reflection\\SampleToolsLib\\SampleToolsLib.csproj",
+      "packagesPath": "C:\\Users\\grego\\.nuget\\packages\\",
+      "outputPath": "D:\\repos\\hott\\adv-dotnet-demos\\module-14-attributes-and-reflection\\section-14-3-using-reflection\\SampleToolsLib\\obj\\",
       "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/NuGet.Config",
-        "/Users/gregordzierzon/.nuget/NuGet/NuGet.Config"
+        "D:\\repos\\hott\\adv-dotnet-demos\\NuGet.Config",
+        "C:\\Users\\grego\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
         "net10.0-windows"
       ],
       "sources": {
-        "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-13-building-assemblies/LocalFeed": {},
-        "/Users/gregordzierzon/repos/hott/update_dotnet_10/Lab_Files/AdvNET_CS/Packages": {},
-        "/opt/homebrew/Cellar/dotnet/10.0.401/libexec/library-packs": {}
+        "C:\\Program Files\\dotnet\\library-packs": {},
+        "D:\\repos\\hott\\adv-dotnet-demos\\module-13-building-assemblies\\LocalFeed": {},
+        "D:\\repos\\hott\\update_dotnet_10\\Lab_Files\\AdvNET_CS\\Packages": {}
       },
       "frameworks": {
         "net10.0-windows": {
           "framework": "net10.0-windows7.0",
           "targetAlias": "net10.0-windows",
           "projectReferences": {
-            "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-14-attributes-and-reflection/section-14-3-using-reflection/ToolContractsLib/ToolContractsLib.csproj": {
-              "projectPath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-14-attributes-and-reflection/section-14-3-using-reflection/ToolContractsLib/ToolContractsLib.csproj"
+            "D:\\repos\\hott\\adv-dotnet-demos\\module-14-attributes-and-reflection\\section-14-3-using-reflection\\ToolContractsLib\\ToolContractsLib.csproj": {
+              "projectPath": "D:\\repos\\hott\\adv-dotnet-demos\\module-14-attributes-and-reflection\\section-14-3-using-reflection\\ToolContractsLib\\ToolContractsLib.csproj"
             }
           }
         }
@@ -52,7 +77,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.400"
+      "SdkAnalysisLevel": "11.0.100"
     },
     "frameworks": {
       "net10.0-windows": {
@@ -69,12 +94,6 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
-        "downloadDependencies": [
-          {
-            "name": "Microsoft.WindowsDesktop.App.Ref",
-            "version": "[10.0.12, 10.0.12]"
-          }
-        ],
         "frameworkReferences": {
           "Microsoft.NETCore.App": {
             "privateAssets": "all"
@@ -83,14 +102,14 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "/opt/homebrew/Cellar/dotnet/10.0.401/libexec/sdk/10.0.401/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",
           "Microsoft.Win32.Primitives": "(,4.3.32767]",
           "Microsoft.Win32.Registry": "(,5.0.32767]",
-          "Microsoft.Win32.Registry.AccessControl": "(,9.0.32767]",
-          "Microsoft.Win32.SystemEvents": "(,9.0.32767]",
+          "Microsoft.Win32.Registry.AccessControl": "(,10.0.32767]",
+          "Microsoft.Win32.SystemEvents": "(,10.0.32767]",
           "runtime.any.System.Collections": "(,4.3.32767]",
           "runtime.any.System.Diagnostics.Tools": "(,4.3.32767]",
           "runtime.any.System.Diagnostics.Tracing": "(,4.3.32767]",
@@ -231,7 +250,7 @@
           "runtime.win8-arm.runtime.native.System.IO.Compression": "(,4.3.32767]",
           "System.AppContext": "(,4.3.32767]",
           "System.Buffers": "(,5.0.32767]",
-          "System.CodeDom": "(,9.0.32767]",
+          "System.CodeDom": "(,10.0.32767]",
           "System.Collections": "(,4.3.32767]",
           "System.Collections.Concurrent": "(,4.3.32767]",
           "System.Collections.Immutable": "(,10.0.32767]",
@@ -242,27 +261,28 @@
           "System.ComponentModel.EventBasedAsync": "(,4.3.32767]",
           "System.ComponentModel.Primitives": "(,4.3.32767]",
           "System.ComponentModel.TypeConverter": "(,4.3.32767]",
-          "System.Configuration.ConfigurationManager": "(,9.0.32767]",
+          "System.Configuration.ConfigurationManager": "(,10.0.32767]",
           "System.Console": "(,4.3.32767]",
           "System.Data.Common": "(,4.3.32767]",
           "System.Data.DataSetExtensions": "(,4.4.32767]",
           "System.Diagnostics.Contracts": "(,4.3.32767]",
           "System.Diagnostics.Debug": "(,4.3.32767]",
           "System.Diagnostics.DiagnosticSource": "(,10.0.32767]",
-          "System.Diagnostics.EventLog": "(,9.0.32767]",
+          "System.Diagnostics.EventLog": "(,10.0.32767]",
           "System.Diagnostics.FileVersionInfo": "(,4.3.32767]",
-          "System.Diagnostics.PerformanceCounter": "(,9.0.32767]",
+          "System.Diagnostics.PerformanceCounter": "(,10.0.32767]",
           "System.Diagnostics.Process": "(,4.3.32767]",
           "System.Diagnostics.StackTrace": "(,4.3.32767]",
           "System.Diagnostics.TextWriterTraceListener": "(,4.3.32767]",
           "System.Diagnostics.Tools": "(,4.3.32767]",
           "System.Diagnostics.TraceSource": "(,4.3.32767]",
           "System.Diagnostics.Tracing": "(,4.3.32767]",
-          "System.DirectoryServices": "(,9.0.32767]",
-          "System.Drawing.Common": "(,9.0.32767]",
+          "System.DirectoryServices": "(,10.0.32767]",
+          "System.Drawing.Common": "(,10.0.32767]",
           "System.Drawing.Primitives": "(,4.3.32767]",
           "System.Dynamic.Runtime": "(,4.3.32767]",
           "System.Formats.Asn1": "(,10.0.32767]",
+          "System.Formats.Nrbf": "(,10.0.32767]",
           "System.Formats.Tar": "(,10.0.32767]",
           "System.Globalization": "(,4.3.32767]",
           "System.Globalization.Calendars": "(,4.3.32767]",
@@ -277,7 +297,7 @@
           "System.IO.FileSystem.Watcher": "(,4.3.32767]",
           "System.IO.IsolatedStorage": "(,4.3.32767]",
           "System.IO.MemoryMappedFiles": "(,4.3.32767]",
-          "System.IO.Packaging": "(,9.0.32767]",
+          "System.IO.Packaging": "(,10.0.32767]",
           "System.IO.Pipelines": "(,10.0.32767]",
           "System.IO.Pipes": "(,4.3.32767]",
           "System.IO.Pipes.AccessControl": "(,5.0.32767]",
@@ -314,7 +334,7 @@
           "System.Reflection.Metadata": "(,10.0.32767]",
           "System.Reflection.Primitives": "(,4.3.32767]",
           "System.Reflection.TypeExtensions": "(,4.3.32767]",
-          "System.Resources.Extensions": "(,9.0.32767]",
+          "System.Resources.Extensions": "(,10.0.32767]",
           "System.Resources.Reader": "(,4.3.32767]",
           "System.Resources.ResourceManager": "(,4.3.32767]",
           "System.Resources.Writer": "(,4.3.32767]",
@@ -338,12 +358,12 @@
           "System.Security.Cryptography.Csp": "(,4.3.32767]",
           "System.Security.Cryptography.Encoding": "(,4.3.32767]",
           "System.Security.Cryptography.OpenSsl": "(,5.0.32767]",
-          "System.Security.Cryptography.Pkcs": "(,9.0.32767]",
+          "System.Security.Cryptography.Pkcs": "(,10.0.32767]",
           "System.Security.Cryptography.Primitives": "(,4.3.32767]",
-          "System.Security.Cryptography.ProtectedData": "(,9.0.32767]",
+          "System.Security.Cryptography.ProtectedData": "(,10.0.32767]",
           "System.Security.Cryptography.X509Certificates": "(,4.3.32767]",
-          "System.Security.Cryptography.Xml": "(,9.0.32767]",
-          "System.Security.Permissions": "(,9.0.32767]",
+          "System.Security.Cryptography.Xml": "(,10.0.32767]",
+          "System.Security.Permissions": "(,10.0.32767]",
           "System.Security.Principal": "(,4.3.32767]",
           "System.Security.Principal.Windows": "(,5.0.32767]",
           "System.Security.SecureString": "(,4.3.32767]",
@@ -365,7 +385,7 @@
           "System.Threading.ThreadPool": "(,4.3.32767]",
           "System.Threading.Timer": "(,4.3.32767]",
           "System.ValueTuple": "(,4.5.32767]",
-          "System.Windows.Extensions": "(,9.0.32767]",
+          "System.Windows.Extensions": "(,10.0.32767]",
           "System.Xml.ReaderWriter": "(,4.3.32767]",
           "System.Xml.XDocument": "(,4.3.32767]",
           "System.Xml.XmlDocument": "(,4.3.32767]",
@@ -375,12 +395,5 @@
         }
       }
     }
-  },
-  "logs": [
-    {
-      "code": "NU1301",
-      "level": "Error",
-      "message": "The local source '/Users/gregordzierzon/repos/hott/update_dotnet_10/Lab_Files/AdvNET_CS/Packages' doesn't exist."
-    }
-  ]
+  }
 }

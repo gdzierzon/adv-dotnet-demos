@@ -12,3 +12,20 @@
 /Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-01-dotnet-type-fundamentals/section-1-1-types-fundamentals/obj/Debug/net10.0/TypesFundamentals.pdb
 /Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-01-dotnet-type-fundamentals/section-1-1-types-fundamentals/obj/Debug/net10.0/TypesFundamentals.genruntimeconfig.cache
 /Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-01-dotnet-type-fundamentals/section-1-1-types-fundamentals/obj/Debug/net10.0/ref/TypesFundamentals.dll
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\bin\Debug\net10.0\TypesFundamentals.exe
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\bin\Debug\net10.0\TypesFundamentals.deps.json
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\bin\Debug\net10.0\TypesFundamentals.runtimeconfig.json
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\bin\Debug\net10.0\TypesFundamentals.runtimeconfig.dev.json
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\bin\Debug\net10.0\TypesFundamentals.dll
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\bin\Debug\net10.0\TypesFundamentals.pdb
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\obj\Debug\net10.0\TypesFundamentals.GeneratedMSBuildEditorConfig.editorconfig
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\obj\Debug\net10.0\TypesFundamentals.AssemblyInfoInputs.cache
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\obj\Debug\net10.0\TypesFundamentals.AssemblyInfo.cs
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\obj\Debug\net10.0\TypesFundamentals.csproj.CoreCompileInputs.cache
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\obj\Debug\net10.0\TypesFundamentals.sourcelink.json
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\obj\Debug\net10.0\TypesFundamentals.dll
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\obj\Debug\net10.0\refint\TypesFundamentals.dll
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\obj\Debug\net10.0\TypesFundamentals.pdb
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\obj\Debug\net10.0\TypesFundamentals.genruntimeconfig.cache
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\obj\Debug\net10.0\ref\TypesFundamentals.dll
+D:\repos\hott\adv-dotnet-demos\module-01-dotnet-type-fundamentals\section-1-1-types-fundamentals\obj\Debug\net10.0\TypesFun.A20B6EDC.Up2Date

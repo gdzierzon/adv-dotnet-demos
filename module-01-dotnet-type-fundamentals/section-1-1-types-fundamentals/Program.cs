@@ -8,21 +8,67 @@ namespace TypesFundamentals
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("============================================================");
-            Console.WriteLine("Module 1, Section 1-1: .NET Type Fundamentals (.NET 10)");
-            Console.WriteLine("============================================================");
+            VarDemo();
+            //int[] numbers = new int[3] { 1, 2, 3 };
+            //Console.WriteLine(numbers.Length);
+            //Resize(ref numbers);
+            //numbers[3] = 4;
 
-            DemoValueAndReferenceTypes();
-            DemoPassingParameters();
-            DemoConversionsAndCasting();
-            DemoBoxingAndUnboxing();
-            DemoNullableValueTypes();
-            DemoNullableReferenceTypesNet10();
-            DemoImplicitTyping();
-            DemoDynamicTypes();
+            //Console.WriteLine(numbers.Length);
 
-            Console.WriteLine("\nAll Section 1-1 demos completed.");
+            //Console.Write("Enter a number:");
+            //var intput = Console.ReadLine();
+
+            //bool success = Double.TryParse(intput, out double number);
+
+            //if (success)
+            //{
+            //    Console.WriteLine("You entered: {0}", number);
+            //}
+            //else
+            //{
+            //    Console.WriteLine("Invalid input.");
+            //}
+
+            //Console.WriteLine("============================================================");
+            //Console.WriteLine("Module 1, Section 1-1: .NET Type Fundamentals (.NET 10)");
+            //Console.WriteLine("============================================================");
+
+            //DemoValueAndReferenceTypes();
+            //DemoPassingParameters();
+            //DemoConversionsAndCasting();
+            //DemoBoxingAndUnboxing();
+            //DemoNullableValueTypes();
+            //DemoNullableReferenceTypesNet10();
+            //DemoImplicitTyping();
+            //DemoDynamicTypes();
+
+            //Console.WriteLine("\nAll Section 1-1 demos completed.");
         }
+
+        public static void VarDemo()
+        {
+            var age = 15;
+           // age = "fifteen"; // Compile-time error: cannot convert string to int";
+
+           dynamic person = new ExpandoObject();
+           person.Name = "John";
+           person.Age = 30;
+           person.Name = 50;
+
+           Console.WriteLine("Name: {0}, Age: {1}", person.Name, person.Age);
+
+        }
+
+        public static void Resize(ref int[] nums)
+        {
+            int[] newNums = new int[nums.Length * 2];
+            Array.Copy(nums, newNums, nums.Length);
+            nums = newNums;
+        }
+
+
+
 
         // --------------------------------------------------------------------
         // 1. CTS & Value Types vs. Reference Types (SG p. 1-4 to 1-6)
@@ -192,12 +238,23 @@ namespace TypesFundamentals
         {
             Console.WriteLine("\n--- 5. Nullable Value Types (Nullable<T> / T?) ---");
 
+            Object age1 = null;
+            if (age1 != null)
+            {
+                Console.WriteLine((int)age1);
+            }
+            int? age = null;
+            if (age.HasValue)
+            {
+                Console.WriteLine(age.Value);
+            }
             DateTime? shipDate = null;
             Nullable<DateTime> altShipDate = new DateTime(2026, 4, 15);
 
             Console.WriteLine("shipDate.HasValue    = {0}", shipDate.HasValue);
             Console.WriteLine("altShipDate.HasValue = {0} (Value = {1:d})",
                 altShipDate.HasValue, altShipDate.Value);
+
 
             // Arithmetic with nullable value types propagates null (SG p. 1-20)
             decimal? octSales = 3423.54M;

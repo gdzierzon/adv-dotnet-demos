@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="section-4-1-overview-of-collections/01-OverviewOfCollections.csproj" />
+  <Project Path="section-4-2-generic-collections/02-GenericCollections.csproj" />
+  <Project Path="section-4-3-extension-methods/03-ExtensionMethods.csproj" />
+  <Project Path="section-4-4-covariance-and-contravariance/04-CovarianceAndContravariance.csproj" />
+  <Project Path="section-4-5-enumerable-collections/05-EnumerableCollections.csproj" />
+</Solution>

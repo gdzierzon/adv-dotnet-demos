@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "kzB+Z/VMPOY=",
+  "dgSpecHash": "Z+/1Jusll5c=",
   "success": true,
-  "projectFilePath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-11-threading-part-2-thread-pool/section-11-4-threadpool-and-performance/ThreadPoolPerformanceDemo.csproj",
+  "projectFilePath": "D:\\repos\\hott\\adv-dotnet-demos\\module-11-threading-part-2-thread-pool\\section-11-4-threadpool-and-performance\\ThreadPoolPerformanceDemo.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

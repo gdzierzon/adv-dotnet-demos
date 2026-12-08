@@ -1,29 +1,34 @@
 {
   "format": 1,
   "restore": {
-    "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-01-dotnet-type-fundamentals/section-1-1-types-fundamentals/TypesFundamentals.csproj": {}
+    "D:\\repos\\hott\\adv-dotnet-demos\\module-01-dotnet-type-fundamentals\\section-1-1-types-fundamentals\\TypesFundamentals.csproj": {}
   },
   "projects": {
-    "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-01-dotnet-type-fundamentals/section-1-1-types-fundamentals/TypesFundamentals.csproj": {
+    "D:\\repos\\hott\\adv-dotnet-demos\\module-01-dotnet-type-fundamentals\\section-1-1-types-fundamentals\\TypesFundamentals.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-01-dotnet-type-fundamentals/section-1-1-types-fundamentals/TypesFundamentals.csproj",
+        "projectUniqueName": "D:\\repos\\hott\\adv-dotnet-demos\\module-01-dotnet-type-fundamentals\\section-1-1-types-fundamentals\\TypesFundamentals.csproj",
         "projectName": "TypesFundamentals",
-        "projectPath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-01-dotnet-type-fundamentals/section-1-1-types-fundamentals/TypesFundamentals.csproj",
-        "packagesPath": "/Users/gregordzierzon/.nuget/packages/",
-        "outputPath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-01-dotnet-type-fundamentals/section-1-1-types-fundamentals/obj/",
+        "projectPath": "D:\\repos\\hott\\adv-dotnet-demos\\module-01-dotnet-type-fundamentals\\section-1-1-types-fundamentals\\TypesFundamentals.csproj",
+        "packagesPath": "C:\\Users\\grego\\.nuget\\packages\\",
+        "outputPath": "D:\\repos\\hott\\adv-dotnet-demos\\module-01-dotnet-type-fundamentals\\section-1-1-types-fundamentals\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/NuGet.Config",
-          "/Users/gregordzierzon/.nuget/NuGet/NuGet.Config"
+          "D:\\repos\\hott\\adv-dotnet-demos\\NuGet.Config",
+          "C:\\Users\\grego\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-13-building-assemblies/LocalFeed": {},
-          "/Users/gregordzierzon/repos/hott/update_dotnet_10/Lab_Files/AdvNET_CS/Packages": {},
-          "/opt/homebrew/Cellar/dotnet/10.0.401/libexec/library-packs": {}
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "D:\\repos\\hott\\adv-dotnet-demos\\module-13-building-assemblies\\LocalFeed": {},
+          "D:\\repos\\hott\\update_dotnet_10\\Lab_Files\\AdvNET_CS\\Packages": {}
         },
         "frameworks": {
           "net10.0": {
@@ -42,7 +47,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net10.0": {
@@ -64,7 +69,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/opt/homebrew/Cellar/dotnet/10.0.401/libexec/sdk/10.0.401/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

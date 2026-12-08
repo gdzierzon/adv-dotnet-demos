@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "aADDzFMYk44=",
+  "dgSpecHash": "BvXXcfIfQNw=",
   "success": true,
-  "projectFilePath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-12-threading-part-3-parallel-programming/section-12-4-concurrent-collections/ConcurrentCollectionsDemo.csproj",
+  "projectFilePath": "D:\\repos\\hott\\adv-dotnet-demos\\module-12-threading-part-3-parallel-programming\\section-12-4-concurrent-collections\\ConcurrentCollectionsDemo.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

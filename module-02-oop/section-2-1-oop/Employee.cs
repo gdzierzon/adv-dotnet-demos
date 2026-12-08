@@ -14,10 +14,6 @@ namespace OopFundamentals
         private static string _companyName;
         private static int _countOfEmployees;
 
-        // Private instance backing fields (SG p. 2-8)
-        private int _id;
-        private string _name;
-        private float _pay;
 
         // Static constructor: runs automatically once before any static member or instance is accessed (SG p. 2-24)
         static Employee()
@@ -53,6 +49,13 @@ namespace OopFundamentals
             JobTitle = "Staff";
             _countOfEmployees += 1;
         }
+
+
+
+        // Private instance backing fields (SG p. 2-8)
+        private int _id;
+        private string _name;
+        private float _pay;
 
         // Read-only traditional property (SG p. 2-8)
         public int ID

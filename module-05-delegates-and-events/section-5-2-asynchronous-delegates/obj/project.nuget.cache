@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "RmvF06+R8Rw=",
+  "dgSpecHash": "cxzoyKe0Dig=",
   "success": true,
-  "projectFilePath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-05-delegates-and-events/section-5-2-asynchronous-delegates/AsyncDelegatesDemo.csproj",
+  "projectFilePath": "D:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-2-asynchronous-delegates\\02-AsyncDelegatesDemo.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

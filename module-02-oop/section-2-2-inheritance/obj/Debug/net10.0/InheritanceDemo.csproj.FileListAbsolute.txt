@@ -12,3 +12,20 @@
 /Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/obj/Debug/net10.0/InheritanceDemo.pdb
 /Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/obj/Debug/net10.0/InheritanceDemo.genruntimeconfig.cache
 /Users/gregordzierzon/My Drive/Clients/HOTT/content writing/Advanced_NET/demos/module-02-oop/section-2-2-inheritance/obj/Debug/net10.0/ref/InheritanceDemo.dll
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\bin\Debug\net10.0\InheritanceDemo.exe
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\bin\Debug\net10.0\InheritanceDemo.deps.json
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\bin\Debug\net10.0\InheritanceDemo.runtimeconfig.json
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\bin\Debug\net10.0\InheritanceDemo.runtimeconfig.dev.json
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\bin\Debug\net10.0\InheritanceDemo.dll
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\bin\Debug\net10.0\InheritanceDemo.pdb
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\obj\Debug\net10.0\InheritanceDemo.GeneratedMSBuildEditorConfig.editorconfig
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\obj\Debug\net10.0\InheritanceDemo.AssemblyInfoInputs.cache
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\obj\Debug\net10.0\InheritanceDemo.AssemblyInfo.cs
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\obj\Debug\net10.0\InheritanceDemo.csproj.CoreCompileInputs.cache
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\obj\Debug\net10.0\InheritanceDemo.sourcelink.json
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\obj\Debug\net10.0\InheritanceDemo.dll
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\obj\Debug\net10.0\refint\InheritanceDemo.dll
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\obj\Debug\net10.0\InheritanceDemo.pdb
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\obj\Debug\net10.0\InheritanceDemo.genruntimeconfig.cache
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\obj\Debug\net10.0\ref\InheritanceDemo.dll
+D:\repos\hott\adv-dotnet-demos\module-02-oop\section-2-2-inheritance\obj\Debug\net10.0\Inherita.5633D828.Up2Date

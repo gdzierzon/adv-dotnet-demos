@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "jsu/G/4HGX4=",
+  "dgSpecHash": "bvEjnOAZ6Ok=",
   "success": true,
-  "projectFilePath": "/Users/gregordzierzon/repos/hott/adv-dotnet-demos/module-13-building-assemblies/section-13-2-creating-private-assemblies/TaxClient/TaxClient.csproj",
+  "projectFilePath": "D:\\repos\\hott\\adv-dotnet-demos\\module-13-building-assemblies\\section-13-2-creating-private-assemblies\\TaxClient\\TaxClient.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }
