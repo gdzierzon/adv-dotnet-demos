@@ -79,8 +79,20 @@ namespace FormattingOutput
             Console.WriteLine("  General (G):         {0:G}", sampleDate);
             Console.WriteLine("  Sortable ISO (s):    {0:s}", sampleDate);
 
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine();
+
             DateTime birthday = new DateTime(1963, 2, 9);
             Console.WriteLine("  Custom dd-MMMM-yy:   {0}", birthday.ToString("dd-MMMM-yy"));
+            var message = String.Format("  Custom dd-MMMM-yy:   {0:dd-MMMM-yy}", birthday);
+
+            Console.WriteLine($" Custom Number:   {1234:N2}");
+            Console.WriteLine($" Custom Date:   {birthday:MMM, d yy}");
+
+
+            Console.WriteLine();
+
             Console.WriteLine("  Custom MMM d, yyyy:  {0}", birthday.ToString("MMM d, yyyy"));
             Console.WriteLine("  pay.ToString(\"C\"):   {0}", pay.ToString("C"));
         }

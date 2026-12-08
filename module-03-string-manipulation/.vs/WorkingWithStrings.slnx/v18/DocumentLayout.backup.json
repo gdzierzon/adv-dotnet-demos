@@ -3,8 +3,8 @@
   "WorkspaceRootPath": "D:\\repos\\hott\\adv-dotnet-demos\\module-03-string-manipulation\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{CC61D995-5C88-5FD6-C2D2-BBD68C41CCCD}|section-3-1-working-with-strings\\01-WorkingWithStrings.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-03-string-manipulation\\section-3-1-working-with-strings\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CC61D995-5C88-5FD6-C2D2-BBD68C41CCCD}|section-3-1-working-with-strings\\01-WorkingWithStrings.csproj|solutionrelative:section-3-1-working-with-strings\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4CB73DB8-8934-5F08-13AD-AA89C082EB18}|section-3-6-regular-expressions\\06-RegularExpressions.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-03-string-manipulation\\section-3-6-regular-expressions\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4CB73DB8-8934-5F08-13AD-AA89C082EB18}|section-3-6-regular-expressions\\06-RegularExpressions.csproj|solutionrelative:section-3-6-regular-expressions\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -20,13 +20,13 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Program.cs",
-              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-03-string-manipulation\\section-3-1-working-with-strings\\Program.cs",
-              "RelativeDocumentMoniker": "section-3-1-working-with-strings\\Program.cs",
-              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-03-string-manipulation\\section-3-1-working-with-strings\\Program.cs",
-              "RelativeToolTip": "section-3-1-working-with-strings\\Program.cs",
-              "ViewState": "AgIAACsAAAAAAQAAAAATwAAAAAAAAAAAAAAAAA==",
+              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-03-string-manipulation\\section-3-6-regular-expressions\\Program.cs",
+              "RelativeDocumentMoniker": "section-3-6-regular-expressions\\Program.cs",
+              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-03-string-manipulation\\section-3-6-regular-expressions\\Program.cs*",
+              "RelativeToolTip": "section-3-6-regular-expressions\\Program.cs*",
+              "ViewState": "AgIAAGgAAAAAAAAAAAASwG4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T12:27:21.255Z",
+              "WhenOpened": "2026-12-08T17:25:40.125Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             }

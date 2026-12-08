@@ -19,6 +19,7 @@ namespace WorkingWithCultures
             Console.WriteLine("\n--- 1. Current Culture & Supported Specific Cultures ---");
             CultureInfo current = Thread.CurrentThread.CurrentCulture;
             Console.WriteLine("  Current Thread Culture: {0} ({1})", current.Name, current.DisplayName);
+            Console.WriteLine();
 
             CultureInfo[] specificCultures = CultureInfo.GetCultures(CultureTypes.SpecificCultures);
             Console.WriteLine("  Total SpecificCultures available in .NET 10: {0}", specificCultures.Length);
@@ -46,6 +47,7 @@ namespace WorkingWithCultures
 
             string germanNumber = "12.456,00";
             decimal parsedAmount = decimal.Parse(germanNumber, deDE.NumberFormat);
+            //parsedAmount = decimal.Parse(germanNumber); // exception
             Console.WriteLine("  Parsed \"{0}\" (de-DE) -> decimal value {1}",
                 germanNumber, parsedAmount.ToString("N2", CultureInfo.InvariantCulture));
 

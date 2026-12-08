@@ -1,0 +1,17 @@
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\bin\Debug\net10.0\04-UsingStringBuilder.exe
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\bin\Debug\net10.0\04-UsingStringBuilder.deps.json
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\bin\Debug\net10.0\04-UsingStringBuilder.runtimeconfig.json
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\bin\Debug\net10.0\04-UsingStringBuilder.runtimeconfig.dev.json
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\bin\Debug\net10.0\04-UsingStringBuilder.dll
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\bin\Debug\net10.0\04-UsingStringBuilder.pdb
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\obj\Debug\net10.0\04-UsingStringBuilder.GeneratedMSBuildEditorConfig.editorconfig
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\obj\Debug\net10.0\04-UsingStringBuilder.AssemblyInfoInputs.cache
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\obj\Debug\net10.0\04-UsingStringBuilder.AssemblyInfo.cs
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\obj\Debug\net10.0\04-UsingStringBuilder.csproj.CoreCompileInputs.cache
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\obj\Debug\net10.0\04-UsingStringBuilder.sourcelink.json
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\obj\Debug\net10.0\04-UsingStringBuilder.dll
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\obj\Debug\net10.0\refint\04-UsingStringBuilder.dll
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\obj\Debug\net10.0\04-UsingStringBuilder.pdb
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\obj\Debug\net10.0\04-UsingStringBuilder.genruntimeconfig.cache
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\obj\Debug\net10.0\ref\04-UsingStringBuilder.dll
+D:\repos\hott\adv-dotnet-demos\module-03-string-manipulation\section-3-4-using-stringbuilder\obj\Debug\net10.0\04-Using.D13F6BEC.Up2Date

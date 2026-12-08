@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("05-WorkingWithCultures")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fc10a0e7e56acf6a70944a1d616fa41db56b909f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+61014d34dd8ee85bc575bf210fd9c6bda295a939")]
 [assembly: System.Reflection.AssemblyProductAttribute("05-WorkingWithCultures")]
 [assembly: System.Reflection.AssemblyTitleAttribute("05-WorkingWithCultures")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

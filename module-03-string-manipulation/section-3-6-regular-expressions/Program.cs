@@ -17,6 +17,7 @@ namespace RegularExpressions
             Console.WriteLine("Module 3, Section 3-6: Regular Expressions (.NET 10)");
             Console.WriteLine("============================================================");
 
+
             // 1. Validating Input with Regex.IsMatch (SG p. 3-54, 3-59, 3-62)
             Console.WriteLine("\n--- 1. Validation with Regex.IsMatch (SSN, ZIP, Email) ---");
             string[] ssnSamples = { "123-45-6789", "12-345-6789", "ABC-45-6789" };
@@ -25,11 +26,15 @@ namespace RegularExpressions
                 Console.WriteLine("  IsSSN(\"{0}\") => {1}", s, IsSSN(s));
             }
 
+            Console.WriteLine();
+
             string[] zipSamples = { "75229", "75229-1234", "TX75229", "7522" };
             foreach (string z in zipSamples)
             {
                 Console.WriteLine("  UsZipCodeRegex.IsMatch(\"{0}\") => {1}", z, UsZipCodeRegex().IsMatch(z));
             }
+
+            Console.WriteLine();
 
             // Always prefer passing a match timeout when constructing dynamic Regex instances in .NET 10
             Regex emailRegex = new Regex(
@@ -42,6 +47,10 @@ namespace RegularExpressions
                 Console.WriteLine("  IsEmail(\"{0}\") => {1}", email, emailRegex.IsMatch(email));
             }
 
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine();
+
             // 2. Regex.Replace (SG p. 3-63)
             Console.WriteLine("\n--- 2. Regex.Replace (Expanding State Abbreviation) ---");
             string address = "Dallas, TX    75229";
@@ -49,11 +58,21 @@ namespace RegularExpressions
             Console.WriteLine("  Before: \"{0}\"", address);
             Console.WriteLine("  After:  \"{0}\"", expanded);
 
+
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine();
+
             // 3. Back References with Regex.Replace (SG p. 3-64)
             Console.WriteLine("\n--- 3. Back References ($1, $2, $3) for Phone Formatting ---");
             string rawPhone = "8004130939";
             string formattedPhone = Regex.Replace(rawPhone, @"(\d{3})(\d{3})(\d{4})", "($1) $2-$3");
             Console.WriteLine("  \"{0}\" -> \"{1}\"", rawPhone, formattedPhone);
+
+
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine();
 
             // 4. Regex.Split (SG p. 3-65)
             Console.WriteLine("\n--- 4. Regex.Split (Comma + Variable Whitespace) ---");
@@ -63,6 +82,11 @@ namespace RegularExpressions
             {
                 Console.WriteLine("  {0}: {1}", i, names[i]);
             }
+
+
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine();
 
             // 5. MatchCollection with Regex.Matches (SG p. 3-66)
             Console.WriteLine("\n--- 5. MatchCollection (Finding Words Containing 'ain') ---");
@@ -75,6 +99,7 @@ namespace RegularExpressions
                 Console.WriteLine("    Match: \"{0}\" (at index {1})", item.Value, item.Index);
             }
         }
+
 
         // Adapted directly from SG p. 3-62
         public static bool IsSSN(string input)
