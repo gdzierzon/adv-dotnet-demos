@@ -17,6 +17,7 @@ namespace Section7_2_ProcessingXmlWithDataSet
             string outputDir = Path.Combine(AppContext.BaseDirectory, "XmlOutput");
             Directory.CreateDirectory(outputDir);
 
+
             // Load Employees & Shippers from Northwind (falls back to sample data if SQL Server isn't reachable)
             DataSet sourceDs = LoadDataSetFromNorthwindOrFallback();
 

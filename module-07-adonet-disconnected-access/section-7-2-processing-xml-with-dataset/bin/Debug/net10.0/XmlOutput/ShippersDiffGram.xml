@@ -25,6 +25,54 @@
       <City>Kirkland</City>
       <Country>USA</Country>
     </Employees>
+    <Employees diffgr:id="Employees4" msdata:rowOrder="3">
+      <EmployeeID>4</EmployeeID>
+      <FirstName>Margaret</FirstName>
+      <LastName>Peacock</LastName>
+      <Title>Sales Representative</Title>
+      <City>Redmond</City>
+      <Country>USA</Country>
+    </Employees>
+    <Employees diffgr:id="Employees5" msdata:rowOrder="4">
+      <EmployeeID>5</EmployeeID>
+      <FirstName>Steven</FirstName>
+      <LastName>Buchanan</LastName>
+      <Title>Sales Manager</Title>
+      <City>London</City>
+      <Country>UK</Country>
+    </Employees>
+    <Employees diffgr:id="Employees6" msdata:rowOrder="5">
+      <EmployeeID>6</EmployeeID>
+      <FirstName>Michael</FirstName>
+      <LastName>Suyama</LastName>
+      <Title>Sales Representative</Title>
+      <City>London</City>
+      <Country>UK</Country>
+    </Employees>
+    <Employees diffgr:id="Employees7" msdata:rowOrder="6">
+      <EmployeeID>7</EmployeeID>
+      <FirstName>Robert</FirstName>
+      <LastName>King</LastName>
+      <Title>Sales Representative</Title>
+      <City>London</City>
+      <Country>UK</Country>
+    </Employees>
+    <Employees diffgr:id="Employees8" msdata:rowOrder="7">
+      <EmployeeID>8</EmployeeID>
+      <FirstName>Laura</FirstName>
+      <LastName>Callahan</LastName>
+      <Title>Inside Sales Coordinator</Title>
+      <City>Seattle</City>
+      <Country>USA</Country>
+    </Employees>
+    <Employees diffgr:id="Employees9" msdata:rowOrder="8">
+      <EmployeeID>9</EmployeeID>
+      <FirstName>Anne</FirstName>
+      <LastName>Dodsworth</LastName>
+      <Title>Sales Representative</Title>
+      <City>London</City>
+      <Country>UK</Country>
+    </Employees>
     <Shippers diffgr:id="Shippers1" msdata:rowOrder="0" diffgr:hasChanges="modified">
       <ShipperID>1</ShipperID>
       <CompanyName>Speedy Express</CompanyName>

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="section-7-1-using-datasets/01-UsingDataSets.csproj" />
+  <Project Path="section-7-2-processing-xml-with-dataset/02-ProcessingXmlWithDataSet.csproj" />
+  <Project Path="section-7-3-binding-controls/03-BindingControls.csproj" />
+  <Project Path="section-7-4-efcore/04-EfCore.csproj" />
+  <Project Path="section-7-5-binding-controls-efcore/05-BindingControlsEfCore.csproj" />
+</Solution>

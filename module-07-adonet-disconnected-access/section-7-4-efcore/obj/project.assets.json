@@ -1542,9 +1542,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-4-efcore\\EfCore.csproj",
-      "projectName": "EfCore",
-      "projectPath": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-4-efcore\\EfCore.csproj",
+      "projectUniqueName": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-4-efcore\\04-EfCore.csproj",
+      "projectName": "04-EfCore",
+      "projectPath": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-4-efcore\\04-EfCore.csproj",
       "packagesPath": "C:\\Users\\grego\\.nuget\\packages\\",
       "outputPath": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-4-efcore\\obj\\",
       "projectStyle": "PackageReference",
@@ -1552,7 +1552,6 @@
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "D:\\repos\\hott\\adv-dotnet-demos\\NuGet.Config",
         "C:\\Users\\grego\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
@@ -1561,9 +1560,9 @@
         "net10.0"
       ],
       "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "C:\\Program Files\\dotnet\\library-packs": {},
-        "D:\\repos\\hott\\adv-dotnet-demos\\module-13-building-assemblies\\LocalFeed": {},
-        "D:\\repos\\hott\\update_dotnet_10\\Lab_Files\\AdvNET_CS\\Packages": {}
+        "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net10.0": {

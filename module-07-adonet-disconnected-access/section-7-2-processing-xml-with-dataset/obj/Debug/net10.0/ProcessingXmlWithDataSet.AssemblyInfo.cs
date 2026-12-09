@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProcessingXmlWithDataSet")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fc10a0e7e56acf6a70944a1d616fa41db56b909f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4296e7f0abbe5eb1a74bc092c9b747cf63014328")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProcessingXmlWithDataSet")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProcessingXmlWithDataSet")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

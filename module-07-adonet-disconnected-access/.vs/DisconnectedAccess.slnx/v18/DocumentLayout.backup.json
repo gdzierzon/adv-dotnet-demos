@@ -1,0 +1,160 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A8DE2D6D-3E38-B87F-9D69-BD87F5846F6E}|section-7-5-binding-controls-efcore\\05-BindingControlsEfCore.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-5-binding-controls-efcore\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8DE2D6D-3E38-B87F-9D69-BD87F5846F6E}|section-7-5-binding-controls-efcore\\05-BindingControlsEfCore.csproj|solutionrelative:section-7-5-binding-controls-efcore\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A8DE2D6D-3E38-B87F-9D69-BD87F5846F6E}|section-7-5-binding-controls-efcore\\05-BindingControlsEfCore.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-5-binding-controls-efcore\\models\\northwindbindingcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8DE2D6D-3E38-B87F-9D69-BD87F5846F6E}|section-7-5-binding-controls-efcore\\05-BindingControlsEfCore.csproj|solutionrelative:section-7-5-binding-controls-efcore\\models\\northwindbindingcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A8DE2D6D-3E38-B87F-9D69-BD87F5846F6E}|section-7-5-binding-controls-efcore\\05-BindingControlsEfCore.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-5-binding-controls-efcore\\models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8DE2D6D-3E38-B87F-9D69-BD87F5846F6E}|section-7-5-binding-controls-efcore\\05-BindingControlsEfCore.csproj|solutionrelative:section-7-5-binding-controls-efcore\\models\\customer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A8DE2D6D-3E38-B87F-9D69-BD87F5846F6E}|section-7-5-binding-controls-efcore\\05-BindingControlsEfCore.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-5-binding-controls-efcore\\customerordersform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A8DE2D6D-3E38-B87F-9D69-BD87F5846F6E}|section-7-5-binding-controls-efcore\\05-BindingControlsEfCore.csproj|solutionrelative:section-7-5-binding-controls-efcore\\customerordersform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DA1D8CC-8730-927B-EB13-6349B6810EA5}|section-7-3-binding-controls\\03-BindingControls.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-3-binding-controls\\customerordersform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2DA1D8CC-8730-927B-EB13-6349B6810EA5}|section-7-3-binding-controls\\03-BindingControls.csproj|solutionrelative:section-7-3-binding-controls\\customerordersform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{51D8618C-05E2-D0C1-384C-290777AD196E}|section-7-3-binding-controls\\03-BindingControls.csproj|D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-3-binding-controls\\customerordersform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{51D8618C-05E2-D0C1-384C-290777AD196E}|section-7-3-binding-controls\\03-BindingControls.csproj|solutionrelative:section-7-3-binding-controls\\customerordersform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F63C3226-6886-12F0-B455-05617E368AAA}|section-7-2-processing-xml-with-dataset\\02-ProcessingXmlWithDataSet.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-2-processing-xml-with-dataset\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F63C3226-6886-12F0-B455-05617E368AAA}|section-7-2-processing-xml-with-dataset\\02-ProcessingXmlWithDataSet.csproj|solutionrelative:section-7-2-processing-xml-with-dataset\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7160227B-0243-A36E-6363-3B7E337B2900}|section-7-1-using-datasets\\01-UsingDataSets.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-1-using-datasets\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7160227B-0243-A36E-6363-3B7E337B2900}|section-7-1-using-datasets\\01-UsingDataSets.csproj|solutionrelative:section-7-1-using-datasets\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Order.cs",
+              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-5-binding-controls-efcore\\Models\\Order.cs",
+              "RelativeDocumentMoniker": "section-7-5-binding-controls-efcore\\Models\\Order.cs",
+              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-5-binding-controls-efcore\\Models\\Order.cs",
+              "RelativeToolTip": "section-7-5-binding-controls-efcore\\Models\\Order.cs",
+              "ViewState": "AgIAAAEAAACAZmZmZmYEwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T21:28:39.233Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "NorthwindBindingContext.cs",
+              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-5-binding-controls-efcore\\Models\\NorthwindBindingContext.cs",
+              "RelativeDocumentMoniker": "section-7-5-binding-controls-efcore\\Models\\NorthwindBindingContext.cs",
+              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-5-binding-controls-efcore\\Models\\NorthwindBindingContext.cs",
+              "RelativeToolTip": "section-7-5-binding-controls-efcore\\Models\\NorthwindBindingContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T21:28:07.001Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Customer.cs",
+              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-5-binding-controls-efcore\\Models\\Customer.cs",
+              "RelativeDocumentMoniker": "section-7-5-binding-controls-efcore\\Models\\Customer.cs",
+              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-5-binding-controls-efcore\\Models\\Customer.cs",
+              "RelativeToolTip": "section-7-5-binding-controls-efcore\\Models\\Customer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T21:28:05.699Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CustomerOrdersForm.cs",
+              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-5-binding-controls-efcore\\CustomerOrdersForm.cs",
+              "RelativeDocumentMoniker": "section-7-5-binding-controls-efcore\\CustomerOrdersForm.cs",
+              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-5-binding-controls-efcore\\CustomerOrdersForm.cs",
+              "RelativeToolTip": "section-7-5-binding-controls-efcore\\CustomerOrdersForm.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T21:25:14.977Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CustomerOrdersForm.cs",
+              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-3-binding-controls\\CustomerOrdersForm.cs",
+              "RelativeDocumentMoniker": "section-7-3-binding-controls\\CustomerOrdersForm.cs",
+              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-3-binding-controls\\CustomerOrdersForm.cs",
+              "RelativeToolTip": "section-7-3-binding-controls\\CustomerOrdersForm.cs",
+              "ViewState": "AgIAAEEAAAAA///////PvwAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T21:12:15.972Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CustomerOrdersForm.cs [Design]",
+              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-3-binding-controls\\CustomerOrdersForm.cs",
+              "RelativeDocumentMoniker": "section-7-3-binding-controls\\CustomerOrdersForm.cs",
+              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-3-binding-controls\\CustomerOrdersForm.cs [Design]",
+              "RelativeToolTip": "section-7-3-binding-controls\\CustomerOrdersForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T21:12:03.74Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-2-processing-xml-with-dataset\\Program.cs",
+              "RelativeDocumentMoniker": "section-7-2-processing-xml-with-dataset\\Program.cs",
+              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-2-processing-xml-with-dataset\\Program.cs",
+              "RelativeToolTip": "section-7-2-processing-xml-with-dataset\\Program.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAApwBIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T21:08:48.422Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-1-using-datasets\\Program.cs",
+              "RelativeDocumentMoniker": "section-7-1-using-datasets\\Program.cs",
+              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-1-using-datasets\\Program.cs",
+              "RelativeToolTip": "section-7-1-using-datasets\\Program.cs",
+              "ViewState": "AgIAAK8AAAAA9P////8QwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T21:06:41.447Z",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

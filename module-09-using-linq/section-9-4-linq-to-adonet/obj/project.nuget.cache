@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "ne7ZXKHPiP4=",
+  "dgSpecHash": "jG39+jwxN24=",
   "success": true,
-  "projectFilePath": "D:\\repos\\hott\\adv-dotnet-demos\\module-09-using-linq\\section-9-4-linq-to-adonet\\LinqToAdoNet.csproj",
+  "projectFilePath": "D:\\repos\\hott\\adv-dotnet-demos\\module-09-using-linq\\section-9-4-linq-to-adonet\\04_LinqToAdoNet.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\grego\\.nuget\\packages\\microsoft.bcl.cryptography\\9.0.21\\microsoft.bcl.cryptography.9.0.21.nupkg.sha512",
     "C:\\Users\\grego\\.nuget\\packages\\microsoft.data.sqlclient\\7.1.2\\microsoft.data.sqlclient.7.1.2.nupkg.sha512",

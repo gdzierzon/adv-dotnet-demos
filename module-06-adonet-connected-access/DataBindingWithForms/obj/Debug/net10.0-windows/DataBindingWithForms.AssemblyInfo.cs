@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DataBindingWithForms")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0dcee3a627799a1b495378838c6fbb6a3d405e57")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4296e7f0abbe5eb1a74bc092c9b747cf63014328")]
 [assembly: System.Reflection.AssemblyProductAttribute("DataBindingWithForms")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DataBindingWithForms")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

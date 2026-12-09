@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "U7uFI0aVvJc=",
+  "dgSpecHash": "HVnMvHoK7Qg=",
   "success": true,
-  "projectFilePath": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-4-efcore\\EfCore.csproj",
+  "projectFilePath": "D:\\repos\\hott\\adv-dotnet-demos\\module-07-adonet-disconnected-access\\section-7-4-efcore\\04-EfCore.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\grego\\.nuget\\packages\\microsoft.bcl.cryptography\\9.0.21\\microsoft.bcl.cryptography.9.0.21.nupkg.sha512",
     "C:\\Users\\grego\\.nuget\\packages\\microsoft.data.sqlclient\\7.1.2\\microsoft.data.sqlclient.7.1.2.nupkg.sha512",

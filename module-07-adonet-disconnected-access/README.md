@@ -12,6 +12,7 @@ This module covers disconnected data access in ADO.NET: populating and manipulat
 | [section-7-2-processing-xml-with-dataset](section-7-2-processing-xml-with-dataset/) | §7-2 Processing XML Data using a DataSet | `WriteXmlSchema`, `DataTable.WriteXml(..., XmlWriteMode.IgnoreSchema / WriteSchema / DiffGram)`, `GetXml()`, `ReadXmlSchema`, `ReadXml(..., XmlReadMode.ReadSchema / IgnoreSchema / InferSchema)` using `Employees` and `Shippers` |
 | [section-7-3-binding-controls](section-7-3-binding-controls/) | §7-3 Binding Controls | WinForms (`net10.0-windows`) `ComboBox` (`DataSource`, `DisplayMember`, `ValueMember`), simple `TextBox` binding, `BindingSource`, master-detail `Customers` → `Orders` in `DataGridView` (with offline sample-data fallback) |
 | [section-7-4-efcore](section-7-4-efcore/) | §7-4 Typed Datasets (**EF Core 10 Replacement**) | Entity Framework Core 10 (`NorthwindDemoContext : DbContext`, `Customer`, `Order`), compile-time-safe `DbSet<T>` queries (`Find`, `Where`, `OrderBy`, `Include`), change tracking, and `SaveChanges()` inside a rolled-back transaction |
+| [section-7-5-binding-controls-efcore](section-7-5-binding-controls-efcore/) | §7-3 Binding Controls (**EF Core 10 version**) | Same form as §7-3, bound to EF Core entities instead of a `DataSet`: `DbSet<T>.Local.ToBindingList()` as the master source, `Include` + `Load()` replacing `SqlDataAdapter.Fill`, and the `Customer.Orders` navigation property replacing the `DataRelation` as the detail `BindingSource.DataMember` (with offline `Attach` fallback) |
 
 ## Demo vs. Lab Alignment
 
