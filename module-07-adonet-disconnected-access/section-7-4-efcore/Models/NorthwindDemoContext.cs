@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace Section7_4_TypedDataSetsEfCore.Models
+namespace Section7_4_EfCore.Models
 {
     // [NET 10 NOTE]: Typed DataSets (.xsd visual designer & TableAdapters) from Student Guide §7-4
     // do NOT exist in .NET 10. Entity Framework Core 10 (DbContext + DbSet<T>) is the official

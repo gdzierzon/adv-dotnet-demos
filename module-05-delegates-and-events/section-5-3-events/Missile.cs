@@ -13,10 +13,10 @@ namespace EventsDemo
 
         // [NET 10 NOTE]: Events with no subscribers yet are null, so under <Nullable>enable</Nullable>
         // declare event fields as nullable ('MissileLaunchedHandler?', 'EventHandler?') to prevent CS8618.
-        public event MissileLaunchedHandler? Launched;
+        public event EventHandler<MissileLaunchedEventArgs>? Launched;
         public event EventHandler? Aborted;
 
-        public void BeginLaunchSequence(int gridRow, int gridCol, string authCode)
+        public void Launch(int gridRow, int gridCol, string authCode)
         {
             if (authCode != "121212")
             {
@@ -29,7 +29,7 @@ namespace EventsDemo
             OnLaunched(args);
         }
 
-        public void BeginSelfDestruct(string authCode)
+        public void Abort(string authCode)
         {
             if (authCode != "121212") return;
             OnAborted(EventArgs.Empty);

@@ -3,8 +3,8 @@
   "WorkspaceRootPath": "D:\\repos\\hott\\adv-dotnet-demos\\module-06-adonet-connected-access\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{FCD9FF02-06A5-47AF-D571-1440A5959585}|section-6-3-connections-and-commands\\01-ConnectionsAndCommands.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-06-adonet-connected-access\\section-6-3-connections-and-commands\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FCD9FF02-06A5-47AF-D571-1440A5959585}|section-6-3-connections-and-commands\\01-ConnectionsAndCommands.csproj|solutionrelative:section-6-3-connections-and-commands\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B5E2A330-59C0-1985-F498-9BBAC3B6F530}|section-6-3-connections-and-commands\\03-ConnectionsAndCommands.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-06-adonet-connected-access\\section-6-3-connections-and-commands\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5E2A330-59C0-1985-F498-9BBAC3B6F530}|section-6-3-connections-and-commands\\03-ConnectionsAndCommands.csproj|solutionrelative:section-6-3-connections-and-commands\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -24,9 +24,9 @@
               "RelativeDocumentMoniker": "section-6-3-connections-and-commands\\Program.cs",
               "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-06-adonet-connected-access\\section-6-3-connections-and-commands\\Program.cs",
               "RelativeToolTip": "section-6-3-connections-and-commands\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEQAAAAaAAAAAAAAAA==",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T12:38:44.873Z",
+              "WhenOpened": "2026-12-09T13:39:55.746Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             }

@@ -1,0 +1,17 @@
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\bin\Debug\net10.0\03-EventsDemo.exe
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\bin\Debug\net10.0\03-EventsDemo.deps.json
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\bin\Debug\net10.0\03-EventsDemo.runtimeconfig.json
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\bin\Debug\net10.0\03-EventsDemo.runtimeconfig.dev.json
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\bin\Debug\net10.0\03-EventsDemo.dll
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\bin\Debug\net10.0\03-EventsDemo.pdb
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\obj\Debug\net10.0\03-EventsDemo.GeneratedMSBuildEditorConfig.editorconfig
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\obj\Debug\net10.0\03-EventsDemo.AssemblyInfoInputs.cache
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\obj\Debug\net10.0\03-EventsDemo.AssemblyInfo.cs
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\obj\Debug\net10.0\03-EventsDemo.csproj.CoreCompileInputs.cache
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\obj\Debug\net10.0\03-EventsDemo.sourcelink.json
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\obj\Debug\net10.0\03-EventsDemo.dll
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\obj\Debug\net10.0\refint\03-EventsDemo.dll
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\obj\Debug\net10.0\03-EventsDemo.pdb
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\obj\Debug\net10.0\03-EventsDemo.genruntimeconfig.cache
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\obj\Debug\net10.0\ref\03-EventsDemo.dll
+D:\repos\hott\adv-dotnet-demos\module-05-delegates-and-events\section-5-3-events\obj\Debug\net10.0\03-Event.F9200AA0.Up2Date

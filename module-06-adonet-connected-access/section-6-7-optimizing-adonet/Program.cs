@@ -126,8 +126,21 @@ namespace Section6_7_OptimizingAdoNet
             {
                 cnMars.Open();
 
-                string sqlCust = "SELECT TOP 4 CustomerID, CompanyName FROM Customers ORDER BY CustomerID";
-                string sqlOrders = "SELECT TOP 3 OrderID, OrderDate FROM Orders WHERE CustomerID = @p1 ORDER BY OrderDate DESC";
+                string sqlCust = """
+                                 SELECT TOP 4 
+                                    CustomerID
+                                    , CompanyName 
+                                 FROM Customers 
+                                 ORDER BY CustomerID
+                                 """;
+                string sqlOrders = """
+                                   SELECT TOP 3 
+                                        OrderID
+                                        , OrderDate 
+                                   FROM Orders 
+                                   WHERE CustomerID = @p1 
+                                   ORDER BY OrderDate DESC
+                                   """;
 
                 using (SqlCommand custCmd = new SqlCommand(sqlCust, cnMars))
                 using (SqlCommand ordersCmd = new SqlCommand(sqlOrders, cnMars))

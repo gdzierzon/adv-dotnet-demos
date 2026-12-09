@@ -1,8 +1,8 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-using Section7_4_TypedDataSetsEfCore.Models;
+using Section7_4_EfCore.Models;
 
-namespace Section7_4_TypedDataSetsEfCore
+namespace Section7_4_EfCore
 {
     class Program
     {

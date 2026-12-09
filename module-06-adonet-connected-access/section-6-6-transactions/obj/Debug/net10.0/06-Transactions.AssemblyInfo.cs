@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("06-Transactions")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fc10a0e7e56acf6a70944a1d616fa41db56b909f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b6312cbb4b7352fe1ba8e3be510616c4396f73d5")]
 [assembly: System.Reflection.AssemblyProductAttribute("06-Transactions")]
 [assembly: System.Reflection.AssemblyTitleAttribute("06-Transactions")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

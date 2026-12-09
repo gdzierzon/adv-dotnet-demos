@@ -1,4 +1,4 @@
-namespace Section7_4_TypedDataSetsEfCore.Models
+namespace Section7_4_EfCore.Models
 {
     /// <summary>
     /// Strongly-typed EF Core entity mapping to the Northwind Customers table.

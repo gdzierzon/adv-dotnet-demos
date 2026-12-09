@@ -5,17 +5,17 @@ namespace EventsDemo
     // Subscriber class modeled on SG p. 5-43 & 5-45
     class CommandCenter
     {
-        public void LogLaunch(object sender, MissileLaunchedEventArgs e)
+        public void LogLaunch(object? sender, MissileLaunchedEventArgs e)
         {
-            Missile m = (Missile)sender;
+            var m = sender as Missile;
             Console.WriteLine("  [Log]      {0} launched at {1:HH:mm:ss} -> {2}",
-                m.CallSign, e.LaunchTime, e.DestinationGridCoords);
+                m?.CallSign, e.LaunchTime, e.DestinationGridCoords);
         }
 
-        public void NotifyCommand(object sender, MissileLaunchedEventArgs e)
+        public void NotifyCommand(object? sender, MissileLaunchedEventArgs e)
         {
-            Missile m = (Missile)sender;
-            Console.WriteLine("  [Command]  ALERT: {0} authorized ({1})!", m.CallSign, e.AuthorizationCode);
+            var m = sender as Missile;
+            Console.WriteLine("  [Command]  ALERT: {0} authorized ({1})!", m?.CallSign, e.AuthorizationCode);
         }
 
         public void OnAborted(object? sender, EventArgs e)
