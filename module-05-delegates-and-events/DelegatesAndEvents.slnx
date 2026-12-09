@@ -3,4 +3,5 @@
   <Project Path="section-5-1-delegates/01-DelegatesDemo.csproj" />
   <Project Path="section-5-2-asynchronous-delegates/02-AsyncDelegatesDemo.csproj" />
   <Project Path="section-5-3-events/03-EventsDemo.csproj" />
+  <Project Path="WinFormsDemo/WinFormsDemo.csproj" Id="d89b5104-434a-45e6-9b69-e021d0af7fdd" />
 </Solution>

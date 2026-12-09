@@ -10,7 +10,7 @@ public class Program
     private static List<Order> orders;
 
     private static bool sendText = true;
-    private static bool sendEmail = true;
+    private static bool sendEmail = false;
 
     static Program()
     {
@@ -22,12 +22,12 @@ public class Program
 
 
     // delegate
-    public static Notify notify;
+    public static Notify? notify;
 
 
     public static void Main(string[] args)
     {
-        WithoutDelegates();
+        WithDelegates();
     }
 
     public static void WithoutDelegates()
@@ -49,12 +49,29 @@ public class Program
     public static void WithDelegates()
     {
         // 2. Using a custom delegate (point to any matching method)
+        notify = LogToFile;
+        notify += SendText;
+        notify += SendEmail;
+        notify += SendEmail;
+        notify -= SendEmail;
+
+        notify += (order) =>
+        {
+            Console.WriteLine($"Sending in-app notification to {order.Email}: Order {order.OrderNumber} is Ready! ");
+        };
+
+        var functions = notify.GetInvocationList();
+        foreach (var @delegate in functions)
+        {
+            Console.WriteLine(@delegate.Method.Name);
+        }
 
         Console.WriteLine();
         foreach (var order in orders)
         {
             Console.WriteLine($"-- Order {order.OrderNumber} --");
-            notify(order);
+            //if(notify != null) notify(order);
+            notify?.Invoke(order);
             Console.WriteLine();
         }
 

@@ -17,11 +17,11 @@ namespace AsyncDelegatesDemo
             PrimeCountOp countPrimes = new PrimeCountOp(CountPrimesUpTo);
 
             // Comment out any line below to demo one pattern at a time
-            BeginInvokeMethodOld(countPrimes);
-            PollingPattern(countPrimes);
-            WaitingWithTimeout(countPrimes);
+            //BeginInvokeMethodOld(countPrimes);
+            //PollingPattern(countPrimes);
+            //WaitingWithTimeout(countPrimes);
             await CallbackPattern(countPrimes);
-            await ModernAsyncAwait(countPrimes);
+            //await ModernAsyncAwait(countPrimes);
         }
 
         // ----------------------------------------------------------------
@@ -90,8 +90,8 @@ namespace AsyncDelegatesDemo
             Console.WriteLine("  Main thread ID: {0}", Environment.CurrentManagedThreadId);
 
             // Launch two asynchronous delegate operations with completion callbacks
-            Task<int> job1 = Task.Run(() => countPrimes(15_000));
-            Task callback1 = job1.ContinueWith(completed => CalculationIsDone(completed, "Range 2..15,000"));
+            Task<int> job1 = Task.Run(() => countPrimes(150_000));
+            Task callback1 = job1.ContinueWith(completed => CalculationIsDone(completed, "Range 2..150,000"));
 
             Task<int> job2 = Task.Run(() => countPrimes(40_000));
             Task callback2 = job2.ContinueWith(completed => CalculationIsDone(completed, "Range 2..40,000"));

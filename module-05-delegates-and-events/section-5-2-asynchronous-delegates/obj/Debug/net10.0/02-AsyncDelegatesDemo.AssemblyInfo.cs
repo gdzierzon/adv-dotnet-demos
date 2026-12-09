@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("02-AsyncDelegatesDemo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b6312cbb4b7352fe1ba8e3be510616c4396f73d5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bd05419720a6f36bb6f3891efe4d2cfab9c49779")]
 [assembly: System.Reflection.AssemblyProductAttribute("02-AsyncDelegatesDemo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("02-AsyncDelegatesDemo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

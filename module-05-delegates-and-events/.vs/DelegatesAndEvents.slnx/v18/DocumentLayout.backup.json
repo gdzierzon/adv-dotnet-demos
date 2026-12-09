@@ -3,8 +3,20 @@
   "WorkspaceRootPath": "D:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A3A7FF9D-3EEC-1698-23EA-AA95B5BD0307}|section-5-2-asynchronous-delegates\\02-AsyncDelegatesDemo.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-2-asynchronous-delegates\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A3A7FF9D-3EEC-1698-23EA-AA95B5BD0307}|section-5-2-asynchronous-delegates\\02-AsyncDelegatesDemo.csproj|solutionrelative:section-5-2-asynchronous-delegates\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{98C6CAF5-C497-6E83-533B-1B49B73E4CC1}|section-5-3-events\\03-EventsDemo.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-3-events\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{98C6CAF5-C497-6E83-533B-1B49B73E4CC1}|section-5-3-events\\03-EventsDemo.csproj|solutionrelative:section-5-3-events\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{98C6CAF5-C497-6E83-533B-1B49B73E4CC1}|section-5-3-events\\03-EventsDemo.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-3-events\\commandcenter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{98C6CAF5-C497-6E83-533B-1B49B73E4CC1}|section-5-3-events\\03-EventsDemo.csproj|solutionrelative:section-5-3-events\\commandcenter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{98C6CAF5-C497-6E83-533B-1B49B73E4CC1}|section-5-3-events\\03-EventsDemo.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-3-events\\missile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{98C6CAF5-C497-6E83-533B-1B49B73E4CC1}|section-5-3-events\\03-EventsDemo.csproj|solutionrelative:section-5-3-events\\missile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{98C6CAF5-C497-6E83-533B-1B49B73E4CC1}|section-5-3-events\\03-EventsDemo.csproj|d:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-3-events\\missilelaunchedeventargs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{98C6CAF5-C497-6E83-533B-1B49B73E4CC1}|section-5-3-events\\03-EventsDemo.csproj|solutionrelative:section-5-3-events\\missilelaunchedeventargs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,19 +26,61 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CommandCenter.cs",
+              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-3-events\\CommandCenter.cs",
+              "RelativeDocumentMoniker": "section-5-3-events\\CommandCenter.cs",
+              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-3-events\\CommandCenter.cs",
+              "RelativeToolTip": "section-5-3-events\\CommandCenter.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAARwBQAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T17:45:02.645Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Program.cs",
-              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-2-asynchronous-delegates\\Program.cs",
-              "RelativeDocumentMoniker": "section-5-2-asynchronous-delegates\\Program.cs",
-              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-2-asynchronous-delegates\\Program.cs",
-              "RelativeToolTip": "section-5-2-asynchronous-delegates\\Program.cs",
-              "ViewState": "AgIAAAgAAABgZmZmZmYGwAcAAAAAAAAAAAAAAA==",
+              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-3-events\\Program.cs",
+              "RelativeDocumentMoniker": "section-5-3-events\\Program.cs",
+              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-3-events\\Program.cs",
+              "RelativeToolTip": "section-5-3-events\\Program.cs",
+              "ViewState": "AgIAABkAAAAA/////38pwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T12:46:48.523Z",
+              "WhenOpened": "2026-12-09T17:44:50.818Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MissileLaunchedEventArgs.cs",
+              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-3-events\\MissileLaunchedEventArgs.cs",
+              "RelativeDocumentMoniker": "section-5-3-events\\MissileLaunchedEventArgs.cs",
+              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-3-events\\MissileLaunchedEventArgs.cs",
+              "RelativeToolTip": "section-5-3-events\\MissileLaunchedEventArgs.cs",
+              "ViewState": "AgIAAAQAAACQmZmZmRkvwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T17:40:25.865Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Missile.cs",
+              "DocumentMoniker": "D:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-3-events\\Missile.cs",
+              "RelativeDocumentMoniker": "section-5-3-events\\Missile.cs",
+              "ToolTip": "D:\\repos\\hott\\adv-dotnet-demos\\module-05-delegates-and-events\\section-5-3-events\\Missile.cs",
+              "RelativeToolTip": "section-5-3-events\\Missile.cs",
+              "ViewState": "AgIAABwAAAAANjMzMzMNwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T17:39:47.861Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             }
