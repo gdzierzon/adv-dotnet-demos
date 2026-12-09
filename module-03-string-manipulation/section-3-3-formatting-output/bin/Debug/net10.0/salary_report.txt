@@ -1,5 +1,0 @@
-Name              Pay
-Zachary     39,000.00
-Brandon     24,000.00
-Jason       75,000.00
-Cameron     39,000.00

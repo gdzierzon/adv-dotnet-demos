@@ -1,0 +1,6 @@
+# Visual Studio cache/options
+.vs/
+
+# Build output
+[Bb]in/
+[Oo]bj/

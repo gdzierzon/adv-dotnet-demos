@@ -1,3 +1,8 @@
 <Solution>
-  <Project Path="section-9-1-linq/LinqBasics.csproj" />
+  <Project Path="D:/repos/hott/adv-dotnet-demos/module-09-using-linq/section-9-1-linq/01_LinqBasics.csproj" />
+  <Project Path="D:/repos/hott/adv-dotnet-demos/module-09-using-linq/section-9-2-extension-methods-with-linq/02_ExtensionMethodsWithLinq.csproj" />
+  <Project Path="D:/repos/hott/adv-dotnet-demos/module-09-using-linq/section-9-3-anonymous-methods-and-lambdas/03_AnonymousMethodsAndLambdas.csproj" />
+  <Project Path="D:/repos/hott/adv-dotnet-demos/module-09-using-linq/section-9-4-linq-to-adonet/04_LinqToAdoNet.csproj" />
+  <Project Path="D:/repos/hott/adv-dotnet-demos/module-09-using-linq/section-9-5-linq-to-xml/05_LinqToXml.csproj" />
+  <Project Path="Playground/00-Playground.csproj" />
 </Solution>
