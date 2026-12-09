@@ -19,8 +19,9 @@ namespace Section6_3_ConnectionsAndCommands
 
             try
             {
-                DemoConnectionLifecycle();
-                DemoExecuteScalar();
+                //ShowCustomers();
+                //DemoConnectionLifecycle();
+                //DemoExecuteScalar();
                 DemoExecuteReaderByName();
                 DemoExecuteReaderTypedAccessors();
                 DemoExecuteNonQuerySafe();
@@ -29,6 +30,72 @@ namespace Section6_3_ConnectionsAndCommands
             {
                 PrintSqlSetupHelp(ex);
             }
+        }
+
+        public static void LegacyDemo()
+        {
+            SqlConnection conn = null;
+            SqlCommand command = null;
+            SqlDataReader reader = null;
+
+            try
+            {
+
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+                throw;
+            }
+            finally
+            {
+                reader?.Close();
+                command?.Dispose();
+                conn?.Close();
+                conn?.Dispose();
+            }
+        }
+
+        public static void ShowCustomers()
+        {
+
+
+            // 1. create the connection
+            using SqlConnection conn = new SqlConnection(ConnectionString);
+
+            string select = """
+                            SELECT CustomerID
+                            	, CompanyName
+                            	, ContactName
+                            	, City
+                            	, Country
+                            FROM Customers
+                            WHERE Country = 'Germany'
+                            """;
+
+            using SqlCommand command = new SqlCommand(select, conn);
+
+            // 2. open the connection
+            conn.Open();
+
+            // 3. execute the command
+            using SqlDataReader reader = command.ExecuteReader();
+
+            // 4. process the results
+
+            while (reader.Read())
+            {
+                string customerId = reader["CustomerID"].ToString();
+                string companyName = reader["CompanyName"].ToString();
+                string contactName = reader["ContactName"].ToString();
+                string city = reader["City"].ToString();
+                string country = reader["Country"].ToString();
+                Console.WriteLine($"{customerId} | {companyName} | {contactName} | {city} | {country}");
+            }
+
+            Console.WriteLine();
+
+            
         }
 
         /// <summary>

@@ -27,8 +27,7 @@
         ],
         "sources": {
           "C:\\Program Files\\dotnet\\library-packs": {},
-          "D:\\repos\\hott\\adv-dotnet-demos\\module-13-building-assemblies\\LocalFeed": {},
-          "D:\\repos\\hott\\update_dotnet_10\\Lab_Files\\AdvNET_CS\\Packages": {}
+          "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net10.0": {

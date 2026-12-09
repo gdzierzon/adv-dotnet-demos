@@ -179,13 +179,24 @@ namespace Section6_5_WorkingWithStoredProcedures
                     orderCmd.Parameters.Add("@maxFreight", SqlDbType.Money).Value = 250.00m;
 
                     Console.WriteLine("\n  Top 5 Orders with Freight between $150 and $250:");
+
+
+                    DataTable table = new DataTable();
                     using (SqlDataReader dr = orderCmd.ExecuteReader())
                     {
-                        while (dr.Read())
-                        {
-                            Console.WriteLine(
-                                $"    Order #{dr["OrderID"]} | Customer: {dr["CustomerID"]} | Freight: {Convert.ToDecimal(dr["Freight"]):C}");
-                        }
+                        table.Load(dr);
+
+                        //while (dr.Read())
+                        //{
+                        //    Console.WriteLine(
+                        //        $"    Order #{dr["OrderID"]} | Customer: {dr["CustomerID"]} | Freight: {Convert.ToDecimal(dr["Freight"]):C}");
+                        //}
+                    }
+
+                    foreach (DataRow row in table.Rows)
+                    {
+                        Console.WriteLine(
+                            $"    Order #{row["OrderID"]} | Customer: {row["CustomerID"]} | Freight: {Convert.ToDecimal(row["Freight"]):C}");
                     }
                 }
             }

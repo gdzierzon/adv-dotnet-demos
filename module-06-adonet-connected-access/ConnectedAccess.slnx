@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="DataBindingWithForms/DataBindingWithForms.csproj" Id="17d2000e-326c-4e3f-be0a-eea2722d40bc" />
   <Project Path="section-6-3-connections-and-commands/03-ConnectionsAndCommands.csproj" />
   <Project Path="section-6-5-working-with-stored-procedures/05-WorkingWithStoredProcedures.csproj" />
   <Project Path="section-6-6-transactions/06-Transactions.csproj" />

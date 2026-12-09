@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("05-WorkingWithStoredProcedures")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b6312cbb4b7352fe1ba8e3be510616c4396f73d5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0dcee3a627799a1b495378838c6fbb6a3d405e57")]
 [assembly: System.Reflection.AssemblyProductAttribute("05-WorkingWithStoredProcedures")]
 [assembly: System.Reflection.AssemblyTitleAttribute("05-WorkingWithStoredProcedures")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
