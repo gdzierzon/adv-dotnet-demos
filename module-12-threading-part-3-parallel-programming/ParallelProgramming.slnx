@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="section-12-2-parallel-class/02_ParallelClassDemo.csproj" />
+  <Project Path="section-12-3-using-plinq/03_PlinqDemo.csproj" />
+  <Project Path="section-12-4-concurrent-collections/04_ConcurrentCollectionsDemo.csproj" />
+</Solution>

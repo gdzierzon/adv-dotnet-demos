@@ -29,10 +29,10 @@ Section 10-1 is conceptual (no standalone code demo). Key talking points before 
 
 | Section | Folder | Type | Key Topics Covered |
 | :--- | :--- | :--- | :--- |
-| **10-2** | [section-10-2-using-threads](section-10-2-using-threads/) | Console (`net10.0`) | Starting a thread with a lambda (`Name`, `Start`, `Join`), each thread's own stack, getting a result back: `Thread` + shared variable vs. `Task<T>` |
-| **10-3** | [section-10-3-managing-threads](section-10-3-managing-threads/) | Console (`net10.0`) | `Join(timeout)`, background vs. foreground threads, **`Thread.Abort()` throws `PlatformNotSupportedException`**, cooperative cancellation with `CancellationTokenSource` |
-| **10-4** | [section-10-4-controls-from-other-threads](section-10-4-controls-from-other-threads/) | WinForms (`net10.0-windows`) | Three buttons: unsafe cross-thread update (`InvalidOperationException`), classic `Thread` + `InvokeRequired`/`Invoke`, and **modern `async`/`await` + `IProgress<T>`**, with cancellation |
-| **10-5** | [section-10-5-synchronization](section-10-5-synchronization/) | Console (`net10.0`) | Race condition vs. `lock` (**`System.Threading.Lock`**, .NET 9+), `Interlocked`, `Monitor.TryEnter` with timeout, sharing a `StreamWriter` with `lock`, `SemaphoreSlim`, named `Mutex` (single-instance app) |
+| **10-2** | [section-10-2-using-threads](section-10-2-using-threads/) | Console (`net10.0`) | Offloading work with `Task.Run` + `await`, isolated local state per concurrent call, returning results cleanly with `Task<T>` and `Task.WhenAll` |
+| **10-3** | [section-10-3-managing-threads](section-10-3-managing-threads/) | Console (`net10.0`) | Non-blocking timeouts with `Task.WaitAsync`, cooperative cancellation with `CancellationTokenSource.CancelAsync()` (replacing `Thread.Abort`), automatic deadline cancellation |
+| **10-4** | [section-10-4-controls-from-other-threads](section-10-4-controls-from-other-threads/) | WinForms (`net10.0-windows`) | Three buttons: unsafe `Task.Run` UI update (`InvalidOperationException`), **modern `async`/`await` + `IProgress<T>`**, and modern `Task.Run` + `BeginInvoke` lambda marshaling, with cancellation |
+| **10-5** | [section-10-5-synchronization](section-10-5-synchronization/) | Console (`net10.0`) | Race condition vs. **`System.Threading.Lock`** (.NET 9+/10), `Interlocked`, `Lock.TryEnter` timeout, async-safe `StreamWriter` with `SemaphoreSlim(1, 1)` + `WaitAsync()`, throttling with `SemaphoreSlim(2, 2)`, named `Mutex` |
 
 ---
 
@@ -63,12 +63,12 @@ Section 10-1 is conceptual (no standalone code demo). Key talking points before 
 
 ```bash
 # Run Console demos (cross-platform: Windows, macOS, Linux)
-dotnet run --project section-10-2-using-threads/UsingThreadsDemo.csproj
-dotnet run --project section-10-3-managing-threads/ManagingThreadsDemo.csproj
-dotnet run --project section-10-5-synchronization/SynchronizationDemo.csproj
+dotnet run --project section-10-2-using-threads/02_UsingThreadsDemo.csproj
+dotnet run --project section-10-3-managing-threads/03_ManagingThreadsDemo.csproj
+dotnet run --project section-10-5-synchronization/05_SynchronizationDemo.csproj
 
 # Build WinForms demo (compiles on all OSes via EnableWindowsTargeting; run on Windows)
-dotnet build section-10-4-controls-from-other-threads/CrossThreadControlsDemo.csproj
+dotnet build section-10-4-controls-from-other-threads/04_CrossThreadControlsDemo.csproj
 # On Windows classroom machine:
-dotnet run --project section-10-4-controls-from-other-threads/CrossThreadControlsDemo.csproj
+dotnet run --project section-10-4-controls-from-other-threads/04_CrossThreadControlsDemo.csproj
 ```

@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="section-11-1-thread-pool/01_ThreadPoolDemo.csproj" />
+  <Project Path="section-11-2-task-parallel-library/02_TaskParallelLibraryDemo.csproj" />
+  <Project Path="section-11-3-async-await/AsyncAwaitConsole/03_AsyncAwaitConsole.csproj" />
+  <Project Path="section-11-3-async-await/AsyncAwaitWinForms/03_AsyncAwaitWinForms.csproj" />
+  <Project Path="section-11-4-threadpool-and-performance/04_ThreadPoolPerformanceDemo.csproj" />
+  <Project Path="section-11-5-working-with-timers/05_TimersDemo.csproj" />
+</Solution>

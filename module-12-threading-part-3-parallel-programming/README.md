@@ -28,9 +28,9 @@ Section 12-1 is conceptual (no standalone code demo). Key talking points before 
 
 | Section | Folder | Type | Key Topics Covered |
 | :--- | :--- | :--- | :--- |
-| **12-2** | [section-12-2-parallel-class](section-12-2-parallel-class/) | Console (`net10.0`) | `Parallel.For`, `Parallel.ForEach` + `ParallelOptions`, **safe aggregation (race vs. `Interlocked` vs. thread-local subtotals)**, `Break()`, `Parallel.Invoke`, **`Parallel.ForEachAsync` and the async-lambda trap** |
-| **12-3** | [section-12-3-using-plinq](section-12-3-using-plinq/) | Console (`net10.0`) | `.AsParallel()` vs. `.AsOrdered()`, **timing cheap vs. CPU-heavy queries**, `.WithCancellation()`, `.WithDegreeOfParallelism()` |
-| **12-4** | [section-12-4-concurrent-collections](section-12-4-concurrent-collections/) | Console (`net10.0`) | `ConcurrentDictionary` (**check-then-act race vs. `AddOrUpdate`**, `GetOrAdd` + `Lazy<T>` cache), `ConcurrentQueue` / `ConcurrentStack`, **`System.Threading.Channels`** producer/consumer pipeline |
+| **12-2** | [section-12-2-parallel-class](section-12-2-parallel-class/) | Console (`net10.0`) | `Parallel.For`, `Parallel.ForEach` + `ParallelOptions` (CPU work), **safe aggregation (race vs. `Interlocked` vs. thread-local subtotals)**, `Break()`, `Parallel.Invoke`, **`Parallel.ForEachAsync`** with `CancellationToken` |
+| **12-3** | [section-12-3-using-plinq](section-12-3-using-plinq/) | Console (`net10.0`) | `.AsParallel()` vs. `.AsOrdered()`, **timing cheap vs. CPU-heavy queries**, offloading cancellable PLINQ via `await Task.Run(...)` + `.WithCancellation()` + `.WithDegreeOfParallelism()` |
+| **12-4** | [section-12-4-concurrent-collections](section-12-4-concurrent-collections/) | Console (`net10.0`) | `ConcurrentDictionary` (**check-then-act race vs. `AddOrUpdate`**, async single-flight cache with `GetOrAdd` + `Lazy<Task<T>>`), `ConcurrentQueue` / `ConcurrentStack`, **`System.Threading.Channels`** producer/consumer pipeline |
 
 ---
 

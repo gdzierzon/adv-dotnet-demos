@@ -10,12 +10,12 @@ Instructor demonstration projects for **Module 11** of *Advanced .NET Framework 
 
 | Section | Folder | Type | Key Topics Covered |
 | :--- | :--- | :--- | :--- |
-| **11-1** | [section-11-1-thread-pool](section-11-1-thread-pool/) | Console (`net10.0`) | `ThreadPool.QueueUserWorkItem` (and the `CountdownEvent` it needs) vs. `Task.Run` + `Task.WhenAll`, `IsThreadPoolThread`, `IsBackground` |
-| **11-2** | [section-11-2-task-parallel-library](section-11-2-task-parallel-library/) | Console (`net10.0`) | `Task.Run` + `Task<T>` + `await`, `Task.WhenAll`, `Task.WhenAny`, timeouts with `WaitAsync`, `ContinueWith` vs. `await`, `Task.FromResult` mocks, `LongRunning` |
+| **11-1** | [section-11-1-thread-pool](section-11-1-thread-pool/) | Console (`net10.0`) | `Task.Run` + `Task.WhenAll` on the ThreadPool, thread reuse across 12 concurrent tasks, **`Task.WhenEach` (.NET 9+/10)** completion-order streaming |
+| **11-2** | [section-11-2-task-parallel-library](section-11-2-task-parallel-library/) | Console (`net10.0`) | `Task.Run` + `Task<T>` + `await`, `Task.WhenAll`, `Task.WhenAny`, `WaitAsync` timeouts, sequential `async`/`await` pipelines, `Task.FromResult` mocks, awaited `LongRunning` |
 | **11-3** | [section-11-3-async-await/AsyncAwaitConsole](section-11-3-async-await/AsyncAwaitConsole/) | Console (`net10.0`) | Sync vs. sequential `await` vs. `Task.WhenAll`, **I/O-bound (no threads while waiting) vs. CPU-bound (`Task.Run`)**, exceptions with `await`, cancellation and timeouts, async lock with `SemaphoreSlim.WaitAsync` |
 | **11-3** | [section-11-3-async-await/AsyncAwaitWinForms](section-11-3-async-await/AsyncAwaitWinForms/) | WinForms (`net10.0-windows`) | **Live Weather & Market Dashboard** comparing UI-freezing synchronous calls vs. non-blocking `async`/`await` (sequential) vs. `Task.WhenAll` (parallel), with a live UI responsiveness ping button |
 | **11-4** | [section-11-4-threadpool-and-performance](section-11-4-threadpool-and-performance/) | Console (`net10.0`) | Pool size on this machine, `new Thread` vs. `Task.Run` cost, **thread-pool starvation (blocking vs. awaiting)**, `AsyncLocal<T>` across `await` |
-| **11-5** | [section-11-5-working-with-timers](section-11-5-working-with-timers/) | Console (`net10.0`) | **`PeriodicTimer`** (modern default) and `System.Threading.Timer` with overlapping callbacks |
+| **11-5** | [section-11-5-working-with-timers](section-11-5-working-with-timers/) | Console (`net10.0`) | **`PeriodicTimer`** (modern async default) + proving zero overlap when slow async work exceeds the timer interval |
 
 ---
 

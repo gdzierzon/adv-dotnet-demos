@@ -1,159 +1,175 @@
 namespace SynchronizationDemo;
 
 /// <summary>
-/// Section 10-5: Synchronization
-///   1. Race condition vs. lock
-///   2. Interlocked: thread-safe counters without a lock
-///   3. Monitor.TryEnter: a lock with a timeout
-///   4. Sharing a StreamWriter between threads with lock
-///   5. SemaphoreSlim: let at most N threads in at once
-///   6. Named Mutex: coordinating separate processes (single-instance app)
+/// Section 10-5: Synchronization (.NET 10 Modern Style)
+///   1. Race condition vs. System.Threading.Lock (.NET 9+/10)
+///   2. Interlocked: lock-free atomic counters
+///   3. Lock.TryEnter: acquiring a lock with a timeout (replaces Monitor.TryEnter)
+///   4. Async-safe file writing with SemaphoreSlim(1, 1) (since you cannot 'await' inside 'lock')
+///   5. Throttling concurrency with SemaphoreSlim(2, 2) + WaitAsync (replaces blocking Mutex arrays)
+///   6. Named Mutex: cross-process single-instance guard (still current in .NET 10)
 /// </summary>
 class Program
 {
-    static void Main()
+    static async Task Main()
     {
-        Console.WriteLine("=== Module 10, Section 10-5: Synchronization ===\n");
+        Console.WriteLine("=== Module 10, Section 10-5: Synchronization (.NET 10) ===\n");
 
-        DemoRaceConditionVsLock();
-        DemoInterlocked();
-        DemoMonitorTryEnter();
-        DemoSharedStreamWriter();
-        DemoSemaphoreSlim();
-        DemoNamedMutex();
+        await DemoRaceConditionVsLockAsync();
+        await DemoInterlockedAsync();
+        await DemoLockTryEnterAsync();
+        await DemoAsyncFileLockWithSemaphoreSlimAsync();
+        await DemoThrottlingWithSemaphoreSlimAsync();
+        // DemoNamedMutex(); // used for cross process resource locking
 
         Console.WriteLine("Section 10-5 demo complete.");
     }
 
-    // 1. Two accounts, the same 40,000 deposits of $1 from 4 threads. Only the locked one is correct.
-    static void DemoRaceConditionVsLock()
+    // 1. Four concurrent tasks each make 10,000 deposits of $1. Only the locked account is accurate.
+    static async Task DemoRaceConditionVsLockAsync()
     {
-        Console.WriteLine("--- 1. Race condition vs. lock ---");
+        Console.WriteLine("--- 1. Race condition vs. System.Threading.Lock (.NET 9+/10) ---");
 
         BankAccount unsafeAccount = new BankAccount();
         BankAccount safeAccount = new BankAccount();
 
-        RunOnThreads(threadCount: 4, timesEach: 10_000, () => unsafeAccount.DepositUnsafe(1));
-        RunOnThreads(threadCount: 4, timesEach: 10_000, () => safeAccount.Deposit(1));
+        await RunConcurrentlyAsync(workerCount: 4, timesEach: 10_000, () => unsafeAccount.DepositUnsafe(1));
+        await RunConcurrentlyAsync(workerCount: 4, timesEach: 10_000, () => safeAccount.Deposit(1));
 
         Console.WriteLine("  Expected balance:   $40,000");
         Console.WriteLine($"  Without a lock:     {unsafeAccount.Balance:C0}   <- deposits were lost!");
-        Console.WriteLine($"  With lock:          {safeAccount.Balance:C0}\n");
+        Console.WriteLine($"  With Lock:          {safeAccount.Balance:C0}\n");
     }
 
-    // 2. For a single number, Interlocked is simpler and faster than a lock.
-    static void DemoInterlocked()
+    // 2. For a single counter or flag, Interlocked is simpler and faster than a lock.
+    static async Task  DemoInterlockedAsync()
     {
-        Console.WriteLine("--- 2. Interlocked counters ---");
+        Console.WriteLine("--- 2. Interlocked atomic counters ---");
 
         int unsafeCount = 0;
         int safeCount = 0;
 
-        RunOnThreads(threadCount: 4, timesEach: 100_000, () =>
+        await RunConcurrentlyAsync(workerCount: 4, timesEach: 100_000, () =>
         {
-            unsafeCount++;                          // ❌ read + add + write: not atomic
-            Interlocked.Increment(ref safeCount);   // ✅ one atomic operation
+            unsafeCount++;                        // ❌ read + add + write: not atomic
+            Interlocked.Increment(ref safeCount); // ✅ single atomic CPU instruction
         });
 
         Console.WriteLine("  Expected count:          400,000");
         Console.WriteLine($"  count++:                 {unsafeCount:N0}");
-        Console.WriteLine($"  Interlocked.Increment:   {safeCount:N0}\n");
+        Console.WriteLine($"  Interlocked.Increment:   {Volatile.Read(ref safeCount):N0}\n");
     }
 
-    // 3. lock waits forever. Monitor.TryEnter lets you give up after a timeout.
-    static void DemoMonitorTryEnter()
+    // 3. 'lock' waits forever. Lock.TryEnter (or Monitor.TryEnter) lets you bail out after a timeout.
+    static async Task DemoLockTryEnterAsync()
     {
-        Console.WriteLine("--- 3. Monitor.TryEnter with a timeout ---");
+        Console.WriteLine("--- 3. Lock.TryEnter with a timeout (.NET 9+/10) ---");
 
-        object printerLock = new object();
+        Lock printerLock = new Lock();
 
-        lock (printerLock)                          // the main thread is "using the printer"
+        // Hold the lock on a background worker for 500 ms while another task tries with a 200 ms timeout.
+        Task holder = Task.Run(() =>
         {
-            Thread impatientUser = new Thread(() =>
+            lock (printerLock)
             {
-                if (Monitor.TryEnter(printerLock, TimeSpan.FromMilliseconds(200)))
-                {
-                    try { Console.WriteLine("  [User] Got the printer."); }
-                    finally { Monitor.Exit(printerLock); }
-                }
-                else
-                {
-                    Console.WriteLine("  [User] Printer still busy after 200 ms — giving up instead of waiting forever.");
-                }
-            });
+                Thread.SpinWait(5_000_000); // simulate brief synchronous work while holding the lock
+                using ManualResetEventSlim hold = new ManualResetEventSlim(false);
+                hold.Wait(TimeSpan.FromMilliseconds(400));
+            }
+        });
 
-            impatientUser.Start();
-            impatientUser.Join();
-        }
+        await Task.Delay(50); // give holder a moment to acquire the lock first
 
-        Console.WriteLine("  (Plain 'lock' compiles to Monitor.Enter/Exit for you — TryEnter is the one Monitor method worth knowing.)\n");
+        await Task.Run(() =>
+        {
+            if (printerLock.TryEnter(TimeSpan.FromMilliseconds(150)))
+            {
+                try
+                {
+                    Console.WriteLine("  [User] Got the printer.");
+                }
+                finally
+                {
+                    printerLock.Exit();
+                }
+            }
+            else
+            {
+                Console.WriteLine("  [User] Printer still busy after 150 ms — giving up instead of waiting forever.");
+            }
+        });
+
+        await holder;
+        Console.WriteLine("  (Plain 'lock' is great for fast critical sections; TryEnter lets you set a deadline.)\n");
     }
 
-    // 4. A StreamWriter is not thread-safe. Lock around every write so lines never get mixed together.
-    static void DemoSharedStreamWriter()
+    // 4. You CANNOT use 'await' inside a 'lock' block (CS1996).
+    //    Use SemaphoreSlim(1, 1) with WaitAsync() to protect async I/O like StreamWriter.WriteLineAsync().
+    static async Task DemoAsyncFileLockWithSemaphoreSlimAsync()
     {
-        Console.WriteLine("--- 4. Sharing a StreamWriter with lock ---");
+        Console.WriteLine("--- 4. Async-safe StreamWriter with SemaphoreSlim(1, 1) ---");
 
         string path = Path.Combine(Path.GetTempPath(), "teller-log.txt");
-        object fileLock = new object();
+        using SemaphoreSlim fileGate = new SemaphoreSlim(initialCount: 1, maxCount: 1);
 
-        using (StreamWriter log = new StreamWriter(path))
+        await using (StreamWriter log = new StreamWriter(path))
         {
-            RunOnThreads(threadCount: 3, timesEach: 5, () =>
+            Task[] tellers = Enumerable.Range(1, 3).Select(tellerId => Task.Run(async () =>
             {
-                string line = $"Teller on thread #{Environment.CurrentManagedThreadId} recorded a deposit";
-                lock (fileLock)
+                for (int i = 1; i <= 5; i++)
                 {
-                    log.WriteLine(line);
+                    string line = $"Teller {tellerId} (thread #{Environment.CurrentManagedThreadId}) recorded deposit #{i}";
+
+                    await fileGate.WaitAsync(); // non-blocking async lock!
+                    try
+                    {
+                        await log.WriteLineAsync(line);
+                    }
+                    finally
+                    {
+                        fileGate.Release(); // always release in finally
+                    }
                 }
-            });
+            })).ToArray();
+
+            await Task.WhenAll(tellers);
         }
 
-        string[] lines = File.ReadAllLines(path);
-        Console.WriteLine($"  3 threads x 5 writes = {lines.Length} complete lines in {Path.GetFileName(path)}");
+        string[] lines = await File.ReadAllLinesAsync(path);
+        Console.WriteLine($"  3 async tellers x 5 writes = {lines.Length} complete lines in {Path.GetFileName(path)}");
         Console.WriteLine($"  First line: \"{lines[0]}\"\n");
         File.Delete(path);
     }
 
-    // 5. SemaphoreSlim(2) works like a lock that lets up to 2 threads in at the same time.
-    static void DemoSemaphoreSlim()
+    // 5. SemaphoreSlim(2, 2) throttles concurrent async work without blocking threads.
+    static async Task DemoThrottlingWithSemaphoreSlimAsync()
     {
-        Console.WriteLine("--- 5. SemaphoreSlim: at most 2 database connections at once ---");
+        Console.WriteLine("--- 5. Throttling with SemaphoreSlim(2, 2) + WaitAsync ---");
 
-        using SemaphoreSlim connectionPool = new SemaphoreSlim(initialCount: 2);
+        using SemaphoreSlim connectionPool = new SemaphoreSlim(initialCount: 2, maxCount: 2);
 
-        Thread[] clients = new Thread[5];
-        for (int i = 0; i < clients.Length; i++)
+        Task[] clients = Enumerable.Range(1, 5).Select(async clientId =>
         {
-            int clientId = i + 1;
-            clients[i] = new Thread(() =>
+            await connectionPool.WaitAsync(); // waits asynchronously for a free slot (no blocked thread)
+            try
             {
-                connectionPool.Wait();              // wait for a free slot
-                try
-                {
-                    Console.WriteLine($"  Client {clientId} connected    (free slots now: {connectionPool.CurrentCount})");
-                    Thread.Sleep(200);              // use the connection
-                }
-                finally
-                {
-                    Console.WriteLine($"  Client {clientId} disconnected");
-                    connectionPool.Release();       // always give the slot back
-                }
-            });
-            clients[i].Start();
-        }
+                Console.WriteLine($"  Client {clientId} connected    (free slots left: {connectionPool.CurrentCount})");
+                await Task.Delay(200);        // simulate async database/API call
+            }
+            finally
+            {
+                Console.WriteLine($"  Client {clientId} disconnected");
+                connectionPool.Release();     // always give the slot back
+            }
+        }).ToArray();
 
-        foreach (Thread client in clients)
-        {
-            client.Join();
-        }
+        await Task.WhenAll(clients);
 
-        Console.WriteLine("  Never more than 2 clients connected at the same time.");
-        Console.WriteLine("  (SemaphoreSlim also has WaitAsync() for async code — see Module 11.)\n");
+        Console.WriteLine("  Never more than 2 clients connected at the same time — and zero threads blocked while waiting.\n");
     }
 
-    // 6. A named Mutex is visible to every process on the machine.
-    //    Classic use: allow only one copy of an app to run.
+    // 6. A named Mutex is visible across separate OS processes.
+    //    Classic use (still current in .NET 10): allow only one instance of an app to run.
     static void DemoNamedMutex()
     {
         Console.WriteLine("--- 6. Named Mutex: one instance of the app at a time ---");
@@ -163,8 +179,11 @@ class Program
         if (createdNew)
         {
             Console.WriteLine("  This is the first copy running. (Start a second copy while this one waits to see the other message.)");
-            Console.WriteLine("  Press Enter to release the mutex and exit...");
-            Console.ReadLine();
+            if (!Console.IsInputRedirected)
+            {
+                Console.WriteLine("  Press Enter to release the mutex and exit...");
+                Console.ReadLine();
+            }
             mutex.ReleaseMutex();
         }
         else
@@ -172,28 +191,20 @@ class Program
             Console.WriteLine("  Another copy of this demo is already running — exiting.");
         }
 
-        Console.WriteLine("  (Inside one process, use lock or SemaphoreSlim instead: a Mutex is much slower.)\n");
+        Console.WriteLine("  (Inside one process, prefer Lock or SemaphoreSlim — a Mutex is an OS kernel object and much slower.)\n");
     }
 
-    // Helper: start several threads that each run 'work' many times, then wait for all of them.
-    static void RunOnThreads(int threadCount, int timesEach, Action work)
+    // Helper: run CPU-bound work across multiple ThreadPool tasks and await all of them.
+    static Task RunConcurrentlyAsync(int workerCount, int timesEach, Action work)
     {
-        Thread[] threads = new Thread[threadCount];
-        for (int t = 0; t < threadCount; t++)
+        Task[] tasks = Enumerable.Range(0, workerCount).Select(_ => Task.Run(() =>
         {
-            threads[t] = new Thread(() =>
+            for (int i = 0; i < timesEach; i++)
             {
-                for (int i = 0; i < timesEach; i++)
-                {
-                    work();
-                }
-            });
-            threads[t].Start();
-        }
+                work();
+            }
+        })).ToArray();
 
-        foreach (Thread thread in threads)
-        {
-            thread.Join();
-        }
+        return Task.WhenAll(tasks);
     }
 }

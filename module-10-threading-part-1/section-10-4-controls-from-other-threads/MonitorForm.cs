@@ -1,12 +1,12 @@
 namespace CrossThreadControlsDemo;
 
 /// <summary>
-/// Section 10-4: Working with Controls from Other Threads
+/// Section 10-4: Working with Controls from Other Threads (.NET 10 Modern Style)
 ///
-/// The rule: only the UI thread may touch a control. Each button shows a different approach:
-///   1. Unsafe   — a background thread touches a control directly (throws InvalidOperationException)
-///   2. Classic  — a background Thread sends every update to the UI thread with InvokeRequired + Invoke
-///   3. Modern   — async/await + IProgress&lt;T&gt;: no Invoke and no InvokeRequired needed at all
+/// The rule: only the UI thread may touch a control. Each button shows a different scenario:
+///   1. Unsafe                — Task.Run touches a control directly (throws InvalidOperationException)
+///   2. async/await + IProgress — preferred modern pattern: no Invoke / InvokeRequired needed at all
+///   3. Task.Run + BeginInvoke  — modern manual marshaling with a lambda (replaces custom delegates &amp; Thread)
 /// </summary>
 public partial class MonitorForm : Form
 {
@@ -18,95 +18,47 @@ public partial class MonitorForm : Form
         InitializeComponent();
 
         // WinForms only checks for cross-thread calls under the debugger by default.
-        // Turn the check on always, so button 1 fails the same way with or without F5.
+        // Turn the check on always so button 1 fails consistently with or without F5.
         Control.CheckForIllegalCrossThreadCalls = true;
     }
 
     // ─────────────────────────────────────────────────────────────────────────────
-    // 1. UNSAFE: a background thread touches a control directly.
+    // 1. UNSAFE: a ThreadPool worker touches a UI control directly.
     // ─────────────────────────────────────────────────────────────────────────────
-    private void btnUnsafe_Click(object? sender, EventArgs e)
+    private async void btnUnsafe_Click(object? sender, EventArgs e)
     {
         lstLog.Items.Clear();
 
-        Thread badThread = new Thread(() =>
+        await Task.Run(() =>
         {
             try
             {
-                lblStatus.Text = "Updated from a background thread!";   // ❌ not the UI thread
+                lblStatus.Text = "Updated from a ThreadPool thread!"; // ❌ not the UI thread
             }
             catch (InvalidOperationException ex)
             {
-                // Report the error the safe way (see approach 2).
-                Invoke(() => lstLog.Items.Add($"❌ {ex.GetType().Name}: {ex.Message}"));
+                // Safely marshal the error message back to the UI thread with a lambda
+                BeginInvoke(() => lstLog.Items.Add($"❌ {ex.GetType().Name}: {ex.Message}"));
             }
-        })
-        {
-            IsBackground = true
-        };
-
-        badThread.Start();
+        });
     }
 
     // ─────────────────────────────────────────────────────────────────────────────
-    // 2. CLASSIC (Student Guide): a worker Thread marshals each update with Invoke.
+    // 2. PREFERRED MODERN PATTERN: async/await + IProgress<T>.
+    //    No Invoke, no InvokeRequired, no Thread.Sleep, no blocked threads.
     // ─────────────────────────────────────────────────────────────────────────────
-    private void btnThreadInvoke_Click(object? sender, EventArgs e)
-    {
-        CancellationToken token = StartRun("Thread + Invoke");
-
-        Thread worker = new Thread(() =>
-        {
-            try
-            {
-                for (int i = 1; i <= SampleCount && !token.IsCancellationRequested; i++)
-                {
-                    double temperature = ReadSensor();          // slow work: runs on the background thread
-                    ShowSampleSafely(i, temperature);           // UI update: must go to the UI thread
-                }
-
-                Invoke(() => FinishRun(token.IsCancellationRequested));
-            }
-            catch (InvalidOperationException)
-            {
-                // The form was closed while the thread was still running. Nothing left to update.
-            }
-        })
-        {
-            IsBackground = true
-        };
-
-        worker.Start();
-    }
-
-    // The classic InvokeRequired pattern: if we're on the wrong thread, call ourselves again on the UI thread.
-    private void ShowSampleSafely(int sample, double temperature)
-    {
-        if (InvokeRequired)                                      // true when called from a background thread
-        {
-            Invoke(() => ShowSampleSafely(sample, temperature)); // run this same method on the UI thread
-            return;
-        }
-
-        ShowSample(sample, temperature);                         // now we're on the UI thread: safe
-    }
-
-    // ─────────────────────────────────────────────────────────────────────────────
-    // 3. MODERN: async/await + IProgress<T>. No Invoke, no InvokeRequired.
-    // ─────────────────────────────────────────────────────────────────────────────
-    private async void btnAsync_Click(object? sender, EventArgs e)   // async void is fine for event handlers
+    private async void btnAsync_Click(object? sender, EventArgs e) // async void is standard for UI event handlers
     {
         CancellationToken token = StartRun("async/await + IProgress<T>");
 
-        // Progress<T> is created here, on the UI thread, so its callback always runs on the UI thread.
+        // Progress<T> captures the UI SynchronizationContext here, so its callback always runs on the UI thread.
         var progress = new Progress<(int Sample, double Temperature)>(
             report => ShowSample(report.Sample, report.Temperature));
 
         try
         {
-            // Run the slow loop on the thread pool; the UI thread stays free while we wait.
-            await Task.Run(() => ReadAllSensors(progress, token), token);
-            FinishRun(cancelled: false);        // code after 'await' is back on the UI thread
+            await ReadAllSensorsAsync(progress, token);
+            FinishRun(cancelled: false); // code after 'await' automatically resumes on the UI thread
         }
         catch (OperationCanceledException)
         {
@@ -114,21 +66,54 @@ public partial class MonitorForm : Form
         }
     }
 
-    private static void ReadAllSensors(IProgress<(int Sample, double Temperature)> progress, CancellationToken token)
+    private static async Task ReadAllSensorsAsync(IProgress<(int Sample, double Temperature)> progress, CancellationToken token)
     {
         for (int i = 1; i <= SampleCount; i++)
         {
-            token.ThrowIfCancellationRequested();
-            progress.Report((i, ReadSensor()));  // safe to call from any thread
+            double temperature = await ReadSensorAsync(token); // non-blocking async I/O simulation
+            progress.Report((i, temperature));                 // safe to call from any thread
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────────
+    // 3. MANUAL MARSHALING (Modern Lambda): Task.Run + BeginInvoke(() => ...).
+    //    Useful when you must update the UI from CPU-bound background work without IProgress<T>.
+    // ─────────────────────────────────────────────────────────────────────────────
+    private async void btnBeginInvoke_Click(object? sender, EventArgs e)
+    {
+        CancellationToken token = StartRun("Task.Run + BeginInvoke lambda");
+
+        try
+        {
+            await Task.Run(async () =>
+            {
+                for (int i = 1; i <= SampleCount; i++)
+                {
+                    double temperature = await ReadSensorAsync(token);
+                    int sample = i;
+
+                    // Marshal back to the UI thread using a lambda — no custom delegate type needed.
+                    if (!IsDisposed)
+                    {
+                        BeginInvoke(() => ShowSample(sample, temperature));
+                    }
+                }
+            }, token);
+
+            FinishRun(cancelled: false);
+        }
+        catch (OperationCanceledException)
+        {
+            FinishRun(cancelled: true);
         }
     }
 
     // ─────────────────────────────────────────────────────────────────────────────
     // Shared helpers
     // ─────────────────────────────────────────────────────────────────────────────
-    private static double ReadSensor()
+    private static async Task<double> ReadSensorAsync(CancellationToken token)
     {
-        Thread.Sleep(300);                       // simulate a slow sensor
+        await Task.Delay(300, token); // non-blocking wait (replaces Thread.Sleep)
         return Math.Round(20 + Random.Shared.NextDouble() * 8, 1);
     }
 
@@ -161,12 +146,16 @@ public partial class MonitorForm : Form
     private void SetButtonsForRun(bool running)
     {
         btnUnsafe.Enabled = !running;
-        btnThreadInvoke.Enabled = !running;
         btnAsync.Enabled = !running;
+        btnBeginInvoke.Enabled = !running;
         btnCancel.Enabled = running;
     }
 
     private void btnCancel_Click(object? sender, EventArgs e) => _cts?.Cancel();
 
-    private void MonitorForm_FormClosing(object? sender, FormClosingEventArgs e) => _cts?.Cancel();
+    private void MonitorForm_FormClosing(object? sender, FormClosingEventArgs e)
+    {
+        _cts?.Cancel();
+        _cts?.Dispose();
+    }
 }

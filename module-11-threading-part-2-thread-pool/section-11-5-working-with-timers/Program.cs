@@ -1,29 +1,29 @@
 namespace TimersDemo;
 
 /// <summary>
-/// Section 11-5: Working with Timers
-///   1. PeriodicTimer — the modern default for "run some async work every N seconds"
-///   2. System.Threading.Timer — callback-based; watch out for overlapping callbacks
+/// Section 11-5: Working with Timers (.NET 10 Modern Style)
+///   1. PeriodicTimer — the modern async default for "run work every N milliseconds"
+///   2. Slow-work safety — PeriodicTimer never overlaps ticks (unlike legacy System.Threading.Timer)
 /// </summary>
 class Program
 {
     static async Task Main()
     {
-        Console.WriteLine("=== Module 11, Section 11-5: Working with Timers ===\n");
+        Console.WriteLine("=== Module 11, Section 11-5: Working with Timers (.NET 10) ===\n");
 
-        await DemoPeriodicTimer();
-        await DemoThreadingTimerOverlap();
+        await DemoPeriodicTimerAsync();
+        await DemoPeriodicTimerNoOverlapAsync();
 
         Console.WriteLine("Section 11-5 demo complete.");
     }
 
-    // 1. PeriodicTimer (.NET 6+): an ordinary loop that awaits the next tick.
-    //    The next tick isn't processed until your work finishes, so runs never overlap.
-    static async Task DemoPeriodicTimer()
+    // 1. PeriodicTimer (.NET 6–10): a clean async loop with built-in CancellationToken support.
+    //    No callbacks, no Thread.Sleep, no accidental GC collection while the loop awaits.
+    static async Task DemoPeriodicTimerAsync()
     {
-        Console.WriteLine("--- 1. PeriodicTimer (modern) ---");
+        Console.WriteLine("--- 1. PeriodicTimer (modern async timer) ---");
 
-        using CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromSeconds(1.1));   // stop after ~1 second
+        using CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromSeconds(1.1));
         using PeriodicTimer timer = new PeriodicTimer(TimeSpan.FromMilliseconds(250));
 
         int tick = 0;
@@ -32,8 +32,8 @@ class Program
             while (await timer.WaitForNextTickAsync(cts.Token))
             {
                 tick++;
-                Console.WriteLine($"  Tick {tick}: checking for updates...");
-                await Task.Delay(50);                            // the periodic work (can be async)
+                Console.WriteLine($"  Tick {tick} on thread #{Environment.CurrentManagedThreadId}: checking for updates...");
+                await Task.Delay(50, cts.Token); // async periodic work
             }
         }
         catch (OperationCanceledException)
@@ -42,34 +42,37 @@ class Program
         }
     }
 
-    // 2. System.Threading.Timer calls your method on a pool thread every interval —
-    //    even if the previous call hasn't finished yet.
-    static int _runningCallbacks;
-
-    static async Task DemoThreadingTimerOverlap()
+    // 2. When work takes LONGER than the timer interval, PeriodicTimer NEVER overlaps executions.
+    //    (Legacy System.Threading.Timer fires overlapping callbacks on multiple threads, requiring locks.)
+    static async Task DemoPeriodicTimerNoOverlapAsync()
     {
-        Console.WriteLine("--- 2. System.Threading.Timer (callbacks can overlap) ---");
-        Console.WriteLine("  The timer fires every 100 ms, but each callback takes 300 ms:");
+        Console.WriteLine("--- 2. Slow work safety: PeriodicTimer never overlaps ---");
+        Console.WriteLine("  Period is 100 ms, but each async job takes 250 ms:");
 
-        // Keep the timer in a variable you hold onto (and dispose it). A timer nobody references
-        // can be garbage-collected, and then it silently stops firing.
-        using (Timer timer = new Timer(SlowCallback, state: null, dueTime: 0, period: 100))
+        using CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(850));
+        using PeriodicTimer timer = new PeriodicTimer(TimeSpan.FromMilliseconds(100));
+
+        int activeJobs = 0;
+        int completedJobs = 0;
+
+        try
         {
-            await Task.Delay(600);                               // let it fire for a little while
+            while (await timer.WaitForNextTickAsync(cts.Token))
+            {
+                int runningNow = Interlocked.Increment(ref activeJobs);
+                int jobNumber = completedJobs + 1;
+                Console.WriteLine($"  Job #{jobNumber} started  (active jobs right now: {runningNow})");
+
+                await Task.Delay(250, cts.Token); // takes longer than the 100 ms period
+
+                Interlocked.Decrement(ref activeJobs);
+                completedJobs++;
+                Console.WriteLine($"  Job #{jobNumber} finished");
+            }
         }
-
-        await Task.Delay(400);                                   // let the last callbacks finish
-        Console.WriteLine("  Several callbacks ran AT THE SAME TIME, so any shared data they touch needs locking.");
-        Console.WriteLine("  PeriodicTimer (above) never overlaps.\n");
-    }
-
-    static void SlowCallback(object? state)
-    {
-        int running = Interlocked.Increment(ref _runningCallbacks);
-        Console.WriteLine($"  Callback started on thread #{Environment.CurrentManagedThreadId} — {running} running at once");
-
-        Thread.Sleep(300);                                       // work that takes longer than the timer period
-
-        Interlocked.Decrement(ref _runningCallbacks);
+        catch (OperationCanceledException)
+        {
+            Console.WriteLine($"  Completed {completedJobs} non-overlapping job(s) — active count was ALWAYS 1.\n");
+        }
     }
 }

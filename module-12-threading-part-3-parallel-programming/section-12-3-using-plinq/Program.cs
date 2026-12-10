@@ -3,26 +3,26 @@ using System.Diagnostics;
 namespace PlinqDemo;
 
 /// <summary>
-/// Section 12-3: Using PLINQ
-///   1. AsParallel() — results come back in any order; AsOrdered() keeps the original order
-///   2. When PLINQ pays off: cheap work gets SLOWER, heavy work gets FASTER (always measure)
-///   3. Cancellation and limiting cores
+/// Section 12-3: Using PLINQ (.NET 10 Modern Style)
+///   1. AsParallel() vs. AsOrdered() — parallelizing in-memory LINQ queries
+///   2. Cheap vs. heavy work — always measure before parallelizing
+///   3. Offloading a cancellable PLINQ query with async/await + Task.Run
 /// </summary>
 class Program
 {
-    static void Main()
+    static async Task Main()
     {
-        Console.WriteLine("=== Module 12, Section 12-3: Using PLINQ ===\n");
+        Console.WriteLine("=== Module 12, Section 12-3: Using PLINQ (.NET 10) ===\n");
         Console.WriteLine($"CPU cores on this machine: {Environment.ProcessorCount}\n");
 
         DemoAsParallelAndAsOrdered();
         DemoCheapVsHeavyWork();
-        DemoCancellationAndDegreeOfParallelism();
+        await DemoAsyncPlinqWithCancellationAsync();
 
         Console.WriteLine("Section 12-3 demo complete.");
     }
 
-    // 1. Add .AsParallel() to a LINQ to Objects query, and the work is split across cores.
+    // 1. Add .AsParallel() to a LINQ-to-Objects query to split CPU work across cores.
     static void DemoAsParallelAndAsOrdered()
     {
         Console.WriteLine("--- 1. AsParallel() and AsOrdered() ---");
@@ -34,57 +34,57 @@ class Program
                                    .Select(n => $"#{n}");
 
         var parallelOrdered = orderNumbers.AsParallel()
-                                          .AsOrdered()           // keep the source order (costs a little extra)
+                                          .AsOrdered() // preserves source order (slight extra cost)
                                           .Where(n => n % 2 == 0)
                                           .Select(n => $"#{n}");
 
         Console.WriteLine($"  AsParallel():             {string.Join(" ", parallel)}");
         Console.WriteLine($"  AsParallel().AsOrdered(): {string.Join(" ", parallelOrdered)}");
-        Console.WriteLine("  PLINQ works on in-memory data only (arrays, lists, XML loaded in memory) —");
-        Console.WriteLine("  never call AsParallel() on an EF Core query: it would pull the whole table into memory first.\n");
+        Console.WriteLine("  Note: PLINQ is for in-memory data only — never call AsParallel() on an EF Core query.\n");
     }
 
-    // 2. Splitting work across cores has a fixed cost. It only pays off when each item is expensive.
+    // 2. Partitioning across cores has overhead — it only pays off when per-item work is CPU-heavy.
     static void DemoCheapVsHeavyWork()
     {
         Console.WriteLine("--- 2. When does PLINQ pay off? ---");
 
         int[] numbers = Enumerable.Range(1, 2_000_000).ToArray();
-        _ = numbers.AsParallel().Count(n => n % 7 == 0);        // warm-up, so the first timing isn't unfair
+        _ = numbers.AsParallel().Count(n => n % 7 == 0); // warm-up
 
-        // A) CHEAP work per item: a single remainder check.
         double sequentialCheap = Time(() => numbers.Count(n => n % 7 == 0));
         double parallelCheap = Time(() => numbers.AsParallel().Count(n => n % 7 == 0));
 
-        // B) HEAVY work per item: a primality test.
         double sequentialHeavy = Time(() => numbers.Count(IsPrime));
         double parallelHeavy = Time(() => numbers.AsParallel().Count(IsPrime));
 
         Console.WriteLine("                     Sequential     PLINQ");
-        Console.WriteLine($"  Cheap (n % 7):     {sequentialCheap,7:F1} ms  {parallelCheap,7:F1} ms   <- little or no gain: overhead eats the benefit");
+        Console.WriteLine($"  Cheap (n % 7):     {sequentialCheap,7:F1} ms  {parallelCheap,7:F1} ms   <- overhead eats the benefit");
         Console.WriteLine($"  Heavy (IsPrime):   {sequentialHeavy,7:F1} ms  {parallelHeavy,7:F1} ms   <- {sequentialHeavy / parallelHeavy:F1}x faster");
-        Console.WriteLine("  Rule: parallelize expensive work, and measure before and after.\n");
+        Console.WriteLine("  Rule: parallelize expensive CPU work, and always measure.\n");
     }
 
-    // 3. WithCancellation lets a long query be stopped; WithDegreeOfParallelism limits how many cores it uses.
-    static void DemoCancellationAndDegreeOfParallelism()
+    // 3. Combining PLINQ with async/await: offload the CPU query via Task.Run and pass a CancellationToken.
+    static async Task DemoAsyncPlinqWithCancellationAsync()
     {
-        Console.WriteLine("--- 3. Cancellation and limiting cores ---");
+        Console.WriteLine("--- 3. Offloading PLINQ with Task.Run + WithCancellation + WithDegreeOfParallelism ---");
 
-        using CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(100));   // cancel after 100 ms
+        using CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(100));
 
         try
         {
-            int primes = Enumerable.Range(1, 50_000_000)
-                                   .AsParallel()
-                                   .WithDegreeOfParallelism(2)       // use at most 2 cores
-                                   .WithCancellation(cts.Token)
-                                   .Count(IsPrime);
+            int primes = await Task.Run(() =>
+                Enumerable.Range(1, 50_000_000)
+                          .AsParallel()
+                          .WithDegreeOfParallelism(2) // cap cores used
+                          .WithCancellation(cts.Token)
+                          .Count(IsPrime),
+                cts.Token);
+
             Console.WriteLine($"  Found {primes:N0} primes.");
         }
         catch (OperationCanceledException)
         {
-            Console.WriteLine("  The query was cancelled after 100 ms (it would have taken much longer).\n");
+            Console.WriteLine("  PLINQ query cancelled cleanly after 100 ms without blocking the caller.\n");
         }
     }
 

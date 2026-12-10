@@ -16,7 +16,7 @@ class Program
 {
     static async Task Main()
     {
-        Console.WriteLine("=== Module 11, Section 11-3: async and await ===\n");
+        Console.WriteLine("=== Module 11, Section 11-3: async and await (.NET 10) ===\n");
 
         await DemoSyncVsAwaitVsWhenAll();
         await DemoIoBoundVsCpuBound();
@@ -31,7 +31,7 @@ class Program
     static async Task DemoSyncVsAwaitVsWhenAll()
     {
         Console.WriteLine("--- 1. Synchronous vs. await vs. Task.WhenAll ---");
-        string[] services = { "Inventory", "Pricing", "Shipping", "Tax" };
+        string[] services = ["Inventory", "Pricing", "Shipping", "Tax"];
 
         // A) Synchronous: the thread is blocked during every call.
         Stopwatch sw = Stopwatch.StartNew();
@@ -135,7 +135,8 @@ class Program
         Task[] writers = Enumerable.Range(1, 5).Select(id => AppendToLogAsync(path, $"Entry from writer {id}")).ToArray();
         await Task.WhenAll(writers);
 
-        Console.WriteLine($"  5 concurrent writers -> {File.ReadAllLines(path).Length} lines, none lost or mixed.\n");
+        string[] written = await File.ReadAllLinesAsync(path);
+        Console.WriteLine($"  5 concurrent writers -> {written.Length} lines, none lost or mixed.\n");
         File.Delete(path);
     }
 

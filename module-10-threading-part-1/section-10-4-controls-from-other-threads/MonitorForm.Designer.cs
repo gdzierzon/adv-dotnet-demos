@@ -9,8 +9,8 @@ namespace CrossThreadControlsDemo
         private ProgressBar pBar = null!;
         private ListBox lstLog = null!;
         private Button btnUnsafe = null!;
-        private Button btnThreadInvoke = null!;
         private Button btnAsync = null!;
+        private Button btnBeginInvoke = null!;
         private Button btnCancel = null!;
 
         protected override void Dispose(bool disposing)
@@ -28,8 +28,8 @@ namespace CrossThreadControlsDemo
             pBar = new ProgressBar();
             lstLog = new ListBox();
             btnUnsafe = new Button();
-            btnThreadInvoke = new Button();
             btnAsync = new Button();
+            btnBeginInvoke = new Button();
             btnCancel = new Button();
             SuspendLayout();
 
@@ -42,14 +42,14 @@ namespace CrossThreadControlsDemo
             // pBar
             pBar.Location = new System.Drawing.Point(16, 44);
             pBar.Name = "pBar";
-            pBar.Size = new System.Drawing.Size(588, 24);
+            pBar.Size = new System.Drawing.Size(616, 24);
 
             // lstLog
             lstLog.FormattingEnabled = true;
             lstLog.HorizontalScrollbar = true;
             lstLog.Location = new System.Drawing.Point(16, 80);
             lstLog.Name = "lstLog";
-            lstLog.Size = new System.Drawing.Size(588, 214);
+            lstLog.Size = new System.Drawing.Size(616, 214);
 
             // btnUnsafe
             btnUnsafe.Location = new System.Drawing.Point(16, 308);
@@ -59,27 +59,27 @@ namespace CrossThreadControlsDemo
             btnUnsafe.UseVisualStyleBackColor = true;
             btnUnsafe.Click += btnUnsafe_Click;
 
-            // btnThreadInvoke
-            btnThreadInvoke.Location = new System.Drawing.Point(164, 308);
-            btnThreadInvoke.Name = "btnThreadInvoke";
-            btnThreadInvoke.Size = new System.Drawing.Size(140, 36);
-            btnThreadInvoke.Text = "2. Thread + Invoke";
-            btnThreadInvoke.UseVisualStyleBackColor = true;
-            btnThreadInvoke.Click += btnThreadInvoke_Click;
-
             // btnAsync
-            btnAsync.Location = new System.Drawing.Point(312, 308);
+            btnAsync.Location = new System.Drawing.Point(164, 308);
             btnAsync.Name = "btnAsync";
             btnAsync.Size = new System.Drawing.Size(180, 36);
-            btnAsync.Text = "3. async/await + IProgress";
+            btnAsync.Text = "2. async/await + IProgress";
             btnAsync.UseVisualStyleBackColor = true;
             btnAsync.Click += btnAsync_Click;
 
+            // btnBeginInvoke
+            btnBeginInvoke.Location = new System.Drawing.Point(352, 308);
+            btnBeginInvoke.Name = "btnBeginInvoke";
+            btnBeginInvoke.Size = new System.Drawing.Size(172, 36);
+            btnBeginInvoke.Text = "3. Task.Run + BeginInvoke";
+            btnBeginInvoke.UseVisualStyleBackColor = true;
+            btnBeginInvoke.Click += btnBeginInvoke_Click;
+
             // btnCancel
             btnCancel.Enabled = false;
-            btnCancel.Location = new System.Drawing.Point(500, 308);
+            btnCancel.Location = new System.Drawing.Point(532, 308);
             btnCancel.Name = "btnCancel";
-            btnCancel.Size = new System.Drawing.Size(104, 36);
+            btnCancel.Size = new System.Drawing.Size(100, 36);
             btnCancel.Text = "Cancel";
             btnCancel.UseVisualStyleBackColor = true;
             btnCancel.Click += btnCancel_Click;
@@ -87,19 +87,19 @@ namespace CrossThreadControlsDemo
             // MonitorForm
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(620, 360);
+            ClientSize = new System.Drawing.Size(648, 360);
             Controls.Add(lblStatus);
             Controls.Add(pBar);
             Controls.Add(lstLog);
             Controls.Add(btnUnsafe);
-            Controls.Add(btnThreadInvoke);
             Controls.Add(btnAsync);
+            Controls.Add(btnBeginInvoke);
             Controls.Add(btnCancel);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             Name = "MonitorForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Section 10-4: Updating Controls from Other Threads";
+            Text = "Section 10-4: Updating Controls from Other Threads (.NET 10)";
             FormClosing += MonitorForm_FormClosing;
             ResumeLayout(false);
             PerformLayout();

@@ -13,7 +13,7 @@ class Program
 {
     static async Task Main()
     {
-        Console.WriteLine("=== Module 11, Section 11-4: ThreadPool and Performance ===\n");
+        Console.WriteLine("=== Module 11, Section 11-4: ThreadPool and Performance (.NET 10) ===\n");
 
         DemoPoolSize();
         await DemoThreadVsPoolCost();

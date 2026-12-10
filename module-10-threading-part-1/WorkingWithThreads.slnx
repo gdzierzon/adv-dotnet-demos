@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="section-10-2-using-threads/02_UsingThreadsDemo.csproj" />
+  <Project Path="section-10-3-managing-threads/03_ManagingThreadsDemo.csproj" />
+  <Project Path="section-10-4-controls-from-other-threads/04_CrossThreadControlsDemo.csproj" />
+  <Project Path="section-10-5-synchronization/05_SynchronizationDemo.csproj" />
+</Solution>

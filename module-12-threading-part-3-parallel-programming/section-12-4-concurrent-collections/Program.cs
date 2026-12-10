@@ -4,32 +4,32 @@ using System.Threading.Channels;
 namespace ConcurrentCollectionsDemo;
 
 /// <summary>
-/// Section 12-4: Concurrent Collections
-///   1. ConcurrentDictionary: a thread-safe collection doesn't make "check then act" code safe — AddOrUpdate does
-///   2. ConcurrentDictionary.GetOrAdd as a cache (and why Lazy&lt;T&gt; helps)
-///   3. ConcurrentQueue and ConcurrentStack: use each type's own Try... methods
-///   4. Channels: the modern async producer/consumer pipeline
+/// Section 12-4: Concurrent Collections &amp; Channels (.NET 10 Modern Style)
+///   1. ConcurrentDictionary: check-then-act race vs. atomic AddOrUpdate
+///   2. Async single-flight cache: ConcurrentDictionary + Lazy&lt;Task&lt;T&gt;&gt; (no Thread.Sleep)
+///   3. ConcurrentQueue and ConcurrentStack: TryDequeue / TryPop
+///   4. System.Threading.Channels: modern async producer/consumer pipeline
 /// </summary>
 class Program
 {
     static async Task Main()
     {
-        Console.WriteLine("=== Module 12, Section 12-4: Concurrent Collections ===\n");
+        Console.WriteLine("=== Module 12, Section 12-4: Concurrent Collections & Channels (.NET 10) ===\n");
 
         DemoAddOrUpdate();
-        DemoGetOrAddCache();
+        await DemoAsyncGetOrAddCacheAsync();
         DemoQueueAndStack();
-        await DemoChannelPipeline();
+        await DemoChannelPipelineAsync();
 
         Console.WriteLine("Section 12-4 demo complete.");
     }
 
-    // 1. Each single call on a ConcurrentDictionary is thread-safe. Two calls in a row are NOT.
+    // 1. Each single call on ConcurrentDictionary is thread-safe, but two calls in a row are NOT.
     static void DemoAddOrUpdate()
     {
         Console.WriteLine("--- 1. ConcurrentDictionary: check-then-act vs. AddOrUpdate ---");
 
-        string[] regions = { "East", "West", "North", "South" };
+        string[] regions = ["East", "West", "North", "South"];
         ConcurrentDictionary<string, int> unsafeCounts = new ConcurrentDictionary<string, int>();
         ConcurrentDictionary<string, int> safeCounts = new ConcurrentDictionary<string, int>();
 
@@ -37,12 +37,12 @@ class Program
         {
             string region = regions[i % regions.Length];
 
-            // ❌ Two separate calls: another thread can update the count in between, and an order is lost.
+            // ❌ Two separate calls: another thread can update between TryGetValue and indexer write.
             unsafeCounts.TryGetValue(region, out int current);
             unsafeCounts[region] = current + 1;
 
-            // ✅ One atomic call: "add 1 if missing, otherwise old + 1".
-            safeCounts.AddOrUpdate(region, 1, (key, oldCount) => oldCount + 1);
+            // ✅ Single atomic call.
+            safeCounts.AddOrUpdate(region, 1, (_, oldCount) => oldCount + 1);
         });
 
         Console.WriteLine("  Expected total orders: 100,000");
@@ -50,46 +50,46 @@ class Program
         Console.WriteLine($"  AddOrUpdate:           {safeCounts.Values.Sum():N0}\n");
     }
 
-    // 2. GetOrAdd: "give me the value for this key, creating it only if it isn't there yet".
-    static void DemoGetOrAddCache()
+    // 2. Async cache with ConcurrentDictionary + Lazy<Task<T>>:
+    //    If 8 concurrent requests miss the cache at the exact same millisecond,
+    //    the async DB/API call runs ONCE and all 8 callers await the exact same Task<string>!
+    static async Task DemoAsyncGetOrAddCacheAsync()
     {
-        Console.WriteLine("--- 2. ConcurrentDictionary.GetOrAdd as a cache ---");
+        Console.WriteLine("--- 2. Async single-flight cache: ConcurrentDictionary + Lazy<Task<T>> ---");
 
-        // Plain GetOrAdd: if several threads miss the cache at the same moment, the factory can run more than once.
-        int plainLoads = 0;
-        ConcurrentDictionary<int, string> plainCache = new ConcurrentDictionary<int, string>();
-        Parallel.For(0, 8, _ =>
-            plainCache.GetOrAdd(42, id => LoadCustomer(id, ref plainLoads)));
+        int loadCount = 0;
+        ConcurrentDictionary<int, Lazy<Task<string>>> cache = new();
 
-        // Wrapping the value in Lazy<T> guarantees the expensive load runs once per key.
-        int lazyLoads = 0;
-        ConcurrentDictionary<int, Lazy<string>> lazyCache = new ConcurrentDictionary<int, Lazy<string>>();
-        Parallel.For(0, 8, _ =>
+        Task<string>[] callers = Enumerable.Range(1, 8).Select(async _ =>
         {
-            Lazy<string> entry = lazyCache.GetOrAdd(42, id => new Lazy<string>(() => LoadCustomer(id, ref lazyLoads)));
-            string customer = entry.Value;       // the first caller runs the load; everyone else gets the same result
-        });
+            Lazy<Task<string>> entry = cache.GetOrAdd(
+                42,
+                id => new Lazy<Task<string>>(() => LoadCustomerAsync(id, () => Interlocked.Increment(ref loadCount))));
 
-        Console.WriteLine("  8 threads asked for customer 42 at the same time:");
-        Console.WriteLine($"  GetOrAdd(key, factory):       database load ran {plainLoads} time(s)  (only one result is kept)");
-        Console.WriteLine($"  GetOrAdd + Lazy<T>:           database load ran {lazyLoads} time(s)\n");
+            return await entry.Value; // all 8 callers await the exact same async fetch
+        }).ToArray();
+
+        string[] results = await Task.WhenAll(callers);
+
+        Console.WriteLine($"  8 concurrent callers all received: \"{results[0]}\"");
+        Console.WriteLine($"  Underlying async DB call ran only {loadCount} time(s) (no duplicate loads, no blocked threads).\n");
     }
 
-    static string LoadCustomer(int id, ref int loadCount)
+    static async Task<string> LoadCustomerAsync(int id, Action onLoad)
     {
-        Interlocked.Increment(ref loadCount);
-        Thread.Sleep(100);                       // pretend this is a slow database query
-        return $"Customer {id}";
+        onLoad();
+        await Task.Delay(100); // non-blocking simulated DB/API call
+        return $"Customer #{id}";
     }
 
-    // 3. ConcurrentQueue (first in, first out) and ConcurrentStack (last in, first out).
-    //    Their "Try" methods return false instead of throwing when the collection is empty.
+    // 3. ConcurrentQueue (FIFO) and ConcurrentStack (LIFO):
+    //    TryDequeue / TryPop return false instead of throwing when empty.
     static void DemoQueueAndStack()
     {
         Console.WriteLine("--- 3. ConcurrentQueue and ConcurrentStack ---");
 
         ConcurrentQueue<string> printQueue = new ConcurrentQueue<string>();
-        Parallel.For(1, 6, i => printQueue.Enqueue($"Document {i}"));   // 5 threads add at once — safe
+        Parallel.For(1, 6, i => printQueue.Enqueue($"Document {i}"));
 
         while (printQueue.TryDequeue(out string? document))
         {
@@ -100,41 +100,39 @@ class Program
         undoHistory.Push("Typed 'Hello'");
         undoHistory.Push("Made text bold");
 
-        if (undoHistory.TryPop(out string? lastAction))      // Push / TryPop — not TryAdd / TryTake
+        if (undoHistory.TryPop(out string? lastAction))
         {
             Console.WriteLine($"  Undo: {lastAction}");
         }
 
-        Console.WriteLine("  (Concurrent collections are slower than normal ones: use them only when threads share them.)\n");
+        Console.WriteLine("  (Use concurrent collections only when shared across threads/tasks.)\n");
     }
 
-    // 4. A Channel connects a producer and a consumer. Neither blocks a thread while waiting,
-    //    and a bounded channel makes a fast producer wait for a slow consumer.
-    static async Task DemoChannelPipeline()
+    // 4. System.Threading.Channels: modern async producer/consumer pipeline with backpressure.
+    static async Task DemoChannelPipelineAsync()
     {
-        Console.WriteLine("--- 4. Channels: an async producer/consumer pipeline ---");
+        Console.WriteLine("--- 4. Channels: async producer/consumer pipeline ---");
 
-        Channel<WorkOrder> orders = Channel.CreateBounded<WorkOrder>(capacity: 3);   // at most 3 waiting orders
+        Channel<WorkOrder> orders = Channel.CreateBounded<WorkOrder>(capacity: 3);
 
         Task producer = Task.Run(async () =>
         {
             for (int i = 1; i <= 6; i++)
             {
                 WorkOrder order = new WorkOrder(i, "East", 50m * i);
-                await orders.Writer.WriteAsync(order);      // waits (without blocking) if 3 orders are already waiting
+                await orders.Writer.WriteAsync(order); // backpressure without blocking a thread
                 Console.WriteLine($"  [Producer] Queued order {order.OrderId}");
             }
-            orders.Writer.Complete();                        // "no more orders are coming"
+            orders.Writer.Complete();
         });
 
-        // The consumer reads until the producer calls Complete() and the channel is empty.
         await foreach (WorkOrder order in orders.Reader.ReadAllAsync())
         {
-            await Task.Delay(100);                           // fulfilling an order takes a while
+            await Task.Delay(100);
             Console.WriteLine($"  [Consumer]   Fulfilled order {order.OrderId} ({order.Amount:C})");
         }
 
         await producer;
-        Console.WriteLine("  All orders fulfilled. (BlockingCollection<T> does the same job for thread-based code.)\n");
+        Console.WriteLine("  All orders fulfilled cleanly without blocking threads.\n");
     }
 }

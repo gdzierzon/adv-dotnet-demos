@@ -1,92 +1,105 @@
 namespace ManagingThreadsDemo;
 
 /// <summary>
-/// Section 10-3: Managing Threads
-///   1. Join with a timeout, and background vs. foreground threads
-///   2. Thread.Abort() no longer exists in .NET 10
-///   3. The replacement: cooperative cancellation with CancellationToken
+/// Section 10-3: Managing Concurrent Work (.NET 10 Modern Style)
+///   1. Non-blocking timeouts with Task.WaitAsync (replaces Thread.Join(timeout))
+///   2. Cooperative cancellation with CancellationToken (replaces removed Thread.Abort())
+///   3. Built-in automatic timeout cancellation with CancellationTokenSource(TimeSpan)
 /// </summary>
 class Program
 {
-    static void Main()
+    static async Task Main()
     {
-        Console.WriteLine("=== Module 10, Section 10-3: Managing Threads ===\n");
+        Console.WriteLine("=== Module 10, Section 10-3: Managing Tasks & Cancellation (.NET 10) ===\n");
 
-        DemoJoinWithTimeoutAndBackgroundThreads();
-        DemoAbortIsGone();
-        DemoCooperativeCancellation();
+        //await DemoWaitWithTimeoutAsync();
+        await DemoCooperativeCancellationAsync();
+        //await DemoAutomaticTimeoutCancellationAsync();
 
         Console.WriteLine("Section 10-3 demo complete.");
     }
 
-    // 1. Join(timeout) waits only as long as you allow.
-    //    IsBackground = true means the thread will NOT keep the app alive when Main ends.
-    static void DemoJoinWithTimeoutAndBackgroundThreads()
+    // 1. Wait only as long as you allow without blocking a thread (replaces thread.Join(timeout)).
+    //    ThreadPool tasks run on background threads, so they never prevent the process from exiting.
+    static async Task DemoWaitWithTimeoutAsync()
     {
-        Console.WriteLine("--- 1. Join with a timeout + background threads ---");
+        Console.WriteLine("--- 1. Waiting with a timeout (Task.WaitAsync) ---");
 
-        Thread slowWorker = new Thread(() => Thread.Sleep(5_000))   // pretend this is 5 seconds of work
-        {
-            Name = "SlowWorker",
-            IsBackground = true
-        };
-        slowWorker.Start();
-
-        bool finished = slowWorker.Join(TimeSpan.FromMilliseconds(300));
-        Console.WriteLine($"  Join(300 ms) returned {finished}: the worker is still running.");
-        Console.WriteLine("  Because IsBackground = true, it won't stop the app from exiting.");
-        Console.WriteLine("  (A foreground thread — the default — would keep the process alive until it finished.)\n");
-    }
-
-    // 2. Thread.Abort() used to kill a thread from the outside. That could stop it halfway through
-    //    an update or while it held a lock, so .NET Core / .NET 5+ removed it.
-    static void DemoAbortIsGone()
-    {
-        Console.WriteLine("--- 2. Thread.Abort() is gone ---");
-
-        Thread worker = new Thread(() => Thread.Sleep(1_000)) { IsBackground = true };
-        worker.Start();
+        Task slowWork = Task.Delay(TimeSpan.FromSeconds(5)); // pretend this is a 5-second I/O call
 
         try
         {
-#pragma warning disable SYSLIB0006 // Thread.Abort is obsolete — called here on purpose to show what happens
-            worker.Abort();
-#pragma warning restore SYSLIB0006
+            await slowWork.WaitAsync(TimeSpan.FromMilliseconds(300));
+            Console.WriteLine("  Work finished within 300 ms.");
         }
-        catch (PlatformNotSupportedException ex)
+        catch (TimeoutException)
         {
-            Console.WriteLine($"  worker.Abort() threw {ex.GetType().Name}:");
-            Console.WriteLine($"  \"{ex.Message}\"\n");
+            Console.WriteLine("  Timed out after 300 ms — caller moved on without blocking a thread.");
+            Console.WriteLine("  (Tip: WaitAsync stops waiting, but does NOT cancel the underlying work. Use a CancellationToken for that!)\n");
         }
     }
 
-    // 3. The modern way to stop work: ask it to stop, and let it stop at a safe point.
-    static void DemoCooperativeCancellation()
+
+    // 2. Cooperative cancellation with CancellationToken (replaces Thread.Abort(), which throws
+    //    PlatformNotSupportedException on .NET Core / .NET 5–10).
+    static async Task DemoCooperativeCancellationAsync()
     {
-        Console.WriteLine("--- 3. Cooperative cancellation with CancellationToken ---");
+        Console.WriteLine("--- 2. Cooperative cancellation with CancellationToken ---");
 
         using CancellationTokenSource cts = new CancellationTokenSource();
-        CancellationToken token = cts.Token;
 
-        Thread worker = new Thread(() =>
+        Task copyTask = CopyFilesAsync(cts.Token);
+
+        await Task.Delay(500); // let it copy a few files
+        Console.WriteLine("  [Main]   Requesting cancellation...");
+        await cts.CancelAsync(); // signals the token — the worker stops at the next safe point
+
+        try
         {
-            int filesCopied = 0;
-            while (!token.IsCancellationRequested)   // check at a safe point in each loop
-            {
-                filesCopied++;
-                Console.WriteLine($"  [Worker] Copied file {filesCopied}");
-                Thread.Sleep(150);
-            }
-            Console.WriteLine($"  [Worker] Cancel requested — stopping cleanly after {filesCopied} files.");
-        });
+            await copyTask;
+        }
+        catch (OperationCanceledException)
+        {
+            Console.WriteLine("  [Main]   CopyFilesAsync stopped cleanly. No half-finished work, no orphaned locks.\n");
+        }
+    }
 
-        worker.Start();
-        Thread.Sleep(500);          // let it run for a moment
+    static async Task CopyFilesAsync(CancellationToken token)
+    {
+        int filesCopied = 0;
+        while (true)
+        {
+            token.ThrowIfCancellationRequested(); // safe stopping point
+            filesCopied++;
+            Console.WriteLine($"  [Worker] Copied file {filesCopied}");
+            await Task.Delay(150, token); // passes token so the delay itself cancels immediately
+        }
+    }
 
-        Console.WriteLine("  [Main] Requesting cancellation...");
-        cts.Cancel();               // only sets a flag — the worker decides when to stop
-        worker.Join();
+    // 3. CancellationTokenSource can cancel automatically after a deadline — no manual timers needed.
+    static async Task DemoAutomaticTimeoutCancellationAsync()
+    {
+        Console.WriteLine("--- 3. Automatic timeout cancellation (CancellationTokenSource with TimeSpan) ---");
 
-        Console.WriteLine("  [Main] Worker stopped. No half-finished work, no orphaned locks.\n");
+        using CancellationTokenSource cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(400));
+
+        try
+        {
+            await ProcessBatchAsync(cts.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            Console.WriteLine("  [Main]   Deadline reached (400 ms) — batch was automatically cancelled.\n");
+        }
+    }
+
+    static async Task ProcessBatchAsync(CancellationToken token)
+    {
+        for (int i = 1; i <= 10; i++)
+        {
+            token.ThrowIfCancellationRequested();
+            Console.WriteLine($"  [Batch]  Processing item {i}/10...");
+            await Task.Delay(120, token);
+        }
     }
 }

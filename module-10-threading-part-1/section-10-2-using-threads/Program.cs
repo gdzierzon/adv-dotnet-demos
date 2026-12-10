@@ -1,96 +1,86 @@
 namespace UsingThreadsDemo;
 
 /// <summary>
-/// Section 10-2: Using Threads
-///   1. Start a thread (with a lambda) and wait for it with Join
-///   2. Each thread has its own stack: local variables are never shared
-///   3. Getting a result back: Thread (shared variable) vs. Task&lt;T&gt;
+/// Section 10-2: Running Concurrent Work (.NET 10 Modern Style)
+///   1. Offload work to the ThreadPool with Task.Run and await it (no raw Thread / Join)
+///   2. Concurrent calls have isolated local state (each call gets its own stack frame)
+///   3. Returning results cleanly with Task&lt;T&gt;, await, and Task.WhenAll (no shared fields or .Result)
 /// </summary>
 class Program
 {
-    static void Main()
+    static async Task Main()
     {
-        Console.WriteLine("=== Module 10, Section 10-2: Using Threads ===\n");
+        Console.WriteLine("=== Module 10, Section 10-2: Concurrent Work with Tasks (.NET 10) ===\n");
 
-        DemoStartAThread();
-        DemoEachThreadHasItsOwnStack();
-        DemoGettingAResultBack();
+        await DemoRunOffMainThreadAsync();
+        await DemoIsolatedLocalStateAsync();
+        await DemoReturningResultsAsync();
 
         Console.WriteLine("Section 10-2 demo complete.");
     }
 
-    // 1. Create a thread, start it, and wait for it to finish.
-    static void DemoStartAThread()
+    // 1. Offload work to a ThreadPool thread with Task.Run and await completion.
+    static async Task DemoRunOffMainThreadAsync()
     {
-        Console.WriteLine("--- 1. Start a thread and wait for it (Join) ---");
+        Console.WriteLine("--- 1. Offload work with Task.Run and await ---");
+        Console.WriteLine($"  [Main]   Starting on thread #{Environment.CurrentManagedThreadId}");
 
-        // A lambda lets you pass typed arguments directly.
-        // No ThreadStart / ParameterizedThreadStart delegates and no 'object' casts needed.
-        Thread worker = new Thread(() => PrintReport("Sales", lines: 3))
-        {
-            Name = "ReportWorker"   // shows up in the debugger's Threads window
-        };
+        Task reportTask = Task.Run(() => PrintReportAsync("Sales", lines: 3));
+        Console.WriteLine("  [Main]   Report started on the ThreadPool. Main keeps running...");
 
-        worker.Start();
-        Console.WriteLine("  [Main] Worker started. Main keeps running at the same time...");
-
-        worker.Join();              // block here until the worker is finished
-        Console.WriteLine("  [Main] Worker finished.\n");
+        await reportTask; // non-blocking wait (replaces thread.Join())
+        Console.WriteLine($"  [Main]   Report finished (resumed on thread #{Environment.CurrentManagedThreadId}).\n");
     }
 
-    static void PrintReport(string reportName, int lines)
+    static async Task PrintReportAsync(string reportName, int lines)
     {
         for (int i = 1; i <= lines; i++)
         {
-            Console.WriteLine($"  [{Thread.CurrentThread.Name}] {reportName} report, line {i}");
-            Thread.Sleep(100);
+            Console.WriteLine($"  [Worker #{Environment.CurrentManagedThreadId}] {reportName} report, line {i}");
+            await Task.Delay(100); // non-blocking delay (replaces Thread.Sleep)
         }
     }
 
-    // 2. Every thread gets its own stack, so local variables are private to that thread.
-    static void DemoEachThreadHasItsOwnStack()
+    // 2. Concurrent calls each get their own local variables — local state is never shared.
+    static async Task DemoIsolatedLocalStateAsync()
     {
-        Console.WriteLine("--- 2. Each thread has its own stack ---");
+        Console.WriteLine("--- 2. Isolated local variables across concurrent tasks ---");
 
-        Thread a = new Thread(() => CountTo(3, "A"));
-        Thread b = new Thread(() => CountTo(3, "B"));
-        a.Start();
-        b.Start();
-        a.Join();
-        b.Join();
+        Task taskA = Task.Run(() => CountToAsync(3, "A"));
+        Task taskB = Task.Run(() => CountToAsync(3, "B"));
 
-        Console.WriteLine("  Both threads counted to 3 without interfering:");
-        Console.WriteLine("  each call to CountTo has its own 'count' variable on its own stack.\n");
+        await Task.WhenAll(taskA, taskB);
+
+        Console.WriteLine("  Both tasks counted to 3 without interfering:");
+        Console.WriteLine("  each call to CountToAsync has its own private 'count' local variable.\n");
     }
 
-    static void CountTo(int max, string label)
+    static async Task CountToAsync(int max, string label)
     {
-        int count = 0;              // a local variable lives on THIS thread's stack
+        int count = 0; // local to this invocation — never shared with other tasks
         while (count < max)
         {
             count++;
-            Console.WriteLine($"  Thread {label}: count = {count}");
-            Thread.Sleep(50);
+            Console.WriteLine($"  Task {label} (thread #{Environment.CurrentManagedThreadId}): count = {count}");
+            await Task.Delay(50);
         }
     }
 
-    // 3. A Thread can't return a value. A Task<T> can.
-    static void DemoGettingAResultBack()
+    // 3. Task<T> returns typed results directly — no shared variables and no blocking .Result.
+    static async Task DemoReturningResultsAsync()
     {
-        Console.WriteLine("--- 3. Getting a result back: Thread vs. Task<T> ---");
+        Console.WriteLine("--- 3. Returning results with Task<T> and Task.WhenAll ---");
 
-        // OLD: a thread method returns void, so the result has to go into a shared variable,
-        // and you must remember to Join before you read it.
-        int threadResult = 0;
-        Thread thread = new Thread(() => threadResult = SumOfSquares(1_000));
-        thread.Start();
-        thread.Join();
-        Console.WriteLine($"  Thread + shared variable: {threadResult:N0}");
+        // Single CPU-bound calculation offloaded to the ThreadPool
+        int singleResult = await Task.Run(() => SumOfSquares(1_000));
+        Console.WriteLine($"  SumOfSquares(1,000) = {singleResult:N0}");
 
-        // MODERN: Task<T> runs on the thread pool and hands the value back to you.
-        Task<int> task = Task.Run(() => SumOfSquares(1_000));
-        Console.WriteLine($"  Task<int>:                {task.Result:N0}");
-        Console.WriteLine("  (In real code you write 'await task' instead of '.Result' — see Module 11.)\n");
+        // Multiple CPU-bound calculations running concurrently across ThreadPool threads
+        Task<int> batchA = Task.Run(() => SumOfSquares(500));
+        Task<int> batchB = Task.Run(() => SumOfSquares(1_500));
+
+        int[] results = await Task.WhenAll(batchA, batchB);
+        Console.WriteLine($"  Parallel results    = {results[0]:N0} and {results[1]:N0}\n");
     }
 
     static int SumOfSquares(int n)
