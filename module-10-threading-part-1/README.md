@@ -2,6 +2,8 @@
 
 Instructor demonstration projects for **Module 10** of *Advanced .NET Framework Programming (.NET 10)*.
 
+> 📘 **Students:** see [module-10-modern-equivalents.md](module-10-modern-equivalents.md) for the modern .NET 10 equivalents of everything taught in this module.
+
 ---
 
 ## Section 10-1: Threading Architecture (Concept Overview)
@@ -27,10 +29,10 @@ Section 10-1 is conceptual (no standalone code demo). Key talking points before 
 
 | Section | Folder | Type | Key Topics Covered |
 | :--- | :--- | :--- | :--- |
-| **10-2** | [section-10-2-using-threads](section-10-2-using-threads/) | Console (`net10.0`) | `ThreadStart`, `ParameterizedThreadStart`, method-group & lambda shortcuts, per-thread stack isolation, returning data via `volatile` fields, callbacks, and events |
-| **10-3** | [section-10-3-managing-threads](section-10-3-managing-threads/) | Console (`net10.0`) | `Name`, `Priority`, `IsBackground`, `Sleep`/`Yield`, `Join` (with/without timeout), `Interrupt` (terminate vs. continue), `ThreadState` bitmasking, **`Thread.Abort` → `CancellationTokenSource`** |
-| **10-4** | [section-10-4-controls-from-other-threads](section-10-4-controls-from-other-threads/) | WinForms (`net10.0-windows`) | `InvokeRequired`, `Control.Invoke` (`MethodInvoker`, custom delegates, property wrappers), `BeginInvoke`, modern lambda `Invoke`, plus a safe demonstration of cross-thread `InvalidOperationException` |
-| **10-5** | [section-10-5-synchronization](section-10-5-synchronization/) | Console (`net10.0`) | Race conditions, `lock`, **`.NET 9+/10 System.Threading.Lock`**, `Monitor.Enter`/`TryEnter`/`Exit`, `Interlocked`, `[MethodImpl(Synchronized)]`, `Mutex` (`WaitOne`/`WaitAny`/`WaitAll`/named), `SemaphoreSlim`, `ReaderWriterLockSlim`, thread-safe `List<T>` snapshot, synchronized `StreamWriter` |
+| **10-2** | [section-10-2-using-threads](section-10-2-using-threads/) | Console (`net10.0`) | Starting a thread with a lambda (`Name`, `Start`, `Join`), each thread's own stack, getting a result back: `Thread` + shared variable vs. `Task<T>` |
+| **10-3** | [section-10-3-managing-threads](section-10-3-managing-threads/) | Console (`net10.0`) | `Join(timeout)`, background vs. foreground threads, **`Thread.Abort()` throws `PlatformNotSupportedException`**, cooperative cancellation with `CancellationTokenSource` |
+| **10-4** | [section-10-4-controls-from-other-threads](section-10-4-controls-from-other-threads/) | WinForms (`net10.0-windows`) | Three buttons: unsafe cross-thread update (`InvalidOperationException`), classic `Thread` + `InvokeRequired`/`Invoke`, and **modern `async`/`await` + `IProgress<T>`**, with cancellation |
+| **10-5** | [section-10-5-synchronization](section-10-5-synchronization/) | Console (`net10.0`) | Race condition vs. `lock` (**`System.Threading.Lock`**, .NET 9+), `Interlocked`, `Monitor.TryEnter` with timeout, sharing a `StreamWriter` with `lock`, `SemaphoreSlim`, named `Mutex` (single-instance app) |
 
 ---
 
@@ -40,7 +42,7 @@ Section 10-1 is conceptual (no standalone code demo). Key talking points before 
 > **`Thread.Abort()` is NOT supported in .NET Core / .NET 5–10 (`SYSLIB0006`)**
 > In .NET Framework 4.x (shown in the Student Guide §10-3), calling `t.Abort()` injected a `ThreadAbortException` into the target thread, which could leave shared state corrupted or locks orphaned. In **.NET 10**, `Thread.Abort()` always throws **`PlatformNotSupportedException`** at runtime.
 > - **Replacement**: Use **cooperative cancellation** with `CancellationTokenSource` and `CancellationToken`.
-> - Similarly, `Thread.Suspend()` and `Thread.Resume()` are unsupported (`SYSLIB0003`); use `ManualResetEventSlim`, `SemaphoreSlim`, or `Monitor`.
+> - Similarly, `Thread.Suspend()` and `Thread.Resume()` are obsolete and throw `PlatformNotSupportedException`; use `ManualResetEventSlim`, `SemaphoreSlim`, or `Monitor`.
 
 > [!TIP]
 > **`System.Threading.Lock` (.NET 9+ / .NET 10)**
@@ -52,8 +54,8 @@ Section 10-1 is conceptual (no standalone code demo). Key talking points before 
 
 | Module 10 Lab | Lab Task | Related Demo & How It Prepares Students |
 | :--- | :--- | :--- |
-| **Ex01 — `WordGenerator`** | WinForms app generating random words on a background thread and updating a `ProgressBar` safely | **§10-2** & **§10-4** use a **Sensor Telemetry / Download Monitor** (no word generation) to demonstrate `ParameterizedThreadStart`, `InvokeRequired`, `MethodInvoker`, and custom delegates |
-| **Ex02 — `SharedLocks`** | Multiple threads writing generated words to a shared `StreamWriter` synchronized with `Monitor`/`lock` | **§10-5** uses a **Bank Account Ledger & Audit Log** (no word generation) to demonstrate race conditions, `lock`, `Monitor.Enter`/`TryEnter`/`Exit`, and locking around a shared `StreamWriter` |
+| **Ex01 — `WordGenerator`** | WinForms app generating random words on a background thread and updating a `ProgressBar` safely | **§10-2** & **§10-4** use **report printing and a sensor monitor** (no word generation) to demonstrate starting threads, `InvokeRequired` + `Invoke`, and the modern `async`/`await` + `IProgress<T>` alternative |
+| **Ex02 — `SharedLocks`** | Multiple threads writing generated words to a shared `StreamWriter` synchronized with `Monitor`/`lock` | **§10-5** uses a **bank account and teller log** (no word generation) to demonstrate race conditions, `lock`, `Monitor.TryEnter`, and locking around a shared `StreamWriter` |
 
 ---
 

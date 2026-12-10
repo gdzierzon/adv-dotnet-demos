@@ -1,4 +1,3 @@
-namespace ParallelClassDemo
-{
-    record Invoice(string InvoiceNumber, decimal Subtotal, decimal TaxRate);
-}
+namespace ParallelClassDemo;
+
+record Invoice(string Number, decimal Subtotal, decimal TaxRate);

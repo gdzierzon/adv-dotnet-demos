@@ -22,19 +22,27 @@ namespace AsyncAwaitWinForms
             InitializeComponent();
         }
 
-        // Simulates a slow synchronous remote service call (1.5s latency).
+        // Simulates a slow remote service call (1.5 s latency) — SYNCHRONOUS version.
+        // Thread.Sleep blocks whichever thread calls it. Called from a click handler, that's the UI thread.
         private static string FetchRegionalFeedSync(string city, string indexName)
         {
             Thread.Sleep(1500);
-            int tempF = Random.Shared.Next(48, 86);
-            double changePct = Math.Round((Random.Shared.NextDouble() * 4.0) - 2.0, 2);
-            return $"{city}: {tempF}°F | {indexName} {changePct:+0.00;-0.00}% (Worker #{Environment.CurrentManagedThreadId})";
+            return FormatFeed(city, indexName);
         }
 
-        // Async wrapper returning Task<string> (Student Guide p. 11-35).
-        private static Task<string> FetchRegionalFeedAsync(string city, string indexName)
+        // The same call — ASYNC version. Task.Delay stands in for a real network call
+        // (e.g. HttpClient.GetStringAsync): no thread is blocked while we wait for the reply.
+        private static async Task<string> FetchRegionalFeedAsync(string city, string indexName)
         {
-            return Task.Run(() => FetchRegionalFeedSync(city, indexName));
+            await Task.Delay(1500);
+            return FormatFeed(city, indexName);
+        }
+
+        private static string FormatFeed(string city, string indexName)
+        {
+            int tempF = Random.Shared.Next(48, 86);
+            double changePct = Math.Round((Random.Shared.NextDouble() * 4.0) - 2.0, 2);
+            return $"{city}: {tempF}°F | {indexName} {changePct:+0.00;-0.00}%";
         }
 
         private void ClearFeeds(string modeLabel)

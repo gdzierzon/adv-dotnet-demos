@@ -2,6 +2,8 @@
 
 Instructor demonstration projects for **Module 12** of *Advanced .NET Framework Programming (.NET 10)*.
 
+> 📘 **Students:** see [module-12-modern-equivalents.md](module-12-modern-equivalents.md) for the modern .NET 10 equivalents of everything taught in this module.
+
 ---
 
 ## Section 12-1: Parallel Programming (Concept Overview)
@@ -26,9 +28,9 @@ Section 12-1 is conceptual (no standalone code demo). Key talking points before 
 
 | Section | Folder | Type | Key Topics Covered |
 | :--- | :--- | :--- | :--- |
-| **12-2** | [section-12-2-parallel-class](section-12-2-parallel-class/) | Console (`net10.0`) | `Parallel.For`, `Parallel.ForEach`, `Parallel.Invoke`, `ParallelLoopState.Break()` vs. `Stop()`, `ParallelOptions` (`MaxDegreeOfParallelism`, `CancellationToken`), thread-local state aggregation |
-| **12-3** | [section-12-3-using-plinq](section-12-3-using-plinq/) | Console (`net10.0`) | `.AsParallel()`, `.AsOrdered()`, `.WithDegreeOfParallelism()`, `.WithCancellation()`, `.ForAll()`, **side-by-side timing comparison (cheap query vs. CPU-heavy prime search)**, PLINQ limitations |
-| **12-4** | [section-12-4-concurrent-collections](section-12-4-concurrent-collections/) | Console (`net10.0`) | `ConcurrentStack<T>`, `ConcurrentQueue<T>`, `ConcurrentBag<T>`, `ConcurrentDictionary<TKey, TValue>` (`GetOrAdd`, `AddOrUpdate`), `BlockingCollection<T>` bounded producer-consumer pipeline |
+| **12-2** | [section-12-2-parallel-class](section-12-2-parallel-class/) | Console (`net10.0`) | `Parallel.For`, `Parallel.ForEach` + `ParallelOptions`, **safe aggregation (race vs. `Interlocked` vs. thread-local subtotals)**, `Break()`, `Parallel.Invoke`, **`Parallel.ForEachAsync` and the async-lambda trap** |
+| **12-3** | [section-12-3-using-plinq](section-12-3-using-plinq/) | Console (`net10.0`) | `.AsParallel()` vs. `.AsOrdered()`, **timing cheap vs. CPU-heavy queries**, `.WithCancellation()`, `.WithDegreeOfParallelism()` |
+| **12-4** | [section-12-4-concurrent-collections](section-12-4-concurrent-collections/) | Console (`net10.0`) | `ConcurrentDictionary` (**check-then-act race vs. `AddOrUpdate`**, `GetOrAdd` + `Lazy<T>` cache), `ConcurrentQueue` / `ConcurrentStack`, **`System.Threading.Channels`** producer/consumer pipeline |
 
 ---
 
@@ -49,8 +51,8 @@ Section 12-1 is conceptual (no standalone code demo). Key talking points before 
 
 | Module 12 Lab | Lab Task | Related Demo & How It Prepares Students |
 | :--- | :--- | :--- |
-| **Ex01 — `ParallelSearch`** | Scanning `5000Words.txt` to count words containing `'Z'` with `Parallel.For` / `Parallel.ForEach` | **§12-2** uses **numeric squares, invoice batches, and thread-local summation** (no word files or Z-counting) to model `Parallel.For`, `Parallel.ForEach`, `ParallelLoopState`, and safe aggregation |
-| **Ex02 — `PLINQPlay`** | Filtering lists of numbers/words with `.AsParallel()` and timing with `Stopwatch` | **§12-3** uses **product SKU filtering** and a **prime-counting vs. simple modulo benchmark** to teach `.AsParallel()`, `.AsOrdered()`, `.ForAll()`, and why cheap vs. heavy queries behave differently |
+| **Ex01 — `ParallelSearch`** | Scanning `5000Words.txt` to count words containing `'Z'` with `Parallel.For` / `Parallel.ForEach` | **§12-2** uses **squares, invoices and sales totals** (no word files or Z-counting) to model `Parallel.For`, `Parallel.ForEach`, `Break()`, and safe aggregation |
+| **Ex02 — `PLINQPlay`** | Filtering lists of numbers/words with `.AsParallel()` and timing with `Stopwatch` | **§12-3** uses **order-number filtering** and a **prime-counting vs. simple modulo benchmark** to teach `.AsParallel()`, `.AsOrdered()`, and why cheap vs. heavy queries behave differently |
 
 ---
 

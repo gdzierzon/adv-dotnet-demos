@@ -1,212 +1,167 @@
-using System;
-using System.Collections.Concurrent;
-using System.Diagnostics;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
+namespace ParallelClassDemo;
 
-namespace ParallelClassDemo
+/// <summary>
+/// Section 12-2: Working with the Parallel Class
+///   1. Parallel.For — iterations run at the same time, in no particular order
+///   2. Parallel.ForEach + ParallelOptions (limit the number of workers)
+///   3. Combining results safely: race vs. Interlocked vs. thread-local subtotals
+///   4. Stopping early with ParallelLoopState.Break()
+///   5. Parallel.Invoke — run a few different methods at the same time
+///   6. Parallel.ForEachAsync — for async (I/O) work, and the async-lambda trap
+/// </summary>
+class Program
 {
-    class Program
+    static async Task Main()
     {
-        static void Main(string[] args)
+        Console.WriteLine("=== Module 12, Section 12-2: Working with the Parallel Class ===\n");
+        Console.WriteLine($"CPU cores on this machine: {Environment.ProcessorCount}\n");
+
+        DemoParallelFor();
+        DemoParallelForEachWithOptions();
+        DemoCombiningResults();
+        DemoBreak();
+        DemoParallelInvoke();
+        await DemoParallelForEachAsync();
+
+        Console.WriteLine("Section 12-2 demo complete.");
+    }
+
+    // 1. Same as a for loop (the upper bound is EXCLUSIVE), but iterations run on several threads at once.
+    static void DemoParallelFor()
+    {
+        Console.WriteLine("--- 1. Parallel.For ---");
+
+        Parallel.For(1, 9, i =>
         {
-            Console.WriteLine("=== Module 12, Section 12-2: Working with the Parallel Class ===\n");
-            Console.WriteLine($"Logical CPU cores available: {Environment.ProcessorCount}\n");
+            Console.WriteLine($"  {i} squared = {i * i,2}   (thread #{Environment.CurrentManagedThreadId})");
+        });
 
-            DemoParallelFor();
-            DemoParallelForEach();
-            DemoBreakVsStop();
-            DemoParallelInvoke();
-            DemoParallelOptionsAndCancellation();
-            DemoThreadLocalAggregation();
+        Console.WriteLine("  Notice the order: iterations run at the same time, so they finish in any order.\n");
+    }
 
-            Console.WriteLine("\nSection 12-2 demo complete.");
-        }
+    // 2. ParallelOptions lets you cap how many workers run at once (and pass a CancellationToken).
+    static void DemoParallelForEachWithOptions()
+    {
+        Console.WriteLine("--- 2. Parallel.ForEach + ParallelOptions ---");
 
-        // 1. Parallel.For (Student Guide pp. 12-9 to 12-10)
-        //    Note: upper bound is EXCLUSIVE (1..13 executes for 1..12) and execution order is nondeterministic!
-        static void DemoParallelFor()
+        Invoice[] invoices =
         {
-            Console.WriteLine("--- 1. Parallel.For (Unordered Execution, Exclusive Upper Bound) ---");
-            ConcurrentQueue<string> outputs = new ConcurrentQueue<string>();
+            new("INV-1001", 120.00m, 0.0825m),
+            new("INV-1002", 450.50m, 0.0700m),
+            new("INV-1003", 89.99m, 0.0650m),
+            new("INV-1004", 1250.00m, 0.0825m),
+            new("INV-1005", 310.25m, 0.0500m),
+            new("INV-1006", 75.00m, 0.0825m)
+        };
 
-            Parallel.For(1, 13, i =>
-            {
-                outputs.Enqueue($"{i}^2={i * i}(T{Environment.CurrentManagedThreadId})");
-            });
+        ParallelOptions options = new ParallelOptions { MaxDegreeOfParallelism = 2 };   // at most 2 at a time
 
-            Console.WriteLine($"  Output order: {string.Join(", ", outputs)}\n");
-        }
-
-        // 2. Parallel.ForEach on an invoice batch (Student Guide pp. 12-11 to 12-12)
-        static void DemoParallelForEach()
+        Parallel.ForEach(invoices, options, invoice =>
         {
-            Console.WriteLine("--- 2. Parallel.ForEach (Processing Invoices in Parallel) ---");
-            Invoice[] invoices =
-            {
-                new("INV-1001", 120.00m, 0.0825m),
-                new("INV-1002", 450.50m, 0.0700m),
-                new("INV-1003", 89.99m,  0.0650m),
-                new("INV-1004", 1250.00m, 0.0825m),
-                new("INV-1005", 310.25m, 0.0500m),
-                new("INV-1006", 75.00m,  0.0825m)
-            };
+            decimal total = Math.Round(invoice.Subtotal * (1 + invoice.TaxRate), 2);
+            Console.WriteLine($"  {invoice.Number}: {invoice.Subtotal,9:C} -> {total,9:C}   (thread #{Environment.CurrentManagedThreadId})");
+            Thread.Sleep(100);   // pretend each invoice takes a while
+        });
 
-            Parallel.ForEach(invoices, inv =>
-            {
-                decimal total = Math.Round(inv.Subtotal * (1m + inv.TaxRate), 2);
-                Console.WriteLine($"  [Thread {Environment.CurrentManagedThreadId,2}] {inv.InvoiceNumber}: Subtotal=${inv.Subtotal:F2} -> Total=${total:F2}");
-            });
-            Console.WriteLine();
-        }
+        Console.WriteLine("  Only 2 threads were used, because MaxDegreeOfParallelism = 2.\n");
+    }
 
-        // 3. Exiting parallel loops early: ParallelLoopState.Break() vs. Stop() (Student Guide pp. 12-13 to 12-15)
-        static void DemoBreakVsStop()
+    // 3. The most common parallel bug: updating a shared variable from the loop body.
+    static void DemoCombiningResults()
+    {
+        Console.WriteLine("--- 3. Combining results safely ---");
+
+        long[] sales = Enumerable.Range(1, 1_000_000).Select(i => (long)i).ToArray();
+        long expected = sales.Sum();
+
+        // ❌ Race: many threads do "total = total + x" at the same time, and updates get lost.
+        long raceTotal = 0;
+        Parallel.For(0, sales.Length, i => raceTotal += sales[i]);
+
+        // ✅ Interlocked.Add: correct, simple. Fine when there's little else in the loop body.
+        long interlockedTotal = 0;
+        Parallel.For(0, sales.Length, i => Interlocked.Add(ref interlockedTotal, sales[i]));
+
+        // ✅ Thread-local subtotals: each worker keeps its OWN subtotal (no sharing at all),
+        //    and the subtotals are combined once per worker at the end. Fastest option.
+        long localTotal = 0;
+        Parallel.For(0, sales.Length,
+            () => 0L,                                                 // each worker's subtotal starts at 0
+            (i, loopState, subtotal) => subtotal + sales[i],          // add to THIS worker's subtotal
+            subtotal => Interlocked.Add(ref localTotal, subtotal));   // combine subtotals at the end
+
+        Console.WriteLine($"  Expected:               {expected:N0}");
+        Console.WriteLine($"  total += x (race):      {raceTotal:N0}");
+        Console.WriteLine($"  Interlocked.Add:        {interlockedTotal:N0}");
+        Console.WriteLine($"  Thread-local subtotals: {localTotal:N0}");
+        Console.WriteLine("  (PLINQ can also do it in one line: sales.AsParallel().Sum() — see section 12-3.)\n");
+    }
+
+    // 4. Break() stops the loop, but still finishes every iteration BEFORE the one that called it.
+    static void DemoBreak()
+    {
+        Console.WriteLine("--- 4. Stopping early with Break() ---");
+
+        double[] readings = Enumerable.Range(0, 1_000).Select(i => i == 600 ? -1.0 : 20.0).ToArray();   // one bad reading at index 600
+
+        ParallelLoopResult result = Parallel.For(0, readings.Length, (i, loopState) =>
         {
-            Console.WriteLine("--- 3. ParallelLoopState.Break() vs. Stop() ---");
-
-            // Break(): guarantees all iterations with index < LowestBreakIteration will still run.
-            ConcurrentBag<int> processedBreak = new ConcurrentBag<int>();
-            ParallelLoopResult breakResult = Parallel.For(0, 50, (i, state) =>
+            if (readings[i] < 0)
             {
-                if (i == 10)
-                {
-                    state.Break();
-                    return;
-                }
-                Thread.SpinWait(500);
-                processedBreak.Add(i);
-            });
-
-            bool allBefore10Ran = Enumerable.Range(0, 10).All(n => processedBreak.Contains(n));
-            Console.WriteLine($"  Break() at i=10 -> IsCompleted={breakResult.IsCompleted}, " +
-                              $"LowestBreakIteration={breakResult.LowestBreakIteration}, " +
-                              $"All 0..9 completed={allBefore10Ran}, Total processed={processedBreak.Count}");
-
-            // Stop(): asks all workers to halt as soon as convenient; NO guarantee that lower indices run.
-            ConcurrentBag<int> processedStop = new ConcurrentBag<int>();
-            ParallelLoopResult stopResult = Parallel.For(0, 50, (i, state) =>
-            {
-                if (state.IsStopped) return;
-                if (i == 10)
-                {
-                    state.Stop();
-                    return;
-                }
-                Thread.SpinWait(500);
-                processedStop.Add(i);
-            });
-
-            Console.WriteLine($"  Stop()  at i=10 -> IsCompleted={stopResult.IsCompleted}, " +
-                              $"LowestBreakIteration={stopResult.LowestBreakIteration?.ToString() ?? "null"}, " +
-                              $"Total processed={processedStop.Count}\n");
-        }
-
-        // 4. Parallel.Invoke: executing independent Action delegates concurrently (Student Guide pp. 12-16 to 12-18)
-        static void DemoParallelInvoke()
-        {
-            Console.WriteLine("--- 4. Parallel.Invoke (Independent Actions Running Concurrently) ---");
-
-            static void ComputeStats()
-            {
-                Thread.Sleep(90);
-                Console.WriteLine($"  [ComputeStats]   Done on Thread #{Environment.CurrentManagedThreadId}");
+                loopState.Break();   // "stop here — but finish everything before me"
             }
+        });
 
-            static void CompressMetrics()
-            {
-                Thread.Sleep(110);
-                Console.WriteLine($"  [CompressMetrics] Done on Thread #{Environment.CurrentManagedThreadId}");
-            }
+        Console.WriteLine($"  Loop completed normally? {result.IsCompleted}");
+        Console.WriteLine($"  First bad reading at index: {result.LowestBreakIteration}");
+        Console.WriteLine("  (Stop() quits as soon as possible without that guarantee. For a user's Cancel button,");
+        Console.WriteLine("   pass a CancellationToken in ParallelOptions instead.)\n");
+    }
 
-            static void EmitHeartbeat()
-            {
-                Thread.Sleep(70);
-                Console.WriteLine($"  [EmitHeartbeat]  Done on Thread #{Environment.CurrentManagedThreadId}");
-            }
+    // 5. Parallel.Invoke runs a few DIFFERENT methods at the same time and waits for all of them.
+    static void DemoParallelInvoke()
+    {
+        Console.WriteLine("--- 5. Parallel.Invoke ---");
 
-            Stopwatch sw = Stopwatch.StartNew();
-            Action[] actions =
-            {
-                new Action(ComputeStats),
-                new Action(CompressMetrics),
-                new Action(EmitHeartbeat)
-            };
-            Parallel.Invoke(actions);
-            sw.Stop();
-            Console.WriteLine($"  Parallel.Invoke finished all 3 actions in {sw.ElapsedMilliseconds} ms (vs ~270 ms sequential).\n");
-        }
+        Parallel.Invoke(
+            () => BuildReport("Sales"),
+            () => BuildReport("Inventory"),
+            () => BuildReport("Payroll"));
 
-        // 5. ParallelOptions: MaxDegreeOfParallelism & CancellationToken
-        static void DemoParallelOptionsAndCancellation()
+        Console.WriteLine("  All three reports built at the same time; Invoke returned when all were done.\n");
+    }
+
+    static void BuildReport(string name)
+    {
+        Thread.Sleep(200);
+        Console.WriteLine($"  {name} report built on thread #{Environment.CurrentManagedThreadId}");
+    }
+
+    // 6. The Parallel loops above are for CPU work. For async I/O work (downloads, web calls),
+    //    use Parallel.ForEachAsync — and never pass an async lambda to Parallel.ForEach.
+    static async Task DemoParallelForEachAsync()
+    {
+        Console.WriteLine("--- 6. Parallel.ForEachAsync (async work) ---");
+        string[] files = { "jan.csv", "feb.csv", "mar.csv", "apr.csv", "may.csv", "jun.csv" };
+
+        // ❌ THE TRAP: the async lambda becomes 'async void'. Parallel.ForEach can't wait for it,
+        //    so it returns immediately — before any download has finished.
+        int finished = 0;
+        Parallel.ForEach(files, async file =>
         {
-            Console.WriteLine("--- 5. ParallelOptions (MaxDegreeOfParallelism & CancellationToken) ---");
+            await Task.Delay(300);                          // pretend to download
+            Interlocked.Increment(ref finished);
+        });
+        Console.WriteLine($"  Parallel.ForEach + async lambda returned with {finished} of {files.Length} downloads finished!");
+        await Task.Delay(500);                              // (let those stray downloads finish before moving on)
 
-            // A) Capping concurrency to at most 2 concurrent threads
-            ConcurrentDictionary<int, int> threadUsage = new ConcurrentDictionary<int, int>();
-            ParallelOptions throttled = new ParallelOptions { MaxDegreeOfParallelism = 2 };
-            Parallel.For(0, 20, throttled, i =>
-            {
-                threadUsage.AddOrUpdate(Environment.CurrentManagedThreadId, 1, (_, count) => count + 1);
-                Thread.Sleep(15);
-            });
-            Console.WriteLine($"  MaxDegreeOfParallelism=2 used {threadUsage.Count} distinct thread(s).");
-
-            // B) Canceling a Parallel.For loop via CancellationToken
-            using CancellationTokenSource cts = new CancellationTokenSource();
-            ParallelOptions cancellable = new ParallelOptions { CancellationToken = cts.Token };
-
-            try
-            {
-                Parallel.For(0, 100, cancellable, i =>
-                {
-                    if (i == 5)
-                    {
-                        cts.Cancel();
-                    }
-                    cancellable.CancellationToken.ThrowIfCancellationRequested();
-                    Thread.Sleep(10);
-                });
-            }
-            catch (OperationCanceledException)
-            {
-                Console.WriteLine("  Parallel.For caught OperationCanceledException and stopped cleanly.\n");
-            }
-        }
-
-        // 6. High-performance aggregation using Parallel.For<TLocal> thread-local state
-        static void DemoThreadLocalAggregation()
+        // ✅ Parallel.ForEachAsync awaits every item, and limits how many run at once.
+        await Parallel.ForEachAsync(files, new ParallelOptions { MaxDegreeOfParallelism = 3 }, async (file, token) =>
         {
-            Console.WriteLine("--- 6. Thread-Local State Aggregation (Avoiding Lock Contention) ---");
-            const int upperBound = 2_000_000;
-
-            // Naive shared Interlocked on every single iteration causes cache-line bouncing across cores.
-            long totalNaive = 0;
-            Stopwatch sw = Stopwatch.StartNew();
-            Parallel.For(1, upperBound + 1, i =>
-            {
-                Interlocked.Add(ref totalNaive, i);
-            });
-            sw.Stop();
-            long naiveMs = sw.ElapsedMilliseconds;
-
-            // Thread-local overload accumulates privately per partition and merges ONCE per thread!
-            long totalLocal = 0;
-            sw.Restart();
-            Parallel.For<long>(
-                fromInclusive: 1,
-                toExclusive: upperBound + 1,
-                localInit: () => 0L,
-                body: (i, state, localSum) => localSum + i,
-                localFinally: localSum => Interlocked.Add(ref totalLocal, localSum));
-            sw.Stop();
-            long localMs = sw.ElapsedMilliseconds;
-
-            long expected = (long)upperBound * (upperBound + 1) / 2;
-            Console.WriteLine($"  Expected sum (1..{upperBound:N0}): {expected:N0}");
-            Console.WriteLine($"  Per-iteration Interlocked.Add: {totalNaive:N0} in {naiveMs,3} ms");
-            Console.WriteLine($"  Thread-local Parallel.For<long>: {totalLocal:N0} in {localMs,3} ms");
-        }
+            Console.WriteLine($"  Downloading {file}...");
+            await Task.Delay(300, token);                   // stands in for: await httpClient.GetStringAsync(url, token)
+            Console.WriteLine($"  Downloaded  {file}");
+        });
+        Console.WriteLine($"  Parallel.ForEachAsync returned after ALL {files.Length} downloads, 3 at a time.\n");
     }
 }

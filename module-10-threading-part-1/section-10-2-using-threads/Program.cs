@@ -1,147 +1,105 @@
-using System;
-using System.Threading;
+namespace UsingThreadsDemo;
 
-namespace UsingThreadsDemo
+/// <summary>
+/// Section 10-2: Using Threads
+///   1. Start a thread (with a lambda) and wait for it with Join
+///   2. Each thread has its own stack: local variables are never shared
+///   3. Getting a result back: Thread (shared variable) vs. Task&lt;T&gt;
+/// </summary>
+class Program
 {
-    class Program
+    static void Main()
     {
-        static void Main(string[] args)
+        Console.WriteLine("=== Module 10, Section 10-2: Using Threads ===\n");
+
+        DemoStartAThread();
+        DemoEachThreadHasItsOwnStack();
+        DemoGettingAResultBack();
+
+        Console.WriteLine("Section 10-2 demo complete.");
+    }
+
+    // 1. Create a thread, start it, and wait for it to finish.
+    static void DemoStartAThread()
+    {
+        Console.WriteLine("--- 1. Start a thread and wait for it (Join) ---");
+
+        // A lambda lets you pass typed arguments directly.
+        // No ThreadStart / ParameterizedThreadStart delegates and no 'object' casts needed.
+        Thread worker = new Thread(() => PrintReport("Sales", lines: 3))
         {
-            Console.WriteLine("=== Module 10, Section 10-2: Using Threads in .NET ===\n");
-            Console.WriteLine($"Main thread ID: {Environment.CurrentManagedThreadId}\n");
+            Name = "ReportWorker"   // shows up in the debugger's Threads window
+        };
 
-            DemoExplicitDelegates();
-            DemoCSharpThreadShortcuts();
-            DemoPerThreadStackIsolation();
-            DemoReturnDataViaVolatilePolling();
-            DemoReturnDataViaCallback();
-            DemoReturnDataViaEvent();
+        worker.Start();
+        Console.WriteLine("  [Main] Worker started. Main keeps running at the same time...");
 
-            Console.WriteLine("\nSection 10-2 demo complete.");
-        }
+        worker.Join();              // block here until the worker is finished
+        Console.WriteLine("  [Main] Worker finished.\n");
+    }
 
-        // 1. Explicit ThreadStart & ParameterizedThreadStart (Student Guide p. 10-10)
-        static void DemoExplicitDelegates()
+    static void PrintReport(string reportName, int lines)
+    {
+        for (int i = 1; i <= lines; i++)
         {
-            Console.WriteLine("--- 1. Explicit ThreadStart & ParameterizedThreadStart ---");
-            LogWorker worker = new LogWorker();
-
-            ThreadStart ts = new ThreadStart(worker.CountMultiplesOfThree);
-            Thread workThread = new Thread(ts);
-            Console.WriteLine($"  Before Start(): ThreadState = {workThread.ThreadState}");
-            workThread.Start();
-            workThread.Join();
-            Console.WriteLine($"  After Join():   ThreadState = {workThread.ThreadState}");
-            Console.WriteLine();
+            Console.WriteLine($"  [{Thread.CurrentThread.Name}] {reportName} report, line {i}");
+            Thread.Sleep(100);
         }
+    }
 
-        // 2. C# Thread Shortcuts: method group & lambda (Student Guide pp. 10-16 to 10-17)
-        static void DemoCSharpThreadShortcuts()
+    // 2. Every thread gets its own stack, so local variables are private to that thread.
+    static void DemoEachThreadHasItsOwnStack()
+    {
+        Console.WriteLine("--- 2. Each thread has its own stack ---");
+
+        Thread a = new Thread(() => CountTo(3, "A"));
+        Thread b = new Thread(() => CountTo(3, "B"));
+        a.Start();
+        b.Start();
+        a.Join();
+        b.Join();
+
+        Console.WriteLine("  Both threads counted to 3 without interfering:");
+        Console.WriteLine("  each call to CountTo has its own 'count' variable on its own stack.\n");
+    }
+
+    static void CountTo(int max, string label)
+    {
+        int count = 0;              // a local variable lives on THIS thread's stack
+        while (count < max)
         {
-            Console.WriteLine("--- 2. C# Thread Shortcuts (Method Group & Lambda) ---");
-            LogWorker worker = new LogWorker();
-
-            // Implicit conversion to ThreadStart using method name
-            Thread t1 = new Thread(worker.CountMultiplesOfThree);
-
-            // Lambda expression captures parameters cleanly without casting from object
-            int batchId = 42;
-            Thread t2 = new Thread(() =>
-            {
-                Console.WriteLine(
-                    $"  [Thread {Environment.CurrentManagedThreadId}] Lambda worker processing batch #{batchId}.");
-            });
-
-            t1.Start();
-            t2.Start();
-            t1.Join();
-            t2.Join();
-            Console.WriteLine();
+            count++;
+            Console.WriteLine($"  Thread {label}: count = {count}");
+            Thread.Sleep(50);
         }
+    }
 
-        // 3. Separate stack per thread (Student Guide p. 10-8)
-        static void DemoPerThreadStackIsolation()
+    // 3. A Thread can't return a value. A Task<T> can.
+    static void DemoGettingAResultBack()
+    {
+        Console.WriteLine("--- 3. Getting a result back: Thread vs. Task<T> ---");
+
+        // OLD: a thread method returns void, so the result has to go into a shared variable,
+        // and you must remember to Join before you read it.
+        int threadResult = 0;
+        Thread thread = new Thread(() => threadResult = SumOfSquares(1_000));
+        thread.Start();
+        thread.Join();
+        Console.WriteLine($"  Thread + shared variable: {threadResult:N0}");
+
+        // MODERN: Task<T> runs on the thread pool and hands the value back to you.
+        Task<int> task = Task.Run(() => SumOfSquares(1_000));
+        Console.WriteLine($"  Task<int>:                {task.Result:N0}");
+        Console.WriteLine("  (In real code you write 'await task' instead of '.Result' — see Module 11.)\n");
+    }
+
+    static int SumOfSquares(int n)
+    {
+        int sum = 0;
+        for (int i = 1; i <= n; i++)
         {
-            Console.WriteLine("--- 3. Independent Call Stack per Thread ---");
-            void PrintSquares(object? label)
-            {
-                // 'total' is a local variable on each thread's own stack — never shared.
-                int total = 0;
-                for (int i = 1; i <= 5; i++)
-                {
-                    total += i * i;
-                    Thread.Sleep(10);
-                }
-
-                Console.WriteLine(
-                    $"  [{label}, Thread {Environment.CurrentManagedThreadId}] Private stack sum of squares = {total}");
-            }
-
-            Thread a = new Thread(PrintSquares);
-            Thread b = new Thread(PrintSquares);
-            a.Start("Worker-A");
-            b.Start("Worker-B");
-            a.Join();
-            b.Join();
-            Console.WriteLine();
+            sum += i * i;
         }
-
-        // 4. Returning data via class-level volatile fields + polling (Student Guide p. 10-13)
-        static void DemoReturnDataViaVolatilePolling()
-        {
-            Console.WriteLine("--- 4. Returning Data: Class-Level volatile Fields (Least Preferred) ---");
-            LogWorker worker = new LogWorker();
-
-            ParameterizedThreadStart pts = new ParameterizedThreadStart(worker.SearchLogPolling);
-            Thread searchThread = new Thread(pts);
-            searchThread.Start("ERROR");
-
-            Console.Write("  Main polling worker");
-            while (!worker.HasCompleted)
-            {
-                Console.Write(".");
-                Thread.Sleep(30);
-            }
-
-            Console.WriteLine();
-            Console.WriteLine($"  Result: {worker.FoundLine}");
-            searchThread.Join();
-            Console.WriteLine();
-        }
-
-        // 5. Returning data via callback delegate (Student Guide p. 10-15)
-        static void DemoReturnDataViaCallback()
-        {
-            Console.WriteLine("--- 5. Returning Data: Callback Delegate ---");
-            LogWorker worker = new LogWorker();
-
-            LogSearchRequest request = new LogSearchRequest
-            {
-                Keyword = "WARN",
-                CallWhenDone = new SearchCompletedCallback(DisplayCallbackResult)
-            };
-
-            Thread searchThread = new Thread(new ParameterizedThreadStart(worker.SearchLogWithCallback));
-            searchThread.Start(request);
-            searchThread.Join();
-            Console.WriteLine();
-        }
-
-        static void DisplayCallbackResult(string summary)
-        {
-            Console.WriteLine($"  [Callback on Thread {Environment.CurrentManagedThreadId}] {summary}");
-        }
-
-        // 6. Returning data via event (Student Guide p. 10-11)
-        static void DemoReturnDataViaEvent()
-        {
-            Console.WriteLine("--- 6. Returning Data: Worker Event ---");
-            LogWorker worker = new LogWorker();
-            worker.SearchFinished += message => Console.WriteLine($"  {message}");
-
-            Thread searchThread = new Thread(worker.SearchLogWithEvent);
-            searchThread.Start("INFO");
-            searchThread.Join();
-        }
+        return sum;
     }
 }

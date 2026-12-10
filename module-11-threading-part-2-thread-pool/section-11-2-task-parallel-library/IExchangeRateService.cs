@@ -1,10 +1,7 @@
-using System.Threading.Tasks;
+namespace TaskParallelLibraryDemo;
 
-namespace TaskParallelLibraryDemo
+// An async service interface. The real version would call a web API.
+interface IExchangeRateService
 {
-    // Interface & Mock for Task.FromResult demo (Student Guide pp. 11-29 to 11-30)
-    interface IExchangeRateService
-    {
-        Task<decimal> GetRateAsync(string currencyPair);
-    }
+    Task<decimal> GetRateAsync(string currencyPair);
 }

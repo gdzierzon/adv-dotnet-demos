@@ -1,100 +1,66 @@
-using System;
-using System.Threading;
+namespace ThreadPoolDemo;
 
-namespace ThreadPoolDemo
+/// <summary>
+/// Section 11-1: Using the .NET Thread Pool
+///   1. ThreadPool.QueueUserWorkItem — the raw API (no result, no easy way to wait)
+///   2. Task.Run — the modern way to use the same pool
+/// </summary>
+class Program
 {
-    class Program
+    static async Task Main()
     {
-        static void Main(string[] args)
+        Console.WriteLine("=== Module 11, Section 11-1: Using the .NET Thread Pool ===\n");
+
+        DemoQueueUserWorkItem();
+        await DemoTaskRun();
+
+        Console.WriteLine("Section 11-1 demo complete.");
+    }
+
+    // 1. The raw thread-pool API. It works, but notice how much is missing.
+    static void DemoQueueUserWorkItem()
+    {
+        Console.WriteLine("--- 1. ThreadPool.QueueUserWorkItem (the raw API) ---");
+
+        // QueueUserWorkItem gives us nothing to wait on, so we need our own "all done" signal.
+        using CountdownEvent allDone = new CountdownEvent(3);
+
+        for (int i = 1; i <= 3; i++)
         {
-            Console.WriteLine("=== Module 11, Section 11-1: Using the .NET Thread Pool ===\n");
-
-            PrintPoolSnapshot("Initial pool state");
-            DemoWaitCallbackAndCountdownEvent();
-            DemoGenericQueueUserWorkItemAndManualResetEvent();
-            PrintPoolSnapshot("After queued work items completed");
-
-            Console.WriteLine("\nSection 11-1 demo complete.");
-        }
-
-        // 1. Classic ThreadPool.QueueUserWorkItem with WaitCallback (Student Guide pp. 11-7 to 11-8)
-        static void DemoWaitCallbackAndCountdownEvent()
-        {
-            Console.WriteLine("--- 1. ThreadPool.QueueUserWorkItem(WaitCallback, state) + CountdownEvent ---");
-            Console.WriteLine($"  Main thread #{Environment.CurrentManagedThreadId}: " +
-                              $"IsThreadPoolThread={Thread.CurrentThread.IsThreadPoolThread}, " +
-                              $"IsBackground={Thread.CurrentThread.IsBackground}");
-
-            const int totalJobs = 5;
-            // All ThreadPool threads are BACKGROUND threads (SG p. 11-7):
-            // If Main exited immediately, queued work would be abandoned.
-            // CountdownEvent lets Main wait cleanly for all 5 pooled items to finish.
-            using CountdownEvent allDone = new CountdownEvent(totalJobs);
-            WaitCallback callback = new WaitCallback(ProcessJob);
-
-            for (int i = 1; i <= totalJobs; i++)
+            int orderId = i;
+            ThreadPool.QueueUserWorkItem(_ =>
             {
-                JobRequest job = new JobRequest(i, $"Resize thumbnail #{i}", allDone);
-                ThreadPool.QueueUserWorkItem(callback, job);
-            }
-
-            allDone.Wait();
-            Console.WriteLine("  All 5 WaitCallback jobs completed.\n");
+                ProcessOrder(orderId);      // the return value is thrown away — no way to get it back
+                allDone.Signal();
+            });
         }
 
-        static void ProcessJob(object? state)
-        {
-            JobRequest job = (JobRequest)state!;
-            try
-            {
-                Thread current = Thread.CurrentThread;
-                Console.WriteLine(
-                    $"  [Job #{job.JobId}] '{job.Description}' running on Thread #{current.ManagedThreadId} " +
-                    $"(IsThreadPoolThread={current.IsThreadPoolThread}, IsBackground={current.IsBackground})");
-                Thread.Sleep(60);
-            }
-            finally
-            {
-                job.DoneSignal.Signal();
-            }
-        }
+        allDone.Wait();
+        Console.WriteLine("  Needed a CountdownEvent just to know when the work finished,");
+        Console.WriteLine("  and there was no way to get the results back.\n");
+    }
 
-        // 2. Modern strongly-typed QueueUserWorkItem<TState> + ManualResetEventSlim
-        static void DemoGenericQueueUserWorkItemAndManualResetEvent()
-        {
-            Console.WriteLine("--- 2. Generic QueueUserWorkItem<TState> + ManualResetEventSlim ---");
-            using ManualResetEventSlim reportReady = new ManualResetEventSlim(false);
-            string generatedSummary = string.Empty;
+    // 2. Task.Run uses the same thread pool, and gives you a Task to await and a result.
+    static async Task DemoTaskRun()
+    {
+        Console.WriteLine("--- 2. Task.Run (the modern way to use the pool) ---");
 
-            // Generic overload (introduced in .NET Core / available in .NET 10) avoids boxing value types
-            // and casting from object.
-            ThreadPool.QueueUserWorkItem(
-                callBack: item =>
-                {
-                    Thread.Sleep(80);
-                    generatedSummary = $"Summary for '{item.Region}' generated on Pool Thread #{Environment.CurrentManagedThreadId}.";
-                    item.Signal.Set();
-                },
-                state: (Region: "North-America", Signal: reportReady),
-                preferLocal: true);
+        Task<string> order1 = Task.Run(() => ProcessOrder(1));
+        Task<string> order2 = Task.Run(() => ProcessOrder(2));
+        Task<string> order3 = Task.Run(() => ProcessOrder(3));
 
-            Console.WriteLine("  Main thread waiting on ManualResetEventSlim...");
-            reportReady.Wait();
-            Console.WriteLine($"  Result: {generatedSummary}\n");
-        }
+        string[] results = await Task.WhenAll(order1, order2, order3);
 
-        static void PrintPoolSnapshot(string heading)
-        {
-            ThreadPool.GetMinThreads(out int minWorker, out int minIo);
-            ThreadPool.GetMaxThreads(out int maxWorker, out int maxIo);
-            ThreadPool.GetAvailableThreads(out int availWorker, out int availIo);
+        Console.WriteLine($"  Results: {string.Join(", ", results)}");
+        Console.WriteLine("  Same pool threads — but now we can await the work and get results back.\n");
+    }
 
-            Console.WriteLine($"[{heading}]");
-            Console.WriteLine($"  ProcessorCount:        {Environment.ProcessorCount}");
-            Console.WriteLine($"  MinThreads (W / IO):   {minWorker} / {minIo}");
-            Console.WriteLine($"  MaxThreads (W / IO):   {maxWorker} / {maxIo}");
-            Console.WriteLine($"  Available  (W / IO):   {availWorker} / {availIo}");
-            Console.WriteLine($"  Active Pool Threads:   {ThreadPool.ThreadCount}, Completed Work Items: {ThreadPool.CompletedWorkItemCount}\n");
-        }
+    static string ProcessOrder(int orderId)
+    {
+        Thread current = Thread.CurrentThread;
+        Console.WriteLine($"  Order {orderId} on thread #{current.ManagedThreadId,-3} " +
+                          $"pool thread: {current.IsThreadPoolThread}   background: {current.IsBackground}");
+        Thread.Sleep(100);
+        return $"Order {orderId} shipped";
     }
 }

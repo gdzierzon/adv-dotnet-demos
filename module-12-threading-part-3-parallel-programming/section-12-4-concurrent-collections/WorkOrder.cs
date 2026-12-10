@@ -1,4 +1,3 @@
-namespace ConcurrentCollectionsDemo
-{
-    record WorkOrder(int OrderId, string Region, decimal Amount);
-}
+namespace ConcurrentCollectionsDemo;
+
+record WorkOrder(int OrderId, string Region, decimal Amount);

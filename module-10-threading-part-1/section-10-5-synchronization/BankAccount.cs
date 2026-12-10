@@ -1,63 +1,34 @@
-using System.Runtime.CompilerServices;
-using System.Threading;
+namespace SynchronizationDemo;
 
-namespace SynchronizationDemo
+/// <summary>
+/// A bank account with two ways to deposit: one with a race condition, and one protected by a lock.
+/// </summary>
+class BankAccount
 {
-    /// <summary>
-    /// Demonstrates classic lock (object), .NET 9+/10 System.Threading.Lock,
-    /// and [MethodImpl(MethodImplOptions.Synchronized)] on a BankAccount domain.
-    /// </summary>
-    class BankAccount
+    // The lock object: private (no outside code can lock it) and readonly (it can never be swapped).
+    // System.Threading.Lock is new in .NET 9. On older versions use:  private readonly object _balanceLock = new();
+    // Never lock (this) or lock on a string — other code could take the same lock.
+    private readonly Lock _balanceLock = new();
+
+    public decimal Balance { get; private set; }
+
+    // ❌ RACE CONDITION: "read, add, write back" is three steps.
+    //    Two threads can both read the same old balance, and one deposit gets lost.
+    public void DepositUnsafe(decimal amount)
     {
-        // Classic private lock object (preferred over locking on 'this' or string literals).
-        private readonly object _classicLock = new object();
+        decimal current = Balance;      // 1. read
+        Thread.SpinWait(20);            //    (tiny pause so the race shows up reliably in class)
+        Balance = current + amount;     // 2. add + 3. write back
+    }
 
-        // [NET 10 NOTE]: System.Threading.Lock was introduced in .NET 9 and is available in .NET 10.
-        // When used with the C# 'lock' keyword, the compiler emits Lock.EnterScope() instead of
-        // Monitor.Enter/Exit, reducing overhead and preventing accidental locking on arbitrary objects.
-        private readonly Lock _modernLock = new Lock();
-
-        public int UnsafeBalance { get; private set; }
-        public int ClassicLockedBalance { get; private set; }
-        public int ModernLockedBalance { get; private set; }
-        public int SynchronizedAttrBalance { get; private set; }
-
-        public void DepositUnsafe(int amount)
+    // ✅ The lock lets only one thread at a time run the three steps.
+    public void Deposit(decimal amount)
+    {
+        lock (_balanceLock)
         {
-            // Deliberately non-atomic read-modify-write to expose race condition.
-            int current = UnsafeBalance;
-            Thread.SpinWait(50);
-            UnsafeBalance = current + amount;
-        }
-
-        public void DepositWithClassicLock(int amount)
-        {
-            lock (_classicLock)
-            {
-                int current = ClassicLockedBalance;
-                Thread.SpinWait(50);
-                ClassicLockedBalance = current + amount;
-            }
-        }
-
-        public void DepositWithModernDotNet10Lock(int amount)
-        {
-            lock (_modernLock)
-            {
-                int current = ModernLockedBalance;
-                Thread.SpinWait(50);
-                ModernLockedBalance = current + amount;
-            }
-        }
-
-        // Student Guide p. 10-48: Method-level synchronization attribute.
-        // Note: Locks on 'this' (instance) or typeof(BankAccount) (static), so prefer private locks in new code.
-        [MethodImpl(MethodImplOptions.Synchronized)]
-        public void DepositWithMethodImplAttribute(int amount)
-        {
-            int current = SynchronizedAttrBalance;
-            Thread.SpinWait(50);
-            SynchronizedAttrBalance = current + amount;
+            decimal current = Balance;
+            Thread.SpinWait(20);
+            Balance = current + amount;
         }
     }
 }

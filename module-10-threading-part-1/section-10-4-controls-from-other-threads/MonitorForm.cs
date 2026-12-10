@@ -1,214 +1,172 @@
-using System;
-using System.Threading;
-using System.Windows.Forms;
+namespace CrossThreadControlsDemo;
 
-namespace CrossThreadControlsDemo
+/// <summary>
+/// Section 10-4: Working with Controls from Other Threads
+///
+/// The rule: only the UI thread may touch a control. Each button shows a different approach:
+///   1. Unsafe   — a background thread touches a control directly (throws InvalidOperationException)
+///   2. Classic  — a background Thread sends every update to the UI thread with InvokeRequired + Invoke
+///   3. Modern   — async/await + IProgress&lt;T&gt;: no Invoke and no InvokeRequired needed at all
+/// </summary>
+public partial class MonitorForm : Form
 {
-    /// <summary>
-    /// Demonstrates all Student Guide §10-4 patterns for safely updating WinForms controls
-    /// from a background Thread:
-    ///   1. MethodInvoker (parameterless void method: ProgressBar.PerformStep)
-    ///   2. Custom delegate (method with parameter/return: ListBox.Items.Add)
-    ///   3. Getter &amp; Setter delegates for control properties (TextBox.Text)
-    ///   4. Control.BeginInvoke (asynchronous marshaling) vs. Control.Invoke (synchronous)
-    ///   5. Safe demonstration of the InvalidOperationException thrown by unsafe direct access
-    /// </summary>
-    public partial class MonitorForm : Form
+    private const int SampleCount = 10;
+    private CancellationTokenSource? _cts;
+
+    public MonitorForm()
     {
-        // Custom delegates matching Student Guide §10-4 (pp. 10-39 to 10-42)
-        private delegate int AddLogItemInvoker(object item);
-        private delegate string GetTextInvoker();
-        private delegate void SetTextInvoker(string newValue);
+        InitializeComponent();
 
-        private CancellationTokenSource? _cts;
+        // WinForms only checks for cross-thread calls under the debugger by default.
+        // Turn the check on always, so button 1 fails the same way with or without F5.
+        Control.CheckForIllegalCrossThreadCalls = true;
+    }
 
-        public MonitorForm()
+    // ─────────────────────────────────────────────────────────────────────────────
+    // 1. UNSAFE: a background thread touches a control directly.
+    // ─────────────────────────────────────────────────────────────────────────────
+    private void btnUnsafe_Click(object? sender, EventArgs e)
+    {
+        lstLog.Items.Clear();
+
+        Thread badThread = new Thread(() =>
         {
-            InitializeComponent();
-        }
-
-        private void btnStartSafe_Click(object? sender, EventArgs e)
-        {
-            if (!int.TryParse(txtBatchSize.Text, out int sampleCount) || sampleCount < 5 || sampleCount > 50)
-            {
-                MessageBox.Show(this, "Enter a sample count between 5 and 50.", "Invalid Input",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            lstLog.Items.Clear();
-            pBar.Minimum = 0;
-            pBar.Maximum = sampleCount;
-            pBar.Value = 0;
-
-            btnStartSafe.Enabled = false;
-            btnStartUnsafe.Enabled = false;
-            btnCancel.Enabled = true;
-            txtStatus.Text = $"Starting background sensor thread (UI Thread #{Environment.CurrentManagedThreadId})...";
-
-            _cts?.Dispose();
-            _cts = new CancellationTokenSource();
-            CancellationToken token = _cts.Token;
-
-            // Launch a background Thread (same pattern students use in Lab 10.1, different domain).
-            Thread worker = new Thread(() => PollSensorsOnBackgroundThread(sampleCount, token))
-            {
-                Name = "SensorPollThread",
-                IsBackground = true
-            };
-            worker.Start();
-        }
-
-        private void PollSensorsOnBackgroundThread(int sampleCount, CancellationToken token)
-        {
-            int workerThreadId = Environment.CurrentManagedThreadId;
-
             try
             {
-                // Pattern 3a: Reading a control property safely via a custom getter delegate (SG p. 10-40)
-                string initialStatus = ReadStatusTextSafely();
-                AddLogEntrySafely($"[Worker #{workerThreadId}] Previous status: {initialStatus}");
+                lblStatus.Text = "Updated from a background thread!";   // ❌ not the UI thread
+            }
+            catch (InvalidOperationException ex)
+            {
+                // Report the error the safe way (see approach 2).
+                Invoke(() => lstLog.Items.Add($"❌ {ex.GetType().Name}: {ex.Message}"));
+            }
+        })
+        {
+            IsBackground = true
+        };
 
-                for (int i = 1; i <= sampleCount; i++)
+        badThread.Start();
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────────
+    // 2. CLASSIC (Student Guide): a worker Thread marshals each update with Invoke.
+    // ─────────────────────────────────────────────────────────────────────────────
+    private void btnThreadInvoke_Click(object? sender, EventArgs e)
+    {
+        CancellationToken token = StartRun("Thread + Invoke");
+
+        Thread worker = new Thread(() =>
+        {
+            try
+            {
+                for (int i = 1; i <= SampleCount && !token.IsCancellationRequested; i++)
                 {
-                    if (token.IsCancellationRequested)
-                    {
-                        SetStatusTextSafely($"Cancelled after {i - 1} of {sampleCount} samples.");
-                        AddLogEntrySafely($"[Worker #{workerThreadId}] Cancelled cooperatively.");
-                        return;
-                    }
-
-                    // Simulate sensor acquisition latency off the UI thread.
-                    Thread.Sleep(180);
-                    double tempC = Math.Round(20.0 + Random.Shared.NextDouble() * 8.0, 2);
-
-                    // Pattern 1: MethodInvoker for parameterless void method (SG p. 10-38)
-                    StepProgressBarSafely();
-
-                    // Pattern 2: Custom delegate for ListBox.Items.Add(object) -> int (SG p. 10-39)
-                    AddLogEntrySafely($"[Worker #{workerThreadId}] Sample {i:D2}/{sampleCount:D2}: Temp = {tempC:F2} °C");
-
-                    // Pattern 3b: Custom setter delegate for TextBox.Text (SG p. 10-42)
-                    SetStatusTextSafely($"Reading sample {i} of {sampleCount} ({tempC:F2} °C)...");
+                    double temperature = ReadSensor();          // slow work: runs on the background thread
+                    ShowSampleSafely(i, temperature);           // UI update: must go to the UI thread
                 }
 
-                // Pattern 4: BeginInvoke (asynchronous — does not block the worker thread)
-                if (IsHandleCreated && !IsDisposed)
-                {
-                    BeginInvoke(new SetTextInvoker(SetStatusTextDirect),
-                        $"Completed {sampleCount} samples cleanly on Worker #{workerThreadId}.");
-                }
+                Invoke(() => FinishRun(token.IsCancellationRequested));
             }
-            finally
+            catch (InvalidOperationException)
             {
-                // Modern C# shorthand: Control.Invoke accepts an Action directly in .NET 10.
-                if (IsHandleCreated && !IsDisposed)
-                {
-                    BeginInvoke(() =>
-                    {
-                        btnStartSafe.Enabled = true;
-                        btnStartUnsafe.Enabled = true;
-                        btnCancel.Enabled = false;
-                    });
-                }
+                // The form was closed while the thread was still running. Nothing left to update.
             }
+        })
+        {
+            IsBackground = true
+        };
+
+        worker.Start();
+    }
+
+    // The classic InvokeRequired pattern: if we're on the wrong thread, call ourselves again on the UI thread.
+    private void ShowSampleSafely(int sample, double temperature)
+    {
+        if (InvokeRequired)                                      // true when called from a background thread
+        {
+            Invoke(() => ShowSampleSafely(sample, temperature)); // run this same method on the UI thread
+            return;
         }
 
-        // Pattern 1 — MethodInvoker (Student Guide p. 10-38)
-        private void StepProgressBarSafely()
+        ShowSample(sample, temperature);                         // now we're on the UI thread: safe
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────────
+    // 3. MODERN: async/await + IProgress<T>. No Invoke, no InvokeRequired.
+    // ─────────────────────────────────────────────────────────────────────────────
+    private async void btnAsync_Click(object? sender, EventArgs e)   // async void is fine for event handlers
+    {
+        CancellationToken token = StartRun("async/await + IProgress<T>");
+
+        // Progress<T> is created here, on the UI thread, so its callback always runs on the UI thread.
+        var progress = new Progress<(int Sample, double Temperature)>(
+            report => ShowSample(report.Sample, report.Temperature));
+
+        try
         {
-            if (pBar.InvokeRequired)
-            {
-                MethodInvoker mi = new MethodInvoker(pBar.PerformStep);
-                Invoke(mi);
-            }
-            else
-            {
-                pBar.PerformStep();
-            }
+            // Run the slow loop on the thread pool; the UI thread stays free while we wait.
+            await Task.Run(() => ReadAllSensors(progress, token), token);
+            FinishRun(cancelled: false);        // code after 'await' is back on the UI thread
         }
-
-        // Pattern 2 — Custom delegate (Student Guide p. 10-39)
-        private void AddLogEntrySafely(string entry)
+        catch (OperationCanceledException)
         {
-            if (lstLog.InvokeRequired)
-            {
-                AddLogItemInvoker ai = new AddLogItemInvoker(lstLog.Items.Add);
-                Invoke(ai, entry);
-            }
-            else
-            {
-                lstLog.Items.Add(entry);
-            }
-        }
-
-        // Pattern 3a — Reading a property via custom getter delegate (Student Guide p. 10-40)
-        private string GetStatusTextDirect() => txtStatus.Text;
-
-        private string ReadStatusTextSafely()
-        {
-            if (txtStatus.InvokeRequired)
-            {
-                GetTextInvoker gi = new GetTextInvoker(GetStatusTextDirect);
-                return (string)(Invoke(gi) ?? string.Empty);
-            }
-
-            return txtStatus.Text;
-        }
-
-        // Pattern 3b — Writing a property via custom setter delegate (Student Guide p. 10-42)
-        private void SetStatusTextDirect(string newValue) => txtStatus.Text = newValue;
-
-        private void SetStatusTextSafely(string newValue)
-        {
-            if (txtStatus.InvokeRequired)
-            {
-                SetTextInvoker si = new SetTextInvoker(SetStatusTextDirect);
-                Invoke(si, newValue);
-            }
-            else
-            {
-                txtStatus.Text = newValue;
-            }
-        }
-
-        // Demonstrates what happens when a background thread touches a WinForms control directly
-        // without InvokeRequired / Invoke (Student Guide p. 10-37).
-        private void btnStartUnsafe_Click(object? sender, EventArgs e)
-        {
-            Thread badThread = new Thread(() =>
-            {
-                try
-                {
-                    // Ensure cross-thread check is active even when run without a debugger attached.
-                    Control.CheckForIllegalCrossThreadCalls = true;
-
-                    // INTENTIONAL BUG FOR CLASSROOM DEMO: touching txtStatus from a non-UI thread!
-                    txtStatus.Text = "Attempting illegal cross-thread update...";
-                }
-                catch (InvalidOperationException ex)
-                {
-                    AddLogEntrySafely($"[CAUGHT {ex.GetType().Name}] {ex.Message}");
-                    SetStatusTextSafely("Unsafe update blocked! See log for InvalidOperationException.");
-                }
-            })
-            {
-                IsBackground = true
-            };
-
-            badThread.Start();
-        }
-
-        private void btnCancel_Click(object? sender, EventArgs e)
-        {
-            _cts?.Cancel();
-            btnCancel.Enabled = false;
-        }
-
-        private void MonitorForm_FormClosing(object? sender, FormClosingEventArgs e)
-        {
-            _cts?.Cancel();
-            _cts?.Dispose();
+            FinishRun(cancelled: true);
         }
     }
+
+    private static void ReadAllSensors(IProgress<(int Sample, double Temperature)> progress, CancellationToken token)
+    {
+        for (int i = 1; i <= SampleCount; i++)
+        {
+            token.ThrowIfCancellationRequested();
+            progress.Report((i, ReadSensor()));  // safe to call from any thread
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────────
+    // Shared helpers
+    // ─────────────────────────────────────────────────────────────────────────────
+    private static double ReadSensor()
+    {
+        Thread.Sleep(300);                       // simulate a slow sensor
+        return Math.Round(20 + Random.Shared.NextDouble() * 8, 1);
+    }
+
+    private CancellationToken StartRun(string approach)
+    {
+        _cts?.Dispose();
+        _cts = new CancellationTokenSource();
+
+        lstLog.Items.Clear();
+        pBar.Maximum = SampleCount;
+        pBar.Value = 0;
+        lblStatus.Text = $"Running: {approach} — try dragging the window, it stays responsive.";
+        SetButtonsForRun(running: true);
+
+        return _cts.Token;
+    }
+
+    private void ShowSample(int sample, double temperature)
+    {
+        pBar.Value = sample;
+        lstLog.Items.Add($"Sample {sample,2}: {temperature:F1} °C   (updated on UI thread #{Environment.CurrentManagedThreadId})");
+    }
+
+    private void FinishRun(bool cancelled)
+    {
+        lblStatus.Text = cancelled ? "Cancelled." : "Done.";
+        SetButtonsForRun(running: false);
+    }
+
+    private void SetButtonsForRun(bool running)
+    {
+        btnUnsafe.Enabled = !running;
+        btnThreadInvoke.Enabled = !running;
+        btnAsync.Enabled = !running;
+        btnCancel.Enabled = running;
+    }
+
+    private void btnCancel_Click(object? sender, EventArgs e) => _cts?.Cancel();
+
+    private void MonitorForm_FormClosing(object? sender, FormClosingEventArgs e) => _cts?.Cancel();
 }

@@ -1,20 +1,19 @@
-using System.Threading.Tasks;
+namespace TaskParallelLibraryDemo;
 
-namespace TaskParallelLibraryDemo
+// A mock for testing: returns fixed rates without calling any web service.
+class MockExchangeRateService : IExchangeRateService
 {
-    class MockExchangeRateService : IExchangeRateService
+    public Task<decimal> GetRateAsync(string currencyPair)
     {
-        public Task<decimal> GetRateAsync(string currencyPair)
+        decimal rate = currencyPair switch
         {
-            decimal rate = currencyPair switch
-            {
-                "USD/EUR" => 0.92m,
-                "USD/GBP" => 0.79m,
-                _ => 1.00m
-            };
+            "USD/EUR" => 0.92m,
+            "USD/GBP" => 0.79m,
+            _ => 1.00m
+        };
 
-            // Returns an already-completed Task<decimal> with zero thread allocation!
-            return Task.FromResult(rate);
-        }
+        // The interface requires a Task, but we already have the answer:
+        // Task.FromResult wraps it in a task that is already finished.
+        return Task.FromResult(rate);
     }
 }
