@@ -6,8 +6,6 @@ namespace Section9_1_Linq
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("=== Module 9, Section 9-1: LINQ Basics (LINQ to Objects) ===\n");
-
             DemoBasicQueryAndStrongTyping();
             DemoDeferredExecution();
             DemoOrdering();
@@ -32,7 +30,7 @@ namespace Section9_1_Linq
 
         private static void DemoDeferredExecution()
         {
-            int[] myList = [3, 43, 456, 65, 2, 23, 7, 78];
+            List<int> myList = [3, 43, 456, 65, 2, 23, 7, 78];
 
             var oddQuery =
                 from num in myList
@@ -43,6 +41,8 @@ namespace Section9_1_Linq
             Console.WriteLine("Before: " + string.Join(", ", oddQuery));
 
             myList[2] = 5;
+            myList.Insert(6, 9);
+            myList.Add(121);
 
             Console.WriteLine("After: " + string.Join(", ", oddQuery));
             Console.WriteLine();
@@ -97,14 +97,14 @@ namespace Section9_1_Linq
             ];
 
             var fruitGroups =
-                from f in fruitList
-                orderby f
-                group f by f[0] into g
-                orderby g.Key
+                from fruit in fruitList
+                orderby fruit
+                group fruit by fruit[0] into fruitGroup
+                orderby fruitGroup.Key
                 select new
                 {
-                    FirstLetter = g.Key,
-                    Fruits = g
+                    FirstLetter = fruitGroup.Key,
+                    Fruits = fruitGroup
                 };
 
             foreach (var g in fruitGroups)
@@ -128,11 +128,25 @@ namespace Section9_1_Linq
             List<OrderRecord> orders =
             [
                 new OrderRecord { OrderNum = 101, Amount = 325.50m, CustId = 1 },
-                new OrderRecord { OrderNum = 102, Amount = 200.00m, CustId = 2 },
+                new OrderRecord { OrderNum = 102, Amount = 200.00m, CustId = 1 },
                 new OrderRecord { OrderNum = 103, Amount = 15.75m, CustId = 3 },
                 new OrderRecord { OrderNum = 104, Amount = 75.00m, CustId = 3 },
                 new OrderRecord { OrderNum = 105, Amount = 300.00m, CustId = 4 }
             ];
+
+            var usCustomers = from c in customers
+                              where c.Country == "USA"
+                              select c;
+
+            Console.WriteLine("US Customers:");
+            Console.WriteLine("---------");
+            foreach (var customer in usCustomers)
+            {
+                Console.WriteLine($"  {customer.Name} ({customer.Country})");
+            }
+
+            Console.WriteLine();
+
 
             var joined =
                 from c in customers
@@ -140,10 +154,23 @@ namespace Section9_1_Linq
                 orderby o.Amount descending
                 select new { c.Name, o.OrderNum, o.Amount };
 
+            var joined3 = 
+                from c in customers
+                join o in orders on c.CustId equals o.CustId into custOrders
+                from o in custOrders.DefaultIfEmpty()
+                orderby o?.Amount descending
+                select new { c.Name, OrderNum = o?.OrderNum, Amount = o?.Amount };
+
+            var joined2 = customers.Join(orders, c => c.CustId, o => o.CustId, (c, o) => new { c, o })
+                                   .OrderByDescending(t => t.o.Amount)
+                                   .Select(t => new { t.c.Name, t.o.OrderNum, t.o.Amount });
+
+
+
             Console.WriteLine($"  {"Customer",-12} {"Order #",-8} {"Amount",10}");
             Console.WriteLine($"  {new string('-', 12)} {new string('-', 8)} {new string('-', 10)}");
 
-            foreach (var item in joined)
+            foreach (var item in joined3)
             {
                 Console.WriteLine($"  {item.Name,-12} {item.OrderNum,-8} {item.Amount,10:C}");
             }

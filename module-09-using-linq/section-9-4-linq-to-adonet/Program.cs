@@ -19,9 +19,9 @@ namespace Section9_4_LinqToAdoNet
             try
             {
                 DemoEfCoreQuery();
-                DemoEfCoreMultiTableJoin();
-                DemoEfCoreStoredProcedure();
-                DemoEfCoreCrudSafe();
+                // DemoEfCoreMultiTableJoin();
+                // DemoEfCoreStoredProcedure();
+                // DemoEfCoreCrudSafe();
             }
             catch (SqlException ex)
             {
@@ -43,11 +43,16 @@ namespace Section9_4_LinqToAdoNet
 
             using (NorthwindLinqContext db = new NorthwindLinqContext())
             {
-                var frenchCustomers =
-                    from c in db.Customers
-                    where c.Country == "France"
-                    orderby c.CompanyName
-                    select new { c.CustomerId, c.CompanyName, c.City };
+                var frenchCustomers = db.Customers
+                                        .Where(c => c.Country == "France")
+                                        .Join(db.Orders, c => c.CustomerId, o => o.CustomerId, (c, o) => new { Customer = c, Order = o })
+                                        .OrderBy(co => co.Customer.CompanyName)
+                                        .Select(c => new { c.Customer.CustomerId, c.Customer.CompanyName, c.Customer.City, c.Order.OrderId });
+
+                Console.WriteLine();
+                Console.WriteLine(frenchCustomers);
+                Console.WriteLine(frenchCustomers.ToQueryString());
+                Console.WriteLine();
 
                 foreach (var c in frenchCustomers.Take(6))
                 {
