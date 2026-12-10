@@ -46,6 +46,7 @@ namespace Section7_5_BindingControlsEfCore
 
             // 3. Wire detail BindingSource -> master BindingSource + navigation property name.
             //    Selecting a customer automatically shows that customer's Orders collection!
+            //_ordersBindingSource.DataSource = _db.Orders.Local.ToBindingList();
             _ordersBindingSource.DataSource = _customersBindingSource;
             _ordersBindingSource.DataMember = nameof(Customer.Orders);
 

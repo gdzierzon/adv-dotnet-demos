@@ -1,5 +1,6 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Query.Internal;
 using Section7_4_EfCore.Models;
 
 namespace Section7_4_EfCore
@@ -16,8 +17,8 @@ namespace Section7_4_EfCore
             try
             {
                 DemoStronglyTypedQueries();
-                DemoFindAndNavigation();
-                DemoChangeTrackingAndSaveChangesSafe();
+                //DemoFindAndNavigation();
+                //DemoChangeTrackingAndSaveChangesSafe();
             }
             catch (SqlException ex)
             {
@@ -39,10 +40,21 @@ namespace Section7_4_EfCore
                 // Untyped DataSet (error-prone strings): dr["CompanyName"]
                 // Legacy Typed DataSet (.NET Framework): foreach (CustomersRow dr in ds.Customers) ...
                 // Modern EF Core 10: compile-time checked properties translated directly to SQL!
+
+                var customers = (from c in db.Customers
+                                 where c.Country == "Germany"
+                                 select c).ToList();
+              
+
+                foreach (var customer in customers)
+                {
+                    Console.WriteLine(customer.CompanyName);
+                }
+
                 List<Customer> ukCustomers = db.Customers
-                    .Where(c => c.Country == "UK")
-                    .OrderBy(c => c.CompanyName)
-                    .ToList();
+                                               .Where(c => c.Country == "UK")
+                                               .OrderBy(c => c.CompanyName)
+                                               .ToList();
 
                 Console.WriteLine($"  Found {ukCustomers.Count} UK customers:");
                 foreach (Customer c in ukCustomers)
