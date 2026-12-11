@@ -6,7 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\PluginContractsLib\PluginContractsLib.csproj" />
+    <ProjectReference Include="..\PluginContractsLib\02_PluginContractsLib.csproj" />
   </ItemGroup>
 
 </Project>

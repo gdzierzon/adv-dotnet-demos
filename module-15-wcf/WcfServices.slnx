@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="section-15-2-defining-wcf-service/02_OrderServiceContracts.csproj" />
+  <Project Path="section-15-3-configuring-and-hosting-corewcf/03_CustomerOrderHost.csproj" />
+  <Project Path="section-15-4-calling-wcf-service/04_CustomerOrderClient.csproj" />
+  <Project Path="section-15-5-defining-data-contracts/05_DataContractsDemo.csproj" />
+</Solution>

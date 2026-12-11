@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="section-14-1-working-with-attributes/01_WorkingWithAttributes.csproj" />
+  <Project Path="section-14-2-custom-attributes/CustomAttributeReader/02_CustomAttributeReader.csproj" />
+  <Project Path="section-14-2-custom-attributes/PluginContractsLib/02_PluginContractsLib.csproj" />
+  <Project Path="section-14-3-using-reflection/ReflectionHostConsole/03_ReflectionHostConsole.csproj" />
+  <Project Path="section-14-3-using-reflection/ReflectionHostWinForms/03_ReflectionHostWinForms.csproj" />
+  <Project Path="section-14-3-using-reflection/SampleToolsLib/03_SampleToolsLib.csproj" />
+  <Project Path="section-14-3-using-reflection/ToolContractsLib/03_ToolContractsLib.csproj" />
+  <Project Path="section-14-4-case-study-reflection-late-binding/04_CalculationEngineDemo.csproj" />
+</Solution>

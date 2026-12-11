@@ -11,7 +11,7 @@
     <!-- NOTE: Only ToolContractsLib is referenced at compile time.
          SampleToolsLib.dll is loaded dynamically at runtime via Assembly.LoadFrom,
          modeling the exact plugin architecture students build in Lab 14.3! -->
-    <ProjectReference Include="..\ToolContractsLib\ToolContractsLib.csproj" />
+    <ProjectReference Include="..\ToolContractsLib\03_ToolContractsLib.csproj" />
   </ItemGroup>
 
 </Project>

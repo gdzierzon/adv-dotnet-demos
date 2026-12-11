@@ -11,7 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\section-15-2-defining-wcf-service\OrderServiceContracts.csproj" />
+    <ProjectReference Include="..\section-15-2-defining-wcf-service\02_OrderServiceContracts.csproj" />
   </ItemGroup>
 
 </Project>

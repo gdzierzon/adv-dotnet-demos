@@ -48,7 +48,7 @@ class Program
     {
         Console.WriteLine("--- 2. When does PLINQ pay off? ---");
 
-        int[] numbers = Enumerable.Range(1, 2_000_000).ToArray();
+        int[] numbers = Enumerable.Range(1, 20_000_000).ToArray();
         _ = numbers.AsParallel().Count(n => n % 7 == 0); // warm-up
 
         double sequentialCheap = Time(() => numbers.Count(n => n % 7 == 0));

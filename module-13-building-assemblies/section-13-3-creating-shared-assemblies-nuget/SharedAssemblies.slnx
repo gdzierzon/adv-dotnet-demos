@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="UnitConverterClient/UnitConverterClient.csproj" />
+  <Project Path="UnitConverterLib/UnitConverterLib.csproj" />
+</Solution>

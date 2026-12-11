@@ -8,7 +8,7 @@
   <ItemGroup>
     <!-- NOTE: Only ToolContractsLib is referenced at compile time.
          SampleToolsLib is NEVER referenced directly — it is loaded dynamically at runtime via Assembly.LoadFrom! -->
-    <ProjectReference Include="..\ToolContractsLib\ToolContractsLib.csproj" />
+    <ProjectReference Include="..\ToolContractsLib\03_ToolContractsLib.csproj" />
   </ItemGroup>
 
 </Project>
