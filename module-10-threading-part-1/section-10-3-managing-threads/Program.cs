@@ -12,9 +12,9 @@ class Program
     {
         Console.WriteLine("=== Module 10, Section 10-3: Managing Tasks & Cancellation (.NET 10) ===\n");
 
-        //await DemoWaitWithTimeoutAsync();
+        await DemoWaitWithTimeoutAsync();
         await DemoCooperativeCancellationAsync();
-        //await DemoAutomaticTimeoutCancellationAsync();
+        await DemoAutomaticTimeoutCancellationAsync();
 
         Console.WriteLine("Section 10-3 demo complete.");
     }

@@ -12,8 +12,8 @@ class Program
     {
         Console.WriteLine("=== Module 10, Section 10-2: Concurrent Work with Tasks (.NET 10) ===\n");
 
-        await DemoRunOffMainThreadAsync();
-        await DemoIsolatedLocalStateAsync();
+        // await DemoRunOffMainThreadAsync();
+        // await DemoIsolatedLocalStateAsync();
         await DemoReturningResultsAsync();
 
         Console.WriteLine("Section 10-2 demo complete.");
@@ -25,7 +25,8 @@ class Program
         Console.WriteLine("--- 1. Offload work with Task.Run and await ---");
         Console.WriteLine($"  [Main]   Starting on thread #{Environment.CurrentManagedThreadId}");
 
-        Task reportTask = Task.Run(() => PrintReportAsync("Sales", lines: 3));
+
+        Task reportTask =Task.Run(() => PrintReportAsync("Sales", lines: 3));
         Console.WriteLine("  [Main]   Report started on the ThreadPool. Main keeps running...");
 
         await reportTask; // non-blocking wait (replaces thread.Join())
@@ -37,8 +38,8 @@ class Program
         for (int i = 1; i <= lines; i++)
         {
             Console.WriteLine($"  [Worker #{Environment.CurrentManagedThreadId}] {reportName} report, line {i}");
-            await Task.Delay(100); // non-blocking delay (replaces Thread.Sleep)
-        }
+            await Task.Delay(100); // non-blocking d elay (replaces Thread.Sleep)
+        } 
     }
 
     // 2. Concurrent calls each get their own local variables — local state is never shared.
@@ -70,9 +71,9 @@ class Program
     static async Task DemoReturningResultsAsync()
     {
         Console.WriteLine("--- 3. Returning results with Task<T> and Task.WhenAll ---");
-
+        
         // Single CPU-bound calculation offloaded to the ThreadPool
-        int singleResult = await Task.Run(() => SumOfSquares(1_000));
+        int singleResult = await Task.Run(() => SumOfSquares(1_000, 500));
         Console.WriteLine($"  SumOfSquares(1,000) = {singleResult:N0}");
 
         // Multiple CPU-bound calculations running concurrently across ThreadPool threads
@@ -83,13 +84,14 @@ class Program
         Console.WriteLine($"  Parallel results    = {results[0]:N0} and {results[1]:N0}\n");
     }
 
-    static int SumOfSquares(int n)
+    static int SumOfSquares(int n, int delay = 0)
     {
         int sum = 0;
         for (int i = 1; i <= n; i++)
         {
             sum += i * i;
         }
+        Thread.Sleep(delay);
         return sum;
     }
 }

@@ -53,7 +53,8 @@ public partial class MonitorForm : Form
 
         // Progress<T> captures the UI SynchronizationContext here, so its callback always runs on the UI thread.
         var progress = new Progress<(int Sample, double Temperature)>(
-            report => ShowSample(report.Sample, report.Temperature));
+                report => ShowSample(report.Sample, report.Temperature)
+            );
 
         try
         {

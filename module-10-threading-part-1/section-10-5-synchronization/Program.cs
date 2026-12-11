@@ -33,12 +33,24 @@ class Program
         BankAccount unsafeAccount = new BankAccount();
         BankAccount safeAccount = new BankAccount();
 
-        await RunConcurrentlyAsync(workerCount: 4, timesEach: 10_000, () => unsafeAccount.DepositUnsafe(1));
-        await RunConcurrentlyAsync(workerCount: 4, timesEach: 10_000, () => safeAccount.Deposit(1));
+        await Task.Run(() =>
+        {
+            safeAccount.Deposit(1000);
+            safeAccount.Withdraw(50);
+        });
 
-        Console.WriteLine("  Expected balance:   $40,000");
-        Console.WriteLine($"  Without a lock:     {unsafeAccount.Balance:C0}   <- deposits were lost!");
-        Console.WriteLine($"  With Lock:          {safeAccount.Balance:C0}\n");
+        await Task.Run(() =>
+        {
+            safeAccount.Withdraw(100);
+            safeAccount.Deposit(200);
+        });
+
+        // await RunConcurrentlyAsync(workerCount: 4, timesEach: 10_000, () => unsafeAccount.DepositUnsafe(1));
+        // await RunConcurrentlyAsync(workerCount: 4, timesEach: 10_000, () => safeAccount.Deposit(1));
+        //
+        // Console.WriteLine("  Expected balance:   $40,000");
+        // Console.WriteLine($"  Without a lock:     {unsafeAccount.Balance:C0}   <- deposits were lost!");
+        // Console.WriteLine($"  With Lock:          {safeAccount.Balance:C0}\n");
     }
 
     // 2. For a single counter or flag, Interlocked is simpler and faster than a lock.

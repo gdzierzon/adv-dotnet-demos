@@ -21,6 +21,7 @@ class BankAccount
                 return _balance;
             }
         }
+
     }
 
     // ❌ RACE CONDITION: "read, add, write back" is three separate steps.
@@ -37,9 +38,20 @@ class BankAccount
     {
         lock (_balanceLock)
         {
+            Console.WriteLine("Deposit " + amount);
             decimal current = _balance;
             Thread.SpinWait(20);
             _balance = current + amount;
+        }
+    }
+    public void Withdraw(decimal amount)
+    {
+        lock (_balanceLock)
+        {
+            Console.WriteLine("Withdraw " + amount);
+            decimal current = _balance;
+            Thread.SpinWait(20);
+            _balance = current - amount;
         }
     }
 }
